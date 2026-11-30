@@ -123,6 +123,32 @@ class DLL_EXPORT DatasetAccessList : public LinkAccessList {
   //!
   VirtualDataView virtual_view() const;
 
+  //!
+  //! \brief set the prefix of external files (*since hdf5 1.10.0*)
+  //!
+  //! The prefix is prepended to relative names of the external files of
+  //! a dataset, see DatasetCreationList::external.  The special prefix
+  //! ``${ORIGIN}`` stands for the directory of the HDF5 file.
+  //! Without a prefix the names are relative to the current working
+  //! directory.  The HDF5_EXTFILE_PREFIX environment variable overrides
+  //! the prefix.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \param prefix prefix of the external files
+  //!
+  void efile_prefix(const fs::path &prefix) const;
+
+  //!
+  //! \brief get the prefix of external files (*since hdf5 1.10.0*)
+  //!
+  //! For the access property list of an open dataset, see
+  //! node::Dataset::access_list, HDF5 returns the resolved prefix, e.g.
+  //! the directory of the HDF5 file for ``${ORIGIN}``.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //!
+  fs::path efile_prefix() const;
+
 #endif
 };
 

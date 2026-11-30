@@ -24,6 +24,7 @@
 //
 #include <sstream>
 #include <h5cpp/node/functions.hpp>
+#include <h5cpp/property/property_class.hpp>
 
 namespace hdf5 {
 namespace node {
@@ -269,6 +270,26 @@ Group get_group(const Group &base,const Path &group_path,
 Dataset get_dataset(const Group &base,const Path &dataset_path,
                     const property::LinkAccessList &lapl)
 {
+  // a dataset access property list is applied by opening the dataset
+  // with H5Dopen, e.g. the external file prefix or the chunk cache
+  if(lapl.get_class() == property::kDatasetAccess)
+  {
+    hid_t id = -1;
+    H5E_BEGIN_TRY {
+      id = H5Dopen2(static_cast<hid_t>(base),
+                    static_cast<std::string>(dataset_path).c_str(),
+                    static_cast<hid_t>(lapl));
+    } H5E_END_TRY;
+    if(id >= 0)
+    {
+      ObjectHandle handle(id);
+      Group parent = get_real_base(base,dataset_path,lapl);
+      return Dataset(Node(std::move(handle),
+                          Link(parent.link().file(),parent.link().path(),
+                               dataset_path.name())));
+    }
+  }
+
   Node n = get_node(base,dataset_path,lapl);
   if(!is_dataset(n))
   {

@@ -238,3 +238,42 @@ SCENARIO("setting the fill value on a DatasetCreation property list") {
     }
   }
 }
+
+SCENARIO("setting external files of a dataset creation property list") {
+  prop::DatasetCreationList pl;
+  THEN("there are no external files by default") {
+    REQUIRE(pl.external_count() == 0u);
+    REQUIRE(pl.externals().empty());
+    REQUIRE_THROWS_AS(pl.external(size_t(0)), std::runtime_error);
+  }
+  WHEN("appending a limited and an unlimited external file") {
+    pl.external("first.bin", 16, 24);
+    pl.external(prop::ExternalFile("second.bin"));
+    THEN("we can read them back") {
+      REQUIRE(pl.external_count() == 2u);
+      auto files = pl.externals();
+      REQUIRE(files.size() == 2u);
+      REQUIRE(files[0].name() == fs::path("first.bin"));
+      REQUIRE(files[0].offset() == 16);
+      REQUIRE(files[0].size() == 24u);
+      REQUIRE_FALSE(files[0].unlimited());
+      REQUIRE(files[1].name() == fs::path("second.bin"));
+      REQUIRE(files[1].offset() == 0);
+      REQUIRE(files[1].unlimited());
+    }
+    THEN("an index out of range throws") {
+      REQUIRE_THROWS_AS(pl.external(size_t(2)), std::runtime_error);
+    }
+    THEN("a file after the unlimited file is refused") {
+      REQUIRE_THROWS_AS(pl.external("third.bin", 0, 8), std::runtime_error);
+    }
+  }
+  WHEN("appending an external file with a long name") {
+    std::string name(700, 'x');
+    name += ".bin";
+    pl.external(name, 0, 8);
+    THEN("the name is not truncated") {
+      REQUIRE(pl.external(size_t(0)).name().string() == name);
+    }
+  }
+}

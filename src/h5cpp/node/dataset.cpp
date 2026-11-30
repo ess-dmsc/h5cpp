@@ -68,9 +68,13 @@ Node Dataset::create_dataset(const Group &base,
       <<"]!";
     hdf5::error::Singleton::instance().throw_with_stack(ss.str());
   }
-  H5Dclose(id);
-
-  return Node(node::get_node(base,path));
+  // the node keeps the handle of H5Dcreate and thus the properties of the
+  // dataset access property list, e.g. the external file prefix or the
+  // chunk cache
+  ObjectHandle handle(id);
+  Group parent = node::get_real_base(base,path);
+  return Node(std::move(handle),
+              Link(parent.link().file(),parent.link().path(),path.name()));
 }
 
 //=============================================================================

@@ -28,6 +28,7 @@ test_sources=files('node_test.cpp'
                     ,'dataset_io_speed_test.cpp'
                     ,'dataset_direct_chunk_test.cpp'
                     ,'virtual_dataset_test.cpp'
+                    ,'external_dataset_test.cpp'
                     )
 node_test = executable('node_test', test_sources, 
     dependencies: [h5cpp_dep, catch2_dep, example_dep, dependency('threads')],

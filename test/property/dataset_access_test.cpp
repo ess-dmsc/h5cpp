@@ -56,6 +56,8 @@ SCENARIO("instantiating a DatasetAccessList") {
         REQUIRE_THROWS_AS(dapl.virtual_view(), std::runtime_error);
         REQUIRE_THROWS_AS(dapl.virtual_view(pl::VirtualDataView::FirstMissing),
                           std::runtime_error);
+        REQUIRE_THROWS_AS(dapl.efile_prefix(), std::runtime_error);
+        REQUIRE_THROWS_AS(dapl.efile_prefix("${ORIGIN}"), std::runtime_error);
 #endif
       }
     }
@@ -74,6 +76,21 @@ SCENARIO("instantiating a DatasetAccessList") {
     }
   }
 }
+
+#if H5_VERSION_GE(1, 10, 0)
+SCENARIO("setting the external file prefix on a DatasetAccessList") {
+  pl::DatasetAccessList dapl;
+  THEN("there is no prefix by default") {
+    REQUIRE(dapl.efile_prefix() == fs::path(""));
+  }
+  WHEN("setting the prefix to the directory of the HDF5 file") {
+    dapl.efile_prefix("${ORIGIN}");
+    THEN("we can read it back") {
+      REQUIRE(dapl.efile_prefix() == fs::path("${ORIGIN}"));
+    }
+  }
+}
+#endif
 
 #if H5_VERSION_GE(1, 10, 0)
 SCENARIO("writing VirtualDataView to a stream") {
