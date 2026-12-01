@@ -49,6 +49,9 @@ Dataspace::Dataspace(ObjectHandle &&handle)
   }
 }
 
+Dataspace::Dataspace(Dataspace &&space) noexcept
+    : selection(*this), handle_(std::move(space.handle_)) {}
+
 Dataspace::Dataspace(const Dataspace &space)
     : selection(*this) {
   swap(space);

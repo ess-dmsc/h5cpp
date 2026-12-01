@@ -129,6 +129,36 @@ SCENARIO("testing dataset access via chunks") {
     }
   }
 
+  GIVEN("a chunk written with a filter mask") {
+    // the filter mask of a chunk is only stored with a filter pipeline,
+    // i.e. the mask 1 marks the deflate filter as skipped
+    property::DatasetCreationList mask_dcpl(dcpl);
+    filter::Deflate(2)(mask_dcpl);
+    {
+      auto mask_file = file::create("dataset_chunk_mask.h5",
+                                    file::AccessFlags::Truncate);
+      node::Dataset dataset(mask_file.root(), "data",
+                            datatype::create<unsigned short int>(), space,
+                            lcpl, mask_dcpl, dapl);
+      dataset.extent(0, 1);
+      dataset.write_chunk(frame, {0, 0, 0}, 1u);
+    }
+    // HDF5 returns the stored filter mask after reopening the file
+    auto mask_file = file::open("dataset_chunk_mask.h5");
+    auto dataset = mask_file.root().get_dataset("data");
+    THEN("reading the chunk returns the filter mask") {
+      UShorts read_value(xdim * ydim);
+      REQUIRE(dataset.read_chunk(read_value, {0, 0, 0}) == 1u);
+      REQUIRE(frame == read_value);
+      AND_THEN("also with a given buffer byte size") {
+        UShorts read_svalue(xdim * ydim);
+        REQUIRE(dataset.read_chunk(read_svalue, xdim * ydim * sizeof(UShorts),
+                                   {0, 0, 0}) == 1u);
+        REQUIRE(frame == read_svalue);
+      }
+    }
+  }
+
 #if H5_VERSION_GE(1, 10, 2)
   GIVEN("a new dataset") { 
 

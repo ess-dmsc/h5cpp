@@ -41,14 +41,18 @@ VirtualDataset::VirtualDataset(const Group &base,const Path &path,
                                const property::DatasetAccessList &dapl):
                                    Dataset()
 {
+  // the maps are applied to a copy, so the dataset creation property
+  // list of the caller can be reused for other datasets
+  property::DatasetCreationList local_dcpl(dcpl);
+
   //ensure that the dataspace layout is virtual
-  dcpl.layout(property::DatasetLayout::Virtual);
+  local_dcpl.layout(property::DatasetLayout::Virtual);
 
   // apply the maps to the datset creation list
   std::for_each(vds_maps.begin(),vds_maps.end(),
-                [&dcpl](const property::VirtualDataMap &map) {map(dcpl);});
+                [&local_dcpl](const property::VirtualDataMap &map) {map(local_dcpl);});
 
-  Dataset::operator=(Dataset(base,path,type,space,lcpl,dcpl,dapl));
+  Dataset::operator=(Dataset(base,path,type,space,lcpl,local_dcpl,dapl));
 }
 
 } // namespace node
