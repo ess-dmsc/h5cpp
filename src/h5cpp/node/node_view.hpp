@@ -77,6 +77,20 @@ class DLL_EXPORT NodeView : public GroupView
     //!
     Node operator[](const std::string &name) const;
 
+    //!
+    //! \brief access a child node with a link access property list
+    //!
+    //! Like operator[] but the child is opened with the given link access
+    //! property list, e.g. with the prefix of external links.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \param name the name of the child to access
+    //! \param lapl link access property list
+    //! \return instance of Node
+    //!
+    Node get(const std::string &name,
+             const property::LinkAccessList &lapl) const;
+
     const_iterator begin() const;
     const_iterator end() const;
 

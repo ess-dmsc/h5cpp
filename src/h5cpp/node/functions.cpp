@@ -221,7 +221,9 @@ Node get_node(const Group &base,const Path &node_path,const property::LinkAccess
     Node result;
     if(search_base.nodes.exists(*iter,lapl))
     {
-      result = search_base.nodes[*iter];
+      // the link access property list is used for opening the node too,
+      // e.g. for the prefix of external links
+      result = search_base.nodes.get(*iter,lapl);
 
       search_path = Path(++iter,search_path.end());
       if(search_path.size()==0)
@@ -230,7 +232,7 @@ Node get_node(const Group &base,const Path &node_path,const property::LinkAccess
       }
       else
       {
-        return get_node(Group(result),search_path);
+        return get_node(Group(result),search_path,lapl);
       }
     }
     else
