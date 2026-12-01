@@ -95,8 +95,11 @@ class DLL_EXPORT SZip : public Filter
     //!
     void pixels_per_block(unsigned int pixels_per_block);
 
+    //! The filter is optional by default like in HDF5, the flag is applied
+    //! to the property list as requested.
+    //!
     virtual void operator()(const property::DatasetCreationList &dcpl,
-                            Availability flag=Availability::Mandatory) const override;
+                            Availability flag=Availability::Optional) const override;
   private:
     SZip::OptionMaskBase option_mask_;
     unsigned int pixels_per_block_;

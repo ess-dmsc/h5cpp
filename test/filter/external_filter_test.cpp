@@ -234,3 +234,62 @@ SCENARIO("checking the availability of filters") {
     REQUIRE_FALSE(filter::is_filter_available(31999));
   }
 }
+
+SCENARIO("availability of the built-in filters") {
+  property::DatasetCreationList dcpl;
+  dcpl.layout(property::DatasetLayout::Chunked);
+  dcpl.chunk({10});
+  GIVEN("built-in filters applied without a flag") {
+    filter::Deflate(9)(dcpl);
+    filter::Shuffle()(dcpl);
+    filter::NBit()(dcpl);
+    filter::Fletcher32()(dcpl);
+    THEN("they have the default availability of HDF5") {
+      filter::ExternalFilters filters;
+      auto flags = filters.fill(dcpl);
+      REQUIRE(flags.size() == 4lu);
+      REQUIRE(flags[0] == filter::Availability::Optional);
+      REQUIRE(flags[1] == filter::Availability::Optional);
+      REQUIRE(flags[2] == filter::Availability::Optional);
+      REQUIRE(flags[3] == filter::Availability::Mandatory);
+      REQUIRE_THAT(filters[0].cd_values(), Equals(CdValues{9u}));
+    }
+  }
+  GIVEN("built-in filters applied with an explicit flag") {
+    filter::Deflate(9)(dcpl, filter::Availability::Mandatory);
+    filter::Shuffle()(dcpl, filter::Availability::Mandatory);
+    filter::Fletcher32()(dcpl, filter::Availability::Optional);
+    THEN("the requested availability is set") {
+      filter::ExternalFilters filters;
+      auto flags = filters.fill(dcpl);
+      REQUIRE(flags.size() == 3lu);
+      REQUIRE(flags[0] == filter::Availability::Mandatory);
+      REQUIRE(flags[1] == filter::Availability::Mandatory);
+      REQUIRE(flags[2] == filter::Availability::Optional);
+      REQUIRE_THAT(filters[0].cd_values(), Equals(CdValues{9u}));
+    }
+    AND_THEN("a dataset with these filters can be written and read") {
+      auto f = file::create("filter_availability.h5",
+                            file::AccessFlags::Truncate);
+      node::Dataset dataset(f.root(), "data", datatype::create<int>(),
+                            dataspace::Simple({20}),
+                            property::LinkCreationList(), dcpl);
+      std::vector<int> data(20, 7);
+      dataset.write(data);
+      std::vector<int> buffer(20);
+      dataset.read(buffer);
+      REQUIRE(buffer == data);
+    }
+  }
+  GIVEN("a built-in filter applied through a reference to the base class") {
+    filter::Deflate deflate(5);
+    const filter::Filter &base = deflate;
+    base(dcpl);
+    THEN("the default of the base class is used, i.e. mandatory") {
+      filter::ExternalFilters filters;
+      auto flags = filters.fill(dcpl);
+      REQUIRE(flags.size() == 1lu);
+      REQUIRE(flags[0] == filter::Availability::Mandatory);
+    }
+  }
+}

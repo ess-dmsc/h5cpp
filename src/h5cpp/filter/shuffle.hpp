@@ -43,8 +43,11 @@ class DLL_EXPORT Shuffle : public Filter
 
     ~Shuffle() override;
 
+    //! The filter is optional by default like in HDF5, the flag is applied
+    //! to the property list as requested.
+    //!
     virtual void operator()(const property::DatasetCreationList &dcpl,
-                            Availability flag = Availability::Mandatory) const override;
+                            Availability flag = Availability::Optional) const override;
 
 };
 #ifdef __clang__

@@ -63,7 +63,9 @@ class DLL_EXPORT Filter
     //! \throws std::runtime_error in case of a failure
     //! \param dcpl reference to the dataset creation property list
     //! \param flag determines the availability requirement for a filter
-    //!             which is \e mandatory by default.
+    //!             which is \e mandatory by default. The built-in filters
+    //!             use the defaults of HDF5 when they are called directly,
+    //!             i.e. \e optional except for Fletcher32.
     //!
     virtual void operator()(const property::DatasetCreationList &dcpl,
                             Availability flag = Availability::Mandatory) const = 0;
@@ -100,6 +102,19 @@ class DLL_EXPORT Filter
     //!
     //! \param id the ID of the filter
     Filter(FilterID id);
+
+    //!
+    //! \brief sets the availability flag of the filter in a property list
+    //!
+    //! Changes the flag of the filter added to the property list, e.g. by
+    //! a function like H5Pset_deflate, if it differs from the requested one.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \param dcpl reference to the dataset creation property list
+    //! \param flag the requested availability of the filter
+    //!
+    void apply_availability(const property::DatasetCreationList &dcpl,
+                            Availability flag) const;
 
   private:
     FilterID id_;

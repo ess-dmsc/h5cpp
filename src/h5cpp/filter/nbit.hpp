@@ -60,8 +60,11 @@ class DLL_EXPORT NBit : public Filter
     //! \param dcpl reference to the dataset creation property list
     //! \param flag availability flag
     //!
+    //! The filter is optional by default like in HDF5, the flag is applied
+    //! to the property list as requested.
+    //!
     virtual void operator()(const property::DatasetCreationList &dcpl,
-                            Availability flag = Availability::Mandatory) const override;
+                            Availability flag = Availability::Optional) const override;
 };
 #ifdef __clang__
 #pragma clang diagnostic pop
