@@ -270,32 +270,33 @@ Group get_group(const Group &base,const Path &group_path,
 Dataset get_dataset(const Group &base,const Path &dataset_path,
                     const property::LinkAccessList &lapl)
 {
-  // a dataset access property list is applied by opening the dataset
-  // with H5Dopen, e.g. the external file prefix or the chunk cache
-  if(lapl.get_class() == property::kDatasetAccess)
-  {
-    hid_t id = -1;
-    H5E_BEGIN_TRY {
-      id = H5Dopen2(static_cast<hid_t>(base),
-                    static_cast<std::string>(dataset_path).c_str(),
-                    static_cast<hid_t>(lapl));
-    } H5E_END_TRY;
-    if(id >= 0)
-    {
-      ObjectHandle handle(id);
-      Group parent = get_real_base(base,dataset_path,lapl);
-      return Dataset(Node(std::move(handle),
-                          Link(parent.link().file(),parent.link().path(),
-                               dataset_path.name())));
-    }
-  }
-
   Node n = get_node(base,dataset_path,lapl);
   if(!is_dataset(n))
   {
     std::stringstream ss;
     ss<<"Node ["<<n.link().path()<<"] is not a dataset!";
     throw std::runtime_error(ss.str());
+  }
+
+  // a dataset access property list, e.g. with the external file prefix or
+  // the chunk cache, is applied by reopening the dataset with H5Dopen.
+  // The node handle is released first, since HDF5 refuses to open a dataset
+  // which is already open with different access properties.
+  if(lapl.get_class() == property::kDatasetAccess)
+  {
+    Link link = n.link();
+    n = Node();
+    hid_t id = H5Dopen2(static_cast<hid_t>(base),
+                        static_cast<std::string>(dataset_path).c_str(),
+                        static_cast<hid_t>(lapl));
+    if(id < 0)
+    {
+      std::stringstream ss;
+      ss<<"Failure opening dataset ["<<link.path()
+        <<"] with the dataset access property list!";
+      error::Singleton::instance().throw_with_stack(ss.str());
+    }
+    return Dataset(Node(ObjectHandle(id),link));
   }
 
   return n;

@@ -204,32 +204,73 @@ void Group::remove(const Path &path,
   hdf5::node::remove(*this, path, lapl);
 }
 
+namespace {
+
+//
+// finds the node referenced by a path, checking each path element before
+// it is opened, so a missing node is not an exception
+//
+bool find_node(const Group &base, const Path &path,
+               const property::LinkAccessList &lapl, Node &result)
+{
+  if(path.is_root())
+  {
+    result = base.link().file().root();
+    return true;
+  }
+  if(path.size() == 0)
+  {
+    result = base;
+    return true;
+  }
+
+  Group parent = path.absolute() ? base.link().file().root() : base;
+  size_t index = 0;
+  for(const auto &name: path)
+  {
+    if(!parent.nodes.exists(name, lapl))
+      return false;
+    Node node = parent.nodes[name];
+    if(++index == path.size())
+    {
+      result = node;
+      return true;
+    }
+    if(!is_group(node))
+      return false;
+    parent = Group(node);
+  }
+  return false;
+}
+
+}
+
 bool Group::has_group(const Path &path, const property::LinkAccessList &lapl) const noexcept
 {
-  bool ret = false;
   try
   {
-    ret = hdf5::node::is_group(hdf5::node::get_node(*this, path, lapl));
+    Node node;
+    return find_node(*this, path, lapl, node) && hdf5::node::is_group(node);
   }
   catch (...)
   {
+    // only for failures of the HDF5 library, e.g. a closed file
     return false;
   }
-  return ret;
 }
 
 bool Group::has_dataset(const Path &path, const property::LinkAccessList &lapl) const noexcept
 {
-  bool ret = false;
   try
   {
-    ret = hdf5::node::is_dataset(hdf5::node::get_node(*this, path, lapl));
+    Node node;
+    return find_node(*this, path, lapl, node) && hdf5::node::is_dataset(node);
   }
   catch (...)
   {
+    // only for failures of the HDF5 library, e.g. a closed file
     return false;
   }
-  return ret;
 }
 
 Group Group::get_group(const Path &path, const property::LinkAccessList &lapl) const

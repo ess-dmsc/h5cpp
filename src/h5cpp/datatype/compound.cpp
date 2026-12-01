@@ -105,20 +105,15 @@ size_t Compound::field_offset(const std::string &name) const {
 }
 
 size_t Compound::field_offset(size_t index) const {
-  size_t offset = H5Tget_member_offset(static_cast<hid_t>(*this), static_cast<unsigned>(index));
-  if (offset == 0) {
-    // if offset == 0, there could be a field at 0, or there could be nothing
-    try {
-      field_class(index);
-    }
-    catch (const std::runtime_error &) {
-      std::stringstream ss;
-      ss << "Failure to obtain offset for field [" << index << "] in compound type!";
-      std::throw_with_nested(std::runtime_error(ss.str()));
-    }
+  // H5Tget_member_offset returns 0 for a field at 0 as well as for a
+  // failure, so the index is checked first
+  if (index >= number_of_fields()) {
+    std::stringstream ss;
+    ss << "Failure to obtain offset for field [" << index << "] in compound type!";
+    throw std::runtime_error(ss.str());
   }
 
-  return offset;
+  return H5Tget_member_offset(static_cast<hid_t>(*this), static_cast<unsigned>(index));
 }
 
 Class Compound::field_class(const std::string &name) const {
