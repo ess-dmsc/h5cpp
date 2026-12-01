@@ -37,7 +37,18 @@ namespace hdf5 {
 namespace filter {
 
 bool is_filter_available(FilterID id){
-  return H5Zfilter_avail(id);
+  // identifiers outside of the valid range cannot belong to a filter
+  if(id < 0 || id > H5Z_FILTER_MAX)
+    return false;
+
+  htri_t result = H5Zfilter_avail(id);
+  if(result < 0)
+  {
+    std::stringstream ss;
+    ss << "Failure checking the availability of filter " << id << "!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+  return result > 0;
 }
 
 

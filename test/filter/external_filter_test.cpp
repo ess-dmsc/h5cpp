@@ -220,3 +220,17 @@ SCENARIO("reading the parameters of several filters") {
     }
   }
 }
+
+SCENARIO("checking the availability of filters") {
+  THEN("built-in filters are available") {
+    REQUIRE(filter::is_filter_available(H5Z_FILTER_DEFLATE));
+    REQUIRE(filter::is_filter_available(H5Z_FILTER_SHUFFLE));
+  }
+  THEN("identifiers outside of the valid range are not available") {
+    REQUIRE_FALSE(filter::is_filter_available(-1));
+    REQUIRE_FALSE(filter::is_filter_available(H5Z_FILTER_MAX + 1));
+  }
+  THEN("an unregistered identifier is not available") {
+    REQUIRE_FALSE(filter::is_filter_available(31999));
+  }
+}

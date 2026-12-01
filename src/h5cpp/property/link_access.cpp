@@ -28,6 +28,7 @@
 #include <h5cpp/property/link_access.hpp>
 #include <h5cpp/error/error.hpp>
 #include <sstream>
+#include <vector>
 
 namespace hdf5 {
 namespace property {
@@ -68,7 +69,20 @@ void LinkAccessList::maximum_link_traversals(size_t size) const {
 }
 
 fs::path LinkAccessList::external_link_prefix() const {
-  return elink_prefix_;
+  // the prefix is read from the property list, which may have been set
+  // outside of this instance, e.g. for a list obtained from HDF5
+  ssize_t size = H5Pget_elink_prefix(static_cast<hid_t>(*this), nullptr, 0);
+  if (size < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the size of the external link prefix!");
+  }
+  std::vector<char> buffer(static_cast<size_t>(size) + 1, '\0');
+  if (H5Pget_elink_prefix(static_cast<hid_t>(*this), buffer.data(),
+                          buffer.size()) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the external link prefix!");
+  }
+  return fs::path(std::string(buffer.data()));
 }
 
 void LinkAccessList::external_link_prefix(const fs::path &path) {
