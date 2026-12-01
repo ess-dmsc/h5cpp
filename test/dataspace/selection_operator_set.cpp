@@ -66,3 +66,23 @@ SCENARIO("testing the operators for selection operations") {
     }
   }
 }
+
+SCENARIO("appending hyperslabs to a selection list") {
+  Hyperslab h1({0}, {1});
+  Hyperslab h2({3}, {1});
+  Hyperslab h3({6}, {2});
+  GIVEN("a selection list of two hyperslabs") {
+    auto selections = h1 | h2;
+    WHEN("appending a third hyperslab") {
+      selections | h3;
+      THEN("all hyperslabs are selected") {
+        REQUIRE(selections.size() == 3lu);
+        Simple space({10});
+        space.selection.all();
+        for (const auto &selection : selections)
+          space.selection(selection.operation, *selection.selection);
+        REQUIRE(space.selection.size() == 4lu);
+      }
+    }
+  }
+}

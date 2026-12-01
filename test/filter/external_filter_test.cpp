@@ -193,3 +193,30 @@ SCENARIO("External filter Blosc LZ4") {
     }
   }
 }
+
+SCENARIO("reading the parameters of several filters") {
+  property::DatasetCreationList dcpl;
+  dcpl.layout(property::DatasetLayout::Chunked);
+  dcpl.chunk({10});
+  GIVEN("a filter without parameters followed by a filter with parameters") {
+    filter::Fletcher32()(dcpl);
+    filter::Deflate(9)(dcpl);
+    THEN("the parameters of every filter are read") {
+      filter::ExternalFilters filters;
+      auto flags = filters.fill(dcpl);
+      REQUIRE(filters.size() == 2lu);
+      REQUIRE(flags.size() == 2lu);
+      REQUIRE(filters[0].id() == static_cast<int>(H5Z_FILTER_FLETCHER32));
+      REQUIRE(filters[0].cd_values().empty());
+      REQUIRE(filters[1].id() == static_cast<int>(H5Z_FILTER_DEFLATE));
+      REQUIRE_THAT(filters[1].cd_values(), Equals(CdValues{9u}));
+    }
+    THEN("the filters can be read without their names") {
+      filter::ExternalFilters filters;
+      filters.fill(dcpl, 16, 0);
+      REQUIRE(filters.size() == 2lu);
+      REQUIRE(filters[1].name().empty());
+      REQUIRE_THAT(filters[1].cd_values(), Equals(CdValues{9u}));
+    }
+  }
+}

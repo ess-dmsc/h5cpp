@@ -86,11 +86,14 @@ const std::vector<Availability> ExternalFilters::fill(const property::DatasetCre
   std::vector<Availability> flags;
   size_t nfilters = dcpl.nfilters();
   unsigned int flag;
-  size_t cd_number = max_cd_number;
   std::vector<char> fname(max_name_size);
 
   for(unsigned int nf=0; nf != nfilters; nf++)
   {
+    // the number of parameters is the size of the buffer on input and
+    // the number of parameters of the filter on output, so it has to be
+    // reset for every filter
+    size_t cd_number = max_cd_number;
     std::vector<unsigned int> cd_values(max_cd_number);
     int filter_id = H5Pget_filter(static_cast<hid_t>(dcpl),
 			      nf,
@@ -122,8 +125,12 @@ const std::vector<Availability> ExternalFilters::fill(const property::DatasetCre
     }
 
     Availability fflag = static_cast<Availability>(flag);
-    fname[max_name_size - 1] = '\0';
-    std::string name(fname.data());
+    std::string name;
+    if(!fname.empty())
+    {
+      fname[max_name_size - 1] = '\0';
+      name = std::string(fname.data());
+    }
     push_back(ExternalFilter(filter_id, cd_values, name));
     flags.push_back(fflag);
   }

@@ -222,7 +222,8 @@ SelectionList operator|(const Hyperslab &a, const Hyperslab &b) {
 }
 
 SelectionList &operator|(SelectionList &selections, const Hyperslab &b) {
-  selections.push_back({SelectionOperation::Set,
+  // the hyperslab is added to the previous selections
+  selections.push_back({SelectionOperation::Or,
                         Selection::SharedPointer(new Hyperslab(b))});
   return selections;
 }

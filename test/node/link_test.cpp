@@ -117,3 +117,23 @@ SCENARIO("testing basic HDF5 link operations") {
     }
   }
 }
+
+SCENARIO("existence of special links") {
+  auto f = file::create("link_test_special.h5", file::AccessFlags::Truncate);
+  auto root = f.root();
+  root.create_dataset("data", datatype::create<int>(), dataspace::Scalar());
+  GIVEN("the link of the root group") {
+    auto l = root.link();
+    THEN("the link exists and is resolvable") {
+      REQUIRE(l.exists());
+      REQUIRE(l.is_resolvable());
+    }
+  }
+  GIVEN("a link below a dataset") {
+    node::Link l(f, Path("/data"), "x");
+    THEN("the link neither exists nor is resolvable") {
+      REQUIRE_FALSE(l.exists());
+      REQUIRE_FALSE(l.is_resolvable());
+    }
+  }
+}
