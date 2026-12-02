@@ -231,20 +231,15 @@ bool Link::exists() const
 
 bool Link::is_resolvable() const
 {
-  if(exists())
-  {
-    try
-    {
-      *(*this);
-      return true;
-    }
-    catch(...)
-    {
-      return false;
-    }
-  }
-  else
+  if(!exists())
     return false;
+
+  if(name_ == "/")
+    return true;
+
+  // checks if the object referenced by the link exists, i.e. without
+  // opening it, which would fail for dangling soft or external links
+  return parent().nodes.exists(name_);
 }
 
 

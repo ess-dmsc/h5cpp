@@ -28,6 +28,9 @@
 #include <h5cpp/property/property_class.hpp>
 #include <h5cpp/property/dataset_creation.hpp>
 #include <h5cpp/core/utilities.hpp>
+#include <algorithm>
+#include <sstream>
+#include <vector>
 
 namespace hdf5 {
 namespace property {
@@ -227,6 +230,61 @@ unsigned int DatasetCreationList::nfilters() const{
 
 }
 
+
+void DatasetCreationList::external(const ExternalFile &file) const {
+  if (H5Pset_external(static_cast<hid_t>(*this), file.name().string().c_str(),
+                      file.offset(), file.size()) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure adding the external file " + file.name().string() + "!");
+  }
+}
+
+void DatasetCreationList::external(const fs::path &name, off_t offset,
+                                   hsize_t size) const {
+  external(ExternalFile(name, offset, size));
+}
+
+size_t DatasetCreationList::external_count() const {
+  int count = H5Pget_external_count(static_cast<hid_t>(*this));
+  if (count < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the number of external files!");
+  }
+  return signed2unsigned<size_t>(count);
+}
+
+ExternalFile DatasetCreationList::external(size_t index) const {
+  if (index >= external_count()) {
+    std::stringstream ss;
+    ss << "External file index " << index << " is out of range!";
+    throw std::runtime_error(ss.str());
+  }
+  // H5Pget_external truncates the name to the buffer size
+  std::vector<char> buffer(256);
+  off_t offset = 0;
+  hsize_t size = 0;
+  while (true) {
+    std::fill(buffer.begin(), buffer.end(), '\0');
+    if (H5Pget_external(static_cast<hid_t>(*this),
+                        static_cast<unsigned>(index), buffer.size(),
+                        buffer.data(), &offset, &size) < 0) {
+      error::Singleton::instance().throw_with_stack(
+          "Failure retrieving the external file!");
+    }
+    if (buffer.back() == '\0' && buffer[buffer.size() - 2] == '\0')
+      break;
+    buffer.resize(buffer.size() * 2);
+  }
+  return ExternalFile(fs::path(std::string(buffer.data())), offset, size);
+}
+
+std::vector<ExternalFile> DatasetCreationList::externals() const {
+  std::vector<ExternalFile> files;
+  size_t count = external_count();
+  for (size_t index = 0; index < count; ++index)
+    files.push_back(external(index));
+  return files;
+}
 
 } // namespace property
 } // namespace hdf5

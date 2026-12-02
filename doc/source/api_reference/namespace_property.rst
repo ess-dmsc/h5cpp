@@ -63,6 +63,12 @@ Classes
 .. doxygenclass:: hdf5::property::DatatypeAccessList
    :members:
 
+:cpp:class:`ExternalFile`
+-------------------------
+
+.. doxygenclass:: hdf5::property::ExternalFile
+   :members:
+
 :cpp:class:`FileAccessList`
 ---------------------------
 

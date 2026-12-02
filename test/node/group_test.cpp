@@ -300,6 +300,31 @@ SCENARIO("testing group convenience functions") {
     }
   }
 
+  GIVEN("nested groups with a dataset") {
+    auto g = r.create_group("group_1");
+    auto sub = g.create_group("sub");
+    sub.create_dataset("data", dt, ds);
+    node::link("/missing", g, "dangling");
+    THEN("existing nested groups and datasets are found") {
+      REQUIRE(r.has_group("group_1/sub"));
+      REQUIRE(r.has_dataset("group_1/sub/data"));
+      REQUIRE(sub.has_group("/group_1"));
+      REQUIRE(sub.has_dataset("/group_1/sub/data"));
+      REQUIRE(sub.has_group("/"));
+    }
+    THEN("groups and datasets are distinguished") {
+      REQUIRE_FALSE(r.has_dataset("group_1/sub"));
+      REQUIRE_FALSE(r.has_group("group_1/sub/data"));
+    }
+    THEN("missing paths are not found") {
+      REQUIRE_FALSE(r.has_group("group_1/missing"));
+      REQUIRE_FALSE(r.has_dataset("missing/sub/data"));
+      REQUIRE_FALSE(r.has_dataset("group_1/sub/data/below"));
+      REQUIRE_FALSE(r.has_group("group_1/dangling"));
+      REQUIRE_FALSE(r.has_dataset("group_1/dangling"));
+    }
+  }
+
   GIVEN("a group and a dataset below the root group") {
     auto g = r.create_group("group_1");
     auto d = r.create_dataset("data_1", dt, ds);

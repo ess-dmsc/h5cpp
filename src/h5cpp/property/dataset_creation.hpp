@@ -27,7 +27,9 @@
 #pragma once
 
 #include <iostream>
+#include <vector>
 #include <h5cpp/property/object_creation.hpp>
+#include <h5cpp/core/filesystem.hpp>
 #include <h5cpp/core/types.hpp>
 #include <h5cpp/datatype/datatype.hpp>
 #include <h5cpp/datatype/type_trait.hpp>
@@ -104,6 +106,64 @@ enum class DatasetLayout : std::underlying_type<H5D_layout_t>::type {
 };
 
 DLL_EXPORT std::ostream &operator<<(std::ostream &stream, const DatasetLayout &layout);
+
+//!
+//! \brief external file of a dataset
+//!
+//! A segment of a raw binary file which stores the data of a contiguous
+//! dataset, i.e. the data is not copied into the HDF5 file.
+//! The segment starts at an offset in bytes, e.g. after a file header,
+//! and has a size in bytes.  Only the last external file of a dataset can
+//! have an unlimited size.
+//!
+//! \sa DatasetCreationList::external
+//!
+class DLL_EXPORT ExternalFile {
+ public:
+  //!
+  //! \brief default constructor
+  //!
+  ExternalFile() = default;
+
+  //!
+  //! \brief constructor
+  //!
+  //! \param name name of the raw binary file, a relative name is resolved
+  //!             with the external file prefix of the dataset access
+  //!             property list or with the current working directory
+  //! \param offset offset of the data in the file in bytes
+  //! \param size size of the data in the file in bytes, H5F_UNLIMITED
+  //!             for an unlimited size
+  //!
+  ExternalFile(const fs::path &name, off_t offset = 0,
+               hsize_t size = H5F_UNLIMITED)
+      : name_(name), offset_(offset), size_(size) {}
+
+  //!
+  //! \brief name of the file
+  //!
+  const fs::path &name() const noexcept { return name_; }
+
+  //!
+  //! \brief offset of the data in the file in bytes
+  //!
+  off_t offset() const noexcept { return offset_; }
+
+  //!
+  //! \brief size of the data in the file in bytes
+  //!
+  hsize_t size() const noexcept { return size_; }
+
+  //!
+  //! \brief true if the size is unlimited
+  //!
+  bool unlimited() const noexcept { return size_ == H5F_UNLIMITED; }
+
+ private:
+  fs::path name_;
+  off_t offset_ = 0;
+  hsize_t size_ = H5F_UNLIMITED;
+};
 
 //!
 //! \brief dataset creation property list
@@ -231,6 +291,58 @@ class DLL_EXPORT DatasetCreationList : public ObjectCreationList {
   //! \brief get a number of filters
   //!
   unsigned int nfilters() const;
+
+  //!
+  //! \brief append an external file to the dataset storage
+  //!
+  //! The data of the dataset is stored in segments of raw binary files
+  //! instead of the HDF5 file, in the order the files are appended.
+  //! The dataset has to be contiguous, i.e. without chunks and filters,
+  //! and the data in the files has to have the type and the byte order of
+  //! the dataset.  The total size of the files has to fit the dataspace.
+  //! Only the first dimension of the dataspace can be unlimited and only
+  //! if the last file has an unlimited size.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \param file external file
+  //! \sa externals()
+  //!
+  void external(const ExternalFile &file) const;
+
+  //!
+  //! \brief append an external file to the dataset storage
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \param name name of the raw binary file
+  //! \param offset offset of the data in the file in bytes
+  //! \param size size of the data in the file in bytes, H5F_UNLIMITED
+  //!             for an unlimited size
+  //! \sa external(const ExternalFile &file)
+  //!
+  void external(const fs::path &name, off_t offset = 0,
+                hsize_t size = H5F_UNLIMITED) const;
+
+  //!
+  //! \brief get the number of external files
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //!
+  size_t external_count() const;
+
+  //!
+  //! \brief get an external file
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \param index index of the external file
+  //!
+  ExternalFile external(size_t index) const;
+
+  //!
+  //! \brief get all external files
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //!
+  std::vector<ExternalFile> externals() const;
 };
 
 template<typename T>

@@ -24,6 +24,7 @@
 //
 #include <sstream>
 #include <h5cpp/node/functions.hpp>
+#include <h5cpp/property/property_class.hpp>
 
 namespace hdf5 {
 namespace node {
@@ -275,6 +276,27 @@ Dataset get_dataset(const Group &base,const Path &dataset_path,
     std::stringstream ss;
     ss<<"Node ["<<n.link().path()<<"] is not a dataset!";
     throw std::runtime_error(ss.str());
+  }
+
+  // a dataset access property list, e.g. with the external file prefix or
+  // the chunk cache, is applied by reopening the dataset with H5Dopen.
+  // The node handle is released first, since HDF5 refuses to open a dataset
+  // which is already open with different access properties.
+  if(lapl.get_class() == property::kDatasetAccess)
+  {
+    Link link = n.link();
+    n = Node();
+    hid_t id = H5Dopen2(static_cast<hid_t>(base),
+                        static_cast<std::string>(dataset_path).c_str(),
+                        static_cast<hid_t>(lapl));
+    if(id < 0)
+    {
+      std::stringstream ss;
+      ss<<"Failure opening dataset ["<<link.path()
+        <<"] with the dataset access property list!";
+      error::Singleton::instance().throw_with_stack(ss.str());
+    }
+    return Dataset(Node(ObjectHandle(id),link));
   }
 
   return n;

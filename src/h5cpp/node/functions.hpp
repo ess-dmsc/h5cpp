@@ -317,6 +317,10 @@ DLL_EXPORT Group get_group(const Group &base,
 //! Dataspace space = get_dataset(root,"run_01/sensors/temperature").dataspace();
 //! \endcode
 //!
+//! If `lapl` is a dataset access property list its properties, e.g. the
+//! external file prefix or the chunk cache, are applied to the dataset
+//! unless the dataset is already open.
+//!
 //! \throws std::runtime_error in case of a failure
 //! \param base base group
 //! \param path path to dataset

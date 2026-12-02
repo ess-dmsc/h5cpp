@@ -26,6 +26,7 @@
 //
 
 #include <sstream>
+#include <vector>
 #include <h5cpp/property/dataset_access.hpp>
 #include <h5cpp/property/property_class.hpp>
 #include <h5cpp/error/error.hpp>
@@ -133,6 +134,29 @@ VirtualDataView DatasetAccessList::virtual_view() const {
   }
 
   return static_cast<VirtualDataView>(view);
+}
+
+void DatasetAccessList::efile_prefix(const fs::path &prefix) const {
+  if (H5Pset_efile_prefix(static_cast<hid_t>(*this),
+                          prefix.string().c_str()) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure setting the external file prefix!");
+  }
+}
+
+fs::path DatasetAccessList::efile_prefix() const {
+  ssize_t size = H5Pget_efile_prefix(static_cast<hid_t>(*this), nullptr, 0);
+  if (size < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the size of the external file prefix!");
+  }
+  std::vector<char> buffer(static_cast<size_t>(size) + 1, '\0');
+  if (H5Pget_efile_prefix(static_cast<hid_t>(*this), buffer.data(),
+                          buffer.size()) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the external file prefix!");
+  }
+  return fs::path(std::string(buffer.data()));
 }
 
 #endif

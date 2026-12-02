@@ -30,6 +30,40 @@ Provided that the dataset has a chunked layout one can alter its size.
     stick to the API names as close as possible in order to avoid confusion 
     for people how know the C-API.
 
+Datasets with external files
+============================
+
+The data of a contiguous dataset can be stored in raw binary files instead
+of the HDF5 file, e.g. detector frames written by a camera.  The files are
+appended to the dataset creation property list with
+:cpp:func:`hdf5::property::DatasetCreationList::external` as segments with
+an offset and a size in bytes.  The data in the files has to have the type
+and the byte order of the dataset.
+
+.. code-block:: cpp
+
+    using namespace hdf5;
+
+    // 2x3 uint32 values after a 16 byte header
+    property::DatasetCreationList dcpl;
+    dcpl.external("frames.raw", 16, 2 * 3 * sizeof(uint32_t));
+
+    // relative file names are resolved in the directory of the HDF5 file
+    property::DatasetAccessList dapl;
+    dapl.efile_prefix("${ORIGIN}");
+
+    node::Dataset dataset(file.root(), "data", datatype::create<uint32_t>(),
+                          dataspace::Simple({2, 3}),
+                          property::LinkCreationList(), dcpl, dapl);
+
+    // opening the dataset later requires the prefix as well
+    auto reopened = file.root().get_dataset("data", dapl);
+
+Chunks and filters cannot be used with external files.  Only the first
+dimension can be unlimited and only if the last file has an unlimited size,
+see :cpp:class:`hdf5::property::ExternalFile`.  Without a prefix relative
+names are resolved in the current working directory.
+
 Reading and writing data
 ========================
 

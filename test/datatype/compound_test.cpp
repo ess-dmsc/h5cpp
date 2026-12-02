@@ -204,6 +204,12 @@ SCENARIO("creating compound data type for a complex number type") {
         THEN("the offset of the field with name 'real' is 0") {
           REQUIRE(type.field_offset("real") == 0ul);
         }
+        THEN("the offset of the field 'imag' is its offset in the struct") {
+          REQUIRE(type.field_offset(1) == HOFFSET(complex_struct, imag));
+        }
+        THEN("the offset of a non-existing field throws") {
+          REQUIRE_THROWS_AS(type.field_offset(2), std::runtime_error);
+        }
         AND_GIVEN("a double datat type") {
           auto t = datatype::create<double>();
           THEN("the type of field 0 is the same") { REQUIRE(type[0] == t); }
