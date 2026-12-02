@@ -216,14 +216,21 @@ Node Link::operator*() const
 
 bool Link::exists() const
 {
+  // the root group of a file always exists
+  if(name_ == "/")
+    return parent_file_.is_valid();
+
   Group parent = parent_file_.root();
 
   for(auto link_name: parent_path_)
   {
-    if(parent.nodes.exists(link_name))
-      parent = parent.nodes[link_name];
-    else
+    if(!parent.nodes.exists(link_name))
       return false;
+    Node node = parent.nodes[link_name];
+    // a link below a dataset or a datatype cannot exist
+    if(!is_group(node))
+      return false;
+    parent = Group(node);
   }
 
   return parent.links.exists(name_);
@@ -231,11 +238,11 @@ bool Link::exists() const
 
 bool Link::is_resolvable() const
 {
+  if(name_ == "/")
+    return exists();
+
   if(!exists())
     return false;
-
-  if(name_ == "/")
-    return true;
 
   // checks if the object referenced by the link exists, i.e. without
   // opening it, which would fail for dangling soft or external links

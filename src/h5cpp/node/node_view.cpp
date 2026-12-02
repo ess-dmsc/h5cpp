@@ -87,6 +87,25 @@ Node NodeView::operator[](const std::string &name) const
 
 }
 
+Node NodeView::get(const std::string &name,
+                   const property::LinkAccessList &lapl) const
+{
+  if(!Path(name).is_name())
+  {
+    throw std::runtime_error("["+name+"] is not a valid name for a child object!");
+  }
+
+  hid_t id  = H5Oopen(static_cast<hid_t>(group()),
+                      name.c_str(),
+                      static_cast<hid_t>(lapl));
+  if(id<0)
+  {
+    error::Singleton::instance().throw_with_stack("Failure open child node ["+name+"]!");
+  }
+
+  return Node(ObjectHandle(id),Link(group().link().file(),group().link().path(),name));
+}
+
 bool NodeView::exists(const std::string &name, const property::LinkAccessList &lapl) const
 {
   //we first have to check whether the link exists

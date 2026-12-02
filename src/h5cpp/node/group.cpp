@@ -230,7 +230,7 @@ bool find_node(const Group &base, const Path &path,
   {
     if(!parent.nodes.exists(name, lapl))
       return false;
-    Node node = parent.nodes[name];
+    Node node = parent.nodes.get(name, lapl);
     if(++index == path.size())
     {
       result = node;

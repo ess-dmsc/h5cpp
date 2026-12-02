@@ -32,6 +32,7 @@
 #include <catch2/catch_all.hpp>
 #endif
 #include <h5cpp/property/link_access.hpp>
+#include <h5cpp/property/dataset_access.hpp>
 #include <h5cpp/property/property_class.hpp>
 #include <h5cpp/core/utilities.hpp>
 #include "../utilities.hpp"
@@ -97,6 +98,31 @@ SCENARIO("setting the external link prefix on a LinkAccessList") {
       AND_THEN("read it back") {
         REQUIRE(lapl.external_link_prefix().string() == prefix);
       }
+    }
+  }
+}
+
+SCENARIO("reading the external link prefix set outside of the instance") {
+  GIVEN("a link access property list with a prefix set by HDF5") {
+    hid_t id = H5Pcreate(H5P_LINK_ACCESS);
+    REQUIRE(H5Pset_elink_prefix(id, "/data/external") >= 0);
+    pl::LinkAccessList lapl{hdf5::ObjectHandle(id)};
+    THEN("the prefix is read from the list") {
+      REQUIRE(lapl.external_link_prefix() == fs::path("/data/external"));
+    }
+  }
+  GIVEN("a dataset access property list with a prefix set by HDF5") {
+    hid_t id = H5Pcreate(H5P_DATASET_ACCESS);
+    REQUIRE(H5Pset_elink_prefix(id, "/data/other") >= 0);
+    pl::DatasetAccessList dapl{hdf5::ObjectHandle(id)};
+    THEN("the prefix is read from the list") {
+      REQUIRE(dapl.external_link_prefix() == fs::path("/data/other"));
+    }
+  }
+  GIVEN("a default link access property list") {
+    pl::LinkAccessList lapl;
+    THEN("the prefix is empty") {
+      REQUIRE(lapl.external_link_prefix().empty());
     }
   }
 }
