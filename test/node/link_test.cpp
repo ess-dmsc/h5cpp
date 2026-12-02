@@ -117,3 +117,67 @@ SCENARIO("testing basic HDF5 link operations") {
     }
   }
 }
+
+SCENARIO("existence of special links") {
+  auto f = file::create("link_test_special.h5", file::AccessFlags::Truncate);
+  auto root = f.root();
+  root.create_dataset("data", datatype::create<int>(), dataspace::Scalar());
+  GIVEN("the link of the root group") {
+    auto l = root.link();
+    THEN("the link exists and is resolvable") {
+      REQUIRE(l.exists());
+      REQUIRE(l.is_resolvable());
+    }
+  }
+  GIVEN("a link below a dataset") {
+    node::Link l(f, Path("/data"), "x");
+    THEN("the link neither exists nor is resolvable") {
+      REQUIRE_FALSE(l.exists());
+      REQUIRE_FALSE(l.is_resolvable());
+    }
+  }
+}
+
+SCENARIO("following external links with a link access property list") {
+  fs::path dir = fs::absolute("link_test_elink_dir");
+  fs::create_directories(dir);
+  {
+    auto target = file::create(dir / "elink_target.h5",
+                               file::AccessFlags::Truncate);
+    auto g = target.root().create_group("g");
+    g.create_dataset("d", datatype::create<int>(), dataspace::Scalar());
+  }
+  auto f = file::create("link_test_elink.h5", file::AccessFlags::Truncate);
+  auto root = f.root();
+  // the target file is found only with the prefix of external links
+  node::link("elink_target.h5", "/g", root, "ext");
+  property::LinkAccessList lapl;
+  lapl.external_link_prefix(dir);
+
+  GIVEN("the link access property list with the prefix") {
+    THEN("the target group is opened") {
+      auto node = node::get_node(root, "ext", lapl);
+      REQUIRE(node::is_group(node));
+      REQUIRE(root.get_group("ext", lapl).has_dataset("d"));
+      REQUIRE(root.has_group("ext", lapl));
+    }
+    THEN("nodes below the target group are opened") {
+      REQUIRE(node::is_dataset(node::get_node(root, "ext/d", lapl)));
+      REQUIRE(root.has_dataset("ext/d", lapl));
+      REQUIRE_NOTHROW(root.get_dataset("ext/d", lapl));
+      REQUIRE_NOTHROW(root.get_dataset("/ext/d", lapl));
+    }
+    THEN("a dataset access property list with the prefix works too") {
+      property::DatasetAccessList dapl;
+      dapl.external_link_prefix(dir);
+      REQUIRE_NOTHROW(root.get_dataset("ext/d", dapl));
+    }
+  }
+  GIVEN("the default link access property list") {
+    THEN("the target is not found") {
+      REQUIRE_FALSE(root.has_group("ext"));
+      REQUIRE_FALSE(root.has_dataset("ext/d"));
+      REQUIRE_THROWS_AS(node::get_node(root, "ext"), std::runtime_error);
+    }
+  }
+}
