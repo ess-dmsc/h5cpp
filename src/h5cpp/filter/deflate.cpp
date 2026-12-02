@@ -70,12 +70,13 @@ void Deflate::level(unsigned int value)
 }
 
 void Deflate::operator()(const property::DatasetCreationList &dcpl,
-                         Availability) const
+                         Availability flag) const
 {
   if(H5Pset_deflate(static_cast<hid_t>(dcpl),level_)<0)
   {
     error::Singleton::instance().throw_with_stack("Could not apply Deflate filter!");
   }
+  apply_availability(dcpl, flag);
 }
 
 } // namespace filter

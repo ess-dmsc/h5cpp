@@ -36,8 +36,10 @@ namespace filter {
 //!
 //! Checks if external filter is installed
 //!
+//! \throws std::runtime_error in case of a failure of the HDF5 library
 //! \param id the ID of the filter
-//! \return status flag if the filter available
+//! \return status flag if the filter available, false for identifiers
+//!         outside of the valid range of filter identifiers
 //!
 DLL_EXPORT bool is_filter_available(FilterID id);
 

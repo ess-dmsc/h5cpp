@@ -24,6 +24,8 @@
 //
 
 #include <h5cpp/filter/filter.hpp>
+#include <sstream>
+#include <vector>
 
 namespace hdf5 {
 namespace filter {
@@ -38,6 +40,43 @@ Filter::Filter(FilterID id):
 
 Filter::~Filter()
 {}
+
+void Filter::apply_availability(const property::DatasetCreationList &dcpl,
+                                Availability flag) const
+{
+  // the number of parameters is the size of the buffer on input and the
+  // number of parameters of the filter on output
+  unsigned int flags = 0;
+  size_t nelmts = 0;
+  if(H5Pget_filter_by_id2(static_cast<hid_t>(dcpl), id_, &flags, &nelmts,
+                          nullptr, 0, nullptr, nullptr) < 0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to read the parameters of filter "<<id_<<"!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+  const unsigned int requested = static_cast<unsigned int>(flag);
+  if((flags & H5Z_FLAG_OPTIONAL) == requested)
+    return;
+
+  std::vector<unsigned int> cd_values(nelmts);
+  if(nelmts > 0 &&
+     H5Pget_filter_by_id2(static_cast<hid_t>(dcpl), id_, &flags, &nelmts,
+                          cd_values.data(), 0, nullptr, nullptr) < 0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to read the parameters of filter "<<id_<<"!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+  flags = (flags & ~static_cast<unsigned int>(H5Z_FLAG_OPTIONAL)) | requested;
+  if(H5Pmodify_filter(static_cast<hid_t>(dcpl), id_, flags, nelmts,
+                      cd_values.data()) < 0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to set the availability of filter "<<id_<<"!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+}
 
 FilterID Filter::id() const noexcept
 {

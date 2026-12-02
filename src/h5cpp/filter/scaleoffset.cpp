@@ -69,12 +69,13 @@ void ScaleOffset::scale_factor(int scale_factor)
 }
 
 void ScaleOffset::operator()(const property::DatasetCreationList &dcpl,
-                         Availability) const
+                         Availability flag) const
 {
   if(H5Pset_scaleoffset(static_cast<hid_t>(dcpl), static_cast<H5Z_SO_scale_type_t>(scale_type_), scale_factor_)<0)
   {
     error::Singleton::instance().throw_with_stack("Could not apply ScaleOffset filter!");
   }
+  apply_availability(dcpl, flag);
 }
 
 std::ostream &operator<<(std::ostream &stream, const ScaleOffset::ScaleType &scale_type) {
