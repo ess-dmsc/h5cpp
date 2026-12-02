@@ -318,8 +318,18 @@ DLL_EXPORT Group get_group(const Group &base,
 //! \endcode
 //!
 //! If `lapl` is a dataset access property list its properties, e.g. the
-//! external file prefix or the chunk cache, are applied to the dataset
-//! unless the dataset is already open.
+//! external file prefix or the chunk cache, are applied to the dataset.
+//! HDF5 shares the open datasets, so if the dataset is still open, e.g. by
+//! the Dataset instance returned at its creation:
+//!
+//! - a different external file prefix or virtual dataset prefix causes
+//!   an exception; this also applies to opening the dataset without
+//!   a dataset access property list, e.g. with get_node, while it is open
+//!   with a non-empty prefix,
+//! - other access properties, e.g. the chunk cache, of the open dataset
+//!   are used and the ones of `lapl` are ignored.
+//!
+//! Close the other Dataset instances first to apply new access properties.
 //!
 //! \throws std::runtime_error in case of a failure
 //! \param base base group

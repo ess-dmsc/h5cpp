@@ -153,4 +153,39 @@ SCENARIO("testing virtual datasets") {
 }
 
 
+SCENARIO("reusing a dataset creation property list for virtual datasets") {
+  auto data_module_1 = create_data(kModuleSize, 1);
+  auto data_module_2 = create_data(kModuleSize, 2);
+  create_module_file("vds_source_1.h5", data_module_1);
+  create_module_file("vds_source_2.h5", data_module_2);
+  auto f = file::create("VirtualDatasetReuseTest.h5",
+                        file::AccessFlags::Truncate);
+  dataspace::Simple file_space{{kModuleSize}};
+  property::DatasetCreationList dcpl;
+  property::VirtualDataMaps map_1 = {{View{file_space}, "vds_source_1.h5",
+                                      Path("/module_data"), View{module_space}}};
+  property::VirtualDataMaps map_2 = {{View{file_space}, "vds_source_2.h5",
+                                      Path("/module_data"), View{module_space}}};
+  GIVEN("a virtual dataset created with the property list") {
+    node::VirtualDataset vds_1(f.root(), Path("first"), module_type,
+                               file_space, map_1, property::LinkCreationList(),
+                               dcpl);
+    THEN("the property list of the caller is not modified") {
+      REQUIRE(dcpl.layout() == property::DatasetLayout::Contiguous);
+    }
+    AND_WHEN("a second virtual dataset is created with the same list") {
+      node::VirtualDataset vds_2(f.root(), Path("second"), module_type,
+                                 file_space, map_2,
+                                 property::LinkCreationList(), dcpl);
+      THEN("every dataset reads only its own source") {
+        DataVector read(kModuleSize);
+        vds_1.read(read);
+        REQUIRE_THAT(read, Catch::Matchers::Equals(data_module_1));
+        vds_2.read(read);
+        REQUIRE_THAT(read, Catch::Matchers::Equals(data_module_2));
+      }
+    }
+  }
+}
+
 #endif

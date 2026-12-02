@@ -1071,7 +1071,8 @@ std::uint32_t Dataset::read_chunk(T &data,
 	}
 #else
       if(chunk_storage_size(offset) <= byte_size){
-	read_chunk(data, mem_type, offset, dtpl);
+	// the filter mask of the chunk is returned to the caller
+	filter_mask = read_chunk(data, mem_type, offset, dtpl);
       }
       else {
 	std::stringstream ss;

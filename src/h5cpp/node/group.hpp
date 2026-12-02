@@ -386,10 +386,14 @@ class DLL_EXPORT Group : public Node
     //! Dataspace space = root.get_dataset("run_01/sensors/temperature").dataspace();
     //! \endcode
     //!
+    //! A dataset access property list can be passed as `lapl`, see
+    //! node::get_dataset for its restrictions on datasets which are still open.
+    //!
     //! \throws std::runtime_error in case of a failure
     //! \param path path to dataset
-    //! \param lapl optional link access property list
-    //! \return new Group instance
+    //! \param lapl optional link access property list or dataset access
+    //!             property list
+    //! \return new Dataset instance
     //! \sa get_node
     //! \sa get_dataset
     //!
