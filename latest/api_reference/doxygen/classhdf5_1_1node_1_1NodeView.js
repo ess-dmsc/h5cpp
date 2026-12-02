@@ -9,6 +9,7 @@ var classhdf5_1_1node_1_1NodeView =
     [ "begin", "classhdf5_1_1node_1_1NodeView.html#afe71a50459796c13ae9ea77a225e7bc1", null ],
     [ "end", "classhdf5_1_1node_1_1NodeView.html#ac08459a86d615a87a7aa752fc401de74", null ],
     [ "exists", "classhdf5_1_1node_1_1NodeView.html#ab0cfa72e6674f7dd4ed0c103b8b0ec22", null ],
+    [ "get", "classhdf5_1_1node_1_1NodeView.html#a1da6f15728a9b0e4c8ab1cbec448b2f5", null ],
     [ "operator[]", "classhdf5_1_1node_1_1NodeView.html#a728a6f1d5bbca15d45e1b9b3aeef8199", null ],
     [ "operator[]", "classhdf5_1_1node_1_1NodeView.html#a61a392ed1df938f9a9fc699f1d1cc661", null ]
 ];

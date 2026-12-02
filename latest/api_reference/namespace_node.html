@@ -850,6 +850,27 @@
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node8NodeView3getERKNSt6stringERKN8property14LinkAccessListE">
+<span id="_CPPv3NK4hdf54node8NodeView3getERKNSt6stringERKN8property14LinkAccessListE"></span><span id="_CPPv2NK4hdf54node8NodeView3getERKNSt6stringERKN8property14LinkAccessListE"></span><span id="hdf5::node::NodeView::get__ssCR.property::LinkAccessListCRC"></span><span class="target" id="classhdf5_1_1node_1_1NodeView_1a1da6f15728a9b0e4c8ab1cbec448b2f5"></span><a class="reference internal" href="#_CPPv4N4hdf54node4NodeE" title="hdf5::node::Node"><span class="n"><span class="pre">Node</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_property.html#_CPPv4N4hdf58property14LinkAccessListE" title="hdf5::property::LinkAccessList"><span class="n"><span class="pre">LinkAccessList</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">lapl</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node8NodeView3getERKNSt6stringERKN8property14LinkAccessListE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>access a child node with a link access property list </p>
+<p>Like operator[] but the child is opened with the given link access property list, e.g. with the prefix of external links.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>name</strong> – the name of the child to access </p></li>
+<li><p><strong>lapl</strong> – link access property list </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>instance of <a class="reference internal" href="#classhdf5_1_1node_1_1Node"><span class="std std-ref">Node</span></a></p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -2441,6 +2462,7 @@ The user provided dataset creation property list will not be changed.</p>
 <li><a class="reference internal" href="#_CPPv4N4hdf54node8NodeViewE"><code class="docutils literal notranslate"><span class="pre">NodeView</span></code></a><ul>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node8NodeView6existsERKNSt6stringERKN8property14LinkAccessListE"><code class="docutils literal notranslate"><span class="pre">NodeView::exists()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node8NodeViewixERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">NodeView::operator[]()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node8NodeView3getERKNSt6stringERKN8property14LinkAccessListE"><code class="docutils literal notranslate"><span class="pre">NodeView::get()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#_CPPv4N4hdf54node12NodeIteratorE"><code class="docutils literal notranslate"><span class="pre">NodeIterator</span></code></a><ul>
@@ -2673,10 +2695,10 @@ The user provided dataset creation property list will not be changed.</p>
         <li class="nav-item nav-item-this"><a href="">Namespace <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hdf5::node</span></code></a></li> 
       </ul>
     </div>
-<li>generated on 2026-12-02 14:22:52 from master (d999f73)</li>
+<li>generated on 2026-12-02 14:29:39 from master (b8ac883)</li>
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-02 14:22:52 from master (d999f73).
+    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-02 14:29:39 from master (b8ac883).
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
 
