@@ -24,6 +24,7 @@
 //   Martin Shetty <martin.shetty@esss.se>
 // Created on: Aug 25, 2017
 //
+#include <sstream>
 #include <h5cpp/dataspace/hyperslab.hpp>
 #include <h5cpp/error/error.hpp>
 
@@ -177,6 +178,22 @@ const Dimensions &Hyperslab::block() const {
 }
 
 void Hyperslab::apply(const Dataspace &space, SelectionOperation ops) const {
+  // H5Sselect_hyperslab reads rank(space) values from every vector
+  int rank = H5Sget_simple_extent_ndims(static_cast<hid_t>(space));
+  if (rank < 0) {
+    error::Singleton::instance().throw_with_stack("Failure retrieving the rank of the dataspace "
+                                                      "for a hyperslab selection");
+  }
+  const size_t space_rank = static_cast<size_t>(rank);
+  if (start_.size() != space_rank || stride_.size() != space_rank ||
+      count_.size() != space_rank || block_.size() != space_rank) {
+    std::stringstream ss;
+    ss << "Hyperslab with offset, stride, count and block sizes "
+       << start_.size() << ", " << stride_.size() << ", " << count_.size()
+       << ", " << block_.size() << " does not fit a dataspace of rank "
+       << space_rank << "!";
+    throw std::runtime_error(ss.str());
+  }
   if (H5Sselect_hyperslab(static_cast<hid_t>(space),
                           static_cast<H5S_seloper_t>(ops),
                           start_.data(), stride_.data(), count_.data(),
@@ -222,7 +239,8 @@ SelectionList operator|(const Hyperslab &a, const Hyperslab &b) {
 }
 
 SelectionList &operator|(SelectionList &selections, const Hyperslab &b) {
-  selections.push_back({SelectionOperation::Set,
+  // the hyperslab is added to the previous selections
+  selections.push_back({SelectionOperation::Or,
                         Selection::SharedPointer(new Hyperslab(b))});
   return selections;
 }
