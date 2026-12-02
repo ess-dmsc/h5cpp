@@ -28,6 +28,7 @@
 #include <h5cpp/core/version.hpp>
 #include <sstream>
 #include <stdexcept>
+#include <tuple>
 
 
 namespace hdf5 {
@@ -85,16 +86,10 @@ bool operator<=(const Version &lhs,const Version &rhs)
 
 bool operator<(const Version &lhs,const Version &rhs)
 {
-  if(lhs.major_number()<rhs.major_number())
-    return true;
-
-  if(lhs.minor_number() < rhs.minor_number())
-    return true;
-
-  if(lhs.patch_number() < rhs.patch_number())
-    return true;
-
-  return false;
+  // lexicographic comparison, i.e. the minor and the patch numbers matter
+  // only if the preceding numbers are equal
+  return std::make_tuple(lhs.major_number(), lhs.minor_number(), lhs.patch_number()) <
+         std::make_tuple(rhs.major_number(), rhs.minor_number(), rhs.patch_number());
 }
 
 bool operator>=(const Version &lhs,const Version &rhs)
@@ -104,16 +99,7 @@ bool operator>=(const Version &lhs,const Version &rhs)
 
 bool operator>(const Version &lhs,const Version &rhs)
 {
-  if(lhs.major_number() > rhs.major_number())
-    return true;
-
-  if(lhs.minor_number() > rhs.minor_number())
-    return true;
-
-  if(lhs.patch_number() > rhs.patch_number())
-    return true;
-
-  return false;
+  return rhs < lhs;
 }
 
 std::ostream &operator<<(std::ostream &stream,const Version &v)

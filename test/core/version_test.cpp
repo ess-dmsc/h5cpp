@@ -134,3 +134,23 @@ SCENARIO("the current version would be", "[h5cpp]") {
   REQUIRE(current.minor_number() == hdf5::Version::NumberType(H5_VERS_MINOR));
   REQUIRE(current.patch_number() == hdf5::Version::NumberType(H5_VERS_RELEASE));
 }
+
+SCENARIO("comparing versions with different major and minor numbers",
+         "[h5cpp]") {
+  THEN("the major number decides first") {
+    REQUIRE(hdf5::Version(2, 0, 0) > hdf5::Version(1, 5, 0));
+    REQUIRE_FALSE(hdf5::Version(2, 0, 0) < hdf5::Version(1, 5, 0));
+    REQUIRE(hdf5::Version(1, 5, 0) < hdf5::Version(2, 0, 0));
+    REQUIRE_FALSE(hdf5::Version(1, 5, 0) >= hdf5::Version(2, 0, 0));
+  }
+  THEN("the minor number decides for equal major numbers") {
+    REQUIRE(hdf5::Version(1, 10, 6) < hdf5::Version(1, 12, 0));
+    REQUIRE_FALSE(hdf5::Version(1, 10, 6) > hdf5::Version(1, 12, 0));
+    REQUIRE(hdf5::Version(1, 12, 0) >= hdf5::Version(1, 10, 6));
+    REQUIRE_FALSE(hdf5::Version(1, 12, 0) <= hdf5::Version(1, 10, 6));
+  }
+  THEN("the patch number decides for equal major and minor numbers") {
+    REQUIRE(hdf5::Version(1, 12, 1) > hdf5::Version(1, 12, 0));
+    REQUIRE(hdf5::Version(1, 12, 0) < hdf5::Version(1, 12, 1));
+  }
+}
