@@ -115,3 +115,27 @@ SCENARIO("testing variable length string IO") {
     }
   }
 }
+
+SCENARIO("reading variable length strings which were never written") {
+  auto f = hdf5::file::create("DatasetVariableStringUnwritten.h5",
+                              hdf5::file::AccessFlags::Truncate);
+  auto string_type = hdf5::datatype::create<std::string>();
+  GIVEN("a scalar dataset without data") {
+    node::Dataset dataset(f.root(), "scalar", string_type,
+                          hdf5::dataspace::Scalar());
+    THEN("an empty string is read") {
+      std::string readback = "not empty";
+      dataset.read(readback);
+      REQUIRE(readback.empty());
+    }
+  }
+  GIVEN("an array dataset without data") {
+    node::Dataset dataset(f.root(), "array", string_type,
+                          hdf5::dataspace::Simple({3}));
+    THEN("empty strings are read") {
+      std::vector<std::string> readback(3, "not empty");
+      dataset.read(readback);
+      REQUIRE(readback == std::vector<std::string>(3));
+    }
+  }
+}

@@ -60,3 +60,23 @@ SCENARIO("reading and writing an HKL list") {
   }
 
 }
+
+SCENARIO("reading a part of an HKL list") {
+  using Catch::Matchers::Equals;
+  auto f = file::create("read_part_hkl_list.h5", file::AccessFlags::Truncate);
+  HKLPoints write_points{{{1, 1, 1}}, {{2, 2, 2}}, {{3, 3, 3}, {3, 3, 3}},
+                         {{4, 4, 4}}, {{5, 5, 5}}, {{6, 6, 6}, {7, 7, 7}}};
+  node::Dataset dset(f.root(), Path("data"), datatype::create<HKLPointList>(),
+                     dataspace::Simple({6}));
+  dset.write(write_points);
+  GIVEN("a hyperslab at the end of the dataset") {
+    dataspace::Hyperslab slab({4}, {2});
+    THEN("we can read the selected elements") {
+      HKLPoints read_points(2);
+      dset.read(read_points, slab);
+      REQUIRE_THAT(read_points[0], Equals(HKLPointList({{5, 5, 5}})));
+      REQUIRE_THAT(read_points[1],
+                   Equals(HKLPointList({{6, 6, 6}, {7, 7, 7}})));
+    }
+  }
+}

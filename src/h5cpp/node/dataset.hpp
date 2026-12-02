@@ -740,9 +740,22 @@ class DLL_EXPORT Dataset : public Node
         buffer.resize(signed2unsigned<size_t>(file_space.size()));
       }
 
+      if(buffer.empty())
+      {
+        VarLengthBufferTrait<T>::from_buffer(buffer,data);
+        return;
+      }
+
+      // the buffer is described by its own dataspace for reading and
+      // reclaiming, i.e. the memory type and the elements of the buffer.
+      // The file type and file space would make H5Dvlen_reclaim walk
+      // the positions of the file selection beyond the buffer.
+      (void)mem_space;
+      (void)file_type;
+      dataspace::Simple buffer_space({buffer.size()});
       if(H5Dread(static_cast<hid_t>(*this),
                  static_cast<hid_t>(mem_type),
-                 static_cast<hid_t>(mem_space),
+                 static_cast<hid_t>(buffer_space),
                  static_cast<hid_t>(file_space),
                  static_cast<hid_t>(dtpl),
                  buffer.data())<0)
@@ -752,10 +765,23 @@ class DLL_EXPORT Dataset : public Node
         error::Singleton::instance().throw_with_stack(ss.str());
       }
 
-      VarLengthBufferTrait<T>::from_buffer(buffer,data);
+      // the memory allocated by HDF5 is reclaimed even if the conversion
+      // of the buffer fails
+      try
+      {
+        VarLengthBufferTrait<T>::from_buffer(buffer,data);
+      }
+      catch(...)
+      {
+        H5Dvlen_reclaim(static_cast<hid_t>(mem_type),
+                        static_cast<hid_t>(buffer_space),
+                        static_cast<hid_t>(dtpl),
+                        buffer.data());
+        throw;
+      }
 
-      if(H5Dvlen_reclaim(static_cast<hid_t>(file_type),
-                         static_cast<hid_t>(file_space),
+      if(H5Dvlen_reclaim(static_cast<hid_t>(mem_type),
+                         static_cast<hid_t>(buffer_space),
                          static_cast<hid_t>(dtpl),
                          buffer.data())<0)
       {

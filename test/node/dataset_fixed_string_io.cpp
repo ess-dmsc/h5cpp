@@ -114,3 +114,34 @@ SCENARIO("testing fixed string IO") {
     }
   }
 }
+
+SCENARIO("writing strings longer than the fixed string size") {
+  auto f = hdf5::file::create("DatasetFixedStringTruncate.h5",
+                              file::AccessFlags::Truncate);
+  auto string_type = datatype::String::fixed(4);
+  string_type.padding(datatype::StringPad::NullPad);
+  dataspace::Simple space{{2}};
+  node::Dataset dataset(f.root(), "data", string_type, space);
+  GIVEN("a vector with a string longer than the type") {
+    strings write{"abc", "toolongstring"};
+    THEN("the strings are truncated to the size of the type") {
+      dataset.write(write);
+      strings buffer(2);
+      dataset.read(buffer);
+      REQUIRE(buffer.size() == 2lu);
+      REQUIRE(buffer[0] == std::string("abc\0", 4));
+      REQUIRE(buffer[1] == "tool");
+    }
+  }
+  GIVEN("an attribute of the fixed string type") {
+    auto attribute = dataset.attributes.create("names", string_type, space);
+    THEN("the strings are truncated to the size of the type") {
+      attribute.write(strings{"toolongstring", "xy"});
+      strings buffer(2);
+      attribute.read(buffer);
+      REQUIRE(buffer.size() == 2lu);
+      REQUIRE(buffer[0] == "tool");
+      REQUIRE(buffer[1] == std::string("xy\0\0", 4));
+    }
+  }
+}

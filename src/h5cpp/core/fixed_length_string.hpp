@@ -179,11 +179,19 @@ struct FixedLengthStringTrait<std::vector<std::string>>
    {
      BufferType buffer = BufferType::create(memory_type,memory_space);
 
-     auto iter = buffer.begin();
+     // every string is truncated to the size of the fixed-length type and
+     // the strings beyond the size of the buffer are ignored
+     const size_t string_size = memory_type.size();
+     size_t position = 0;
      for(const auto &str: data)
      {
-       std::copy(str.begin(),str.end(),iter);
-       std::advance(iter,unsigned2signed<ssize_t>(memory_type.size())); //move iterator to the next position
+       if(string_size == 0 || position + string_size > buffer.size())
+         break;
+       const size_t length = (std::min)(str.size(), string_size);
+       std::copy(str.begin(),
+                 str.begin() + unsigned2signed<std::string::difference_type>(length),
+                 buffer.begin() + unsigned2signed<std::string::difference_type>(position));
+       position += string_size;
      }
 
      return buffer;
