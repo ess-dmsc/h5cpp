@@ -487,6 +487,33 @@
 <dd><p>get missing data strategy for virtual datasets (<em>since hdf5 1.10.0</em>) </p>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property17DatasetAccessList12efile_prefixERKN2fs4pathE">
+<span id="_CPPv3NK4hdf58property17DatasetAccessList12efile_prefixERKN2fs4pathE"></span><span id="_CPPv2NK4hdf58property17DatasetAccessList12efile_prefixERKN2fs4pathE"></span><span id="hdf5::property::DatasetAccessList::efile_prefix__fs::pathCRC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetAccessList_1a919443d2c75563161d228ec4b03bf10e"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">efile_prefix</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">prefix</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property17DatasetAccessList12efile_prefixERKN2fs4pathE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>set the prefix of external files (<em>since hdf5 1.10.0</em>) </p>
+<p>The prefix is prepended to relative names of the external files of a dataset, see <a class="reference internal" href="#classhdf5_1_1property_1_1DatasetCreationList_1a06960f6b363c43531313174a83fc9aa1"><span class="std std-ref">DatasetCreationList::external</span></a>. The special prefix <code class="docutils literal notranslate"><span class="pre">${ORIGIN}</span></code> stands for the directory of the HDF5 file. Without a prefix the names are relative to the current working directory. The HDF5_EXTFILE_PREFIX environment variable overrides the prefix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>prefix</strong> – prefix of the external files </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property17DatasetAccessList12efile_prefixEv">
+<span id="_CPPv3NK4hdf58property17DatasetAccessList12efile_prefixEv"></span><span id="_CPPv2NK4hdf58property17DatasetAccessList12efile_prefixEv"></span><span id="hdf5::property::DatasetAccessList::efile_prefixC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetAccessList_1a263c6ef225002cd0081885fa3600ddd2"></span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">efile_prefix</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property17DatasetAccessList12efile_prefixEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the prefix of external files (<em>since hdf5 1.10.0</em>) </p>
+<p>For the access property list of an open dataset, see <a class="reference internal" href="namespace_node.html#classhdf5_1_1node_1_1Dataset_1a3a5d5950b37b0f041959a26cb6ad3839"><span class="std std-ref">node::Dataset::access_list</span></a>, HDF5 returns the resolved prefix, e.g. the directory of the HDF5 file for <code class="docutils literal notranslate"><span class="pre">${ORIGIN}</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -688,6 +715,85 @@
 <dd><p>get a number of filters </p>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList8externalERK12ExternalFile">
+<span id="_CPPv3NK4hdf58property19DatasetCreationList8externalERK12ExternalFile"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList8externalERK12ExternalFile"></span><span id="hdf5::property::DatasetCreationList::external__ExternalFileCRC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1a06960f6b363c43531313174a83fc9aa1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">external</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4hdf58property12ExternalFileE" title="hdf5::property::ExternalFile"><span class="n"><span class="pre">ExternalFile</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList8externalERK12ExternalFile" title="Link to this definition">¶</a><br /></dt>
+<dd><p>append an external file to the dataset storage </p>
+<p>The data of the dataset is stored in segments of raw binary files instead of the HDF5 file, in the order the files are appended. The dataset has to be contiguous, i.e. without chunks and filters, and the data in the files has to have the type and the byte order of the dataset. The total size of the files has to fit the dataspace. Only the first dimension of the dataspace can be unlimited and only if the last file has an unlimited size.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#classhdf5_1_1property_1_1DatasetCreationList_1aa3203a8c73ea49d0071af6c7fc161fba"><span class="std std-ref">externals()</span></a></p>
+</div>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>file</strong> – external file </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList8externalERKN2fs4pathE5off_t7hsize_t">
+<span id="_CPPv3NK4hdf58property19DatasetCreationList8externalERKN2fs4pathE5off_t7hsize_t"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList8externalERKN2fs4pathE5off_t7hsize_t"></span><span id="hdf5::property::DatasetCreationList::external__fs::pathCR.off_t.hsize_tC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1a071b25d3fc0af5a77fd131e6004637d1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">external</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">off_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">offset</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span>, <span class="n"><span class="pre">hsize_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">size</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">H5F_UNLIMITED</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList8externalERKN2fs4pathE5off_t7hsize_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>append an external file to the dataset storage </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>external(const ExternalFile &amp;file) </p>
+</div>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>name</strong> – name of the raw binary file </p></li>
+<li><p><strong>offset</strong> – offset of the data in the file in bytes </p></li>
+<li><p><strong>size</strong> – size of the data in the file in bytes, H5F_UNLIMITED for an unlimited size </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList14external_countEv">
+<span id="_CPPv3NK4hdf58property19DatasetCreationList14external_countEv"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList14external_countEv"></span><span id="hdf5::property::DatasetCreationList::external_countC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1ae502660db3b300d670accb4e54af3cb6"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">external_count</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList14external_countEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the number of external files </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList8externalE6size_t">
+<span id="_CPPv3NK4hdf58property19DatasetCreationList8externalE6size_t"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList8externalE6size_t"></span><span id="hdf5::property::DatasetCreationList::external__sC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1a9fa1c2d70f20d691fcbeb00cdc3f93e1"></span><a class="reference internal" href="#_CPPv4N4hdf58property12ExternalFileE" title="hdf5::property::ExternalFile"><span class="n"><span class="pre">ExternalFile</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">external</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList8externalE6size_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get an external file </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>index</strong> – index of the external file </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList9externalsEv">
+<span id="_CPPv3NK4hdf58property19DatasetCreationList9externalsEv"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList9externalsEv"></span><span id="hdf5::property::DatasetCreationList::externalsC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1aa3203a8c73ea49d0071af6c7fc161fba"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4hdf58property12ExternalFileE" title="hdf5::property::ExternalFile"><span class="n"><span class="pre">ExternalFile</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">externals</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList9externalsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get all external files </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -774,6 +880,69 @@
 <dt class="sig sig-object cpp" id="_CPPv4N4hdf58property18DatatypeAccessListE">
 <span id="_CPPv3N4hdf58property18DatatypeAccessListE"></span><span id="_CPPv2N4hdf58property18DatatypeAccessListE"></span><span id="hdf5::property::DatatypeAccessList"></span><span class="target" id="classhdf5_1_1property_1_1DatatypeAccessList"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DatatypeAccessList</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hdf5</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N4hdf58property14LinkAccessListE" title="hdf5::property::LinkAccessList"><span class="n"><span class="pre">LinkAccessList</span></span></a><a class="headerlink" href="#_CPPv4N4hdf58property18DatatypeAccessListE" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
+
+</section>
+<section id="externalfile">
+<h3><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ExternalFile</span></code><a class="headerlink" href="#externalfile" title="Link to this heading">¶</a></h3>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N4hdf58property12ExternalFileE">
+<span id="_CPPv3N4hdf58property12ExternalFileE"></span><span id="_CPPv2N4hdf58property12ExternalFileE"></span><span id="hdf5::property::ExternalFile"></span><span class="target" id="classhdf5_1_1property_1_1ExternalFile"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ExternalFile</span></span></span><a class="headerlink" href="#_CPPv4N4hdf58property12ExternalFileE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>external file of a dataset </p>
+<p>A segment of a raw binary file which stores the data of a contiguous dataset, i.e. the data is not copied into the HDF5 file. The segment starts at an offset in bytes, e.g. after a file header, and has a size in bytes. Only the last external file of a dataset can have an unlimited size.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#classhdf5_1_1property_1_1DatasetCreationList_1a06960f6b363c43531313174a83fc9aa1"><span class="std std-ref">DatasetCreationList::external</span></a></p>
+</div>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4hdf58property12ExternalFile12ExternalFileEv">
+<span id="_CPPv3N4hdf58property12ExternalFile12ExternalFileEv"></span><span id="_CPPv2N4hdf58property12ExternalFile12ExternalFileEv"></span><span id="hdf5::property::ExternalFile::ExternalFile"></span><span class="target" id="classhdf5_1_1property_1_1ExternalFile_1a0f3e56062cda6f920d93ce256e55621b"></span><span class="sig-name descname"><span class="n"><span class="pre">ExternalFile</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N4hdf58property12ExternalFile12ExternalFileEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>default constructor </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4hdf58property12ExternalFile12ExternalFileERKN2fs4pathE5off_t7hsize_t">
+<span id="_CPPv3N4hdf58property12ExternalFile12ExternalFileERKN2fs4pathE5off_t7hsize_t"></span><span id="_CPPv2N4hdf58property12ExternalFile12ExternalFileERKN2fs4pathE5off_t7hsize_t"></span><span id="hdf5::property::ExternalFile::ExternalFile__fs::pathCR.off_t.hsize_t"></span><span class="target" id="classhdf5_1_1property_1_1ExternalFile_1a1afa31456236873b3bc08b55b9588245"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ExternalFile</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">off_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">offset</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span>, <span class="n"><span class="pre">hsize_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">size</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">H5F_UNLIMITED</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4hdf58property12ExternalFile12ExternalFileERKN2fs4pathE5off_t7hsize_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>constructor </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – name of the raw binary file, a relative name is resolved with the external file prefix of the dataset access property list or with the current working directory </p></li>
+<li><p><strong>offset</strong> – offset of the data in the file in bytes </p></li>
+<li><p><strong>size</strong> – size of the data in the file in bytes, H5F_UNLIMITED for an unlimited size </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property12ExternalFile4nameEv">
+<span id="_CPPv3NK4hdf58property12ExternalFile4nameEv"></span><span id="_CPPv2NK4hdf58property12ExternalFile4nameEv"></span><span id="hdf5::property::ExternalFile::nameC"></span><span class="target" id="classhdf5_1_1property_1_1ExternalFile_1a2600d49ba7abccb8d1c5880eafe421a0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property12ExternalFile4nameEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>name of the file </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property12ExternalFile6offsetEv">
+<span id="_CPPv3NK4hdf58property12ExternalFile6offsetEv"></span><span id="_CPPv2NK4hdf58property12ExternalFile6offsetEv"></span><span id="hdf5::property::ExternalFile::offsetC"></span><span class="target" id="classhdf5_1_1property_1_1ExternalFile_1a1afe16d6753f279dd98d8e43357322a6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">off_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">offset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property12ExternalFile6offsetEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>offset of the data in the file in bytes </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property12ExternalFile4sizeEv">
+<span id="_CPPv3NK4hdf58property12ExternalFile4sizeEv"></span><span id="_CPPv2NK4hdf58property12ExternalFile4sizeEv"></span><span id="hdf5::property::ExternalFile::sizeC"></span><span class="target" id="classhdf5_1_1property_1_1ExternalFile_1a07734539e0bd718c227c01a0e4e64509"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">hsize_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property12ExternalFile4sizeEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>size of the data in the file in bytes </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property12ExternalFile9unlimitedEv">
+<span id="_CPPv3NK4hdf58property12ExternalFile9unlimitedEv"></span><span id="_CPPv2NK4hdf58property12ExternalFile9unlimitedEv"></span><span id="hdf5::property::ExternalFile::unlimitedC"></span><span class="target" id="classhdf5_1_1property_1_1ExternalFile_1aa966cb24c9b748e6e13c457eb435661e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unlimited</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property12ExternalFile9unlimitedEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>true if the size is unlimited </p>
+</dd></dl>
+
+</div>
+</dd></dl>
 
 </section>
 <section id="fileaccesslist">
@@ -2058,6 +2227,8 @@
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList22chunk_cache_parametersEv"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::chunk_cache_parameters()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList12virtual_viewE15VirtualDataView"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::virtual_view()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList12virtual_viewEv"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::virtual_view()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList12efile_prefixERKN2fs4pathE"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::efile_prefix()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList12efile_prefixEv"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::efile_prefix()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -2078,6 +2249,11 @@
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList15allocation_timeE16DatasetAllocTime"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::allocation_time()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList15allocation_timeEv"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::allocation_time()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList8nfiltersEv"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::nfilters()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList8externalERK12ExternalFile"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::external()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList8externalERKN2fs4pathE5off_t7hsize_t"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::external()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList14external_countEv"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::external_count()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList8externalE6size_t"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::external()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList9externalsEv"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::externals()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -2098,6 +2274,18 @@
 </li>
 <li><a class="reference internal" href="#datatypeaccesslist"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DatatypeAccessList</span></code></a><ul>
 <li><a class="reference internal" href="#_CPPv4N4hdf58property18DatatypeAccessListE"><code class="docutils literal notranslate"><span class="pre">DatatypeAccessList</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#externalfile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ExternalFile</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N4hdf58property12ExternalFileE"><code class="docutils literal notranslate"><span class="pre">ExternalFile</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N4hdf58property12ExternalFile12ExternalFileEv"><code class="docutils literal notranslate"><span class="pre">ExternalFile::ExternalFile()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N4hdf58property12ExternalFile12ExternalFileERKN2fs4pathE5off_t7hsize_t"><code class="docutils literal notranslate"><span class="pre">ExternalFile::ExternalFile()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property12ExternalFile4nameEv"><code class="docutils literal notranslate"><span class="pre">ExternalFile::name()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property12ExternalFile6offsetEv"><code class="docutils literal notranslate"><span class="pre">ExternalFile::offset()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property12ExternalFile4sizeEv"><code class="docutils literal notranslate"><span class="pre">ExternalFile::size()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property12ExternalFile9unlimitedEv"><code class="docutils literal notranslate"><span class="pre">ExternalFile::unlimited()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a class="reference internal" href="#fileaccesslist"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">FileAccessList</span></code></a><ul>
@@ -2433,10 +2621,10 @@
         <li class="nav-item nav-item-this"><a href="">Namespace <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hdf5::property</span></code></a></li> 
       </ul>
     </div>
-<li>generated on 2026-11-16 10:09:16 from master (dd3aa46)</li>
+<li>generated on 2026-12-02 05:03:40 from master (1d9e479)</li>
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-11-16 10:09:16 from master (dd3aa46).
+    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-02 05:03:40 from master (1d9e479).
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
 

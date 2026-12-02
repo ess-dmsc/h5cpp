@@ -5,6 +5,8 @@ var classhdf5_1_1property_1_1DatasetAccessList =
     [ "~DatasetAccessList", "classhdf5_1_1property_1_1DatasetAccessList.html#ab129f9e83cd85936927f9e19ee127a94", null ],
     [ "chunk_cache_parameters", "classhdf5_1_1property_1_1DatasetAccessList.html#a42a1ae55e47cbcb0ff7ae91195388ecd", null ],
     [ "chunk_cache_parameters", "classhdf5_1_1property_1_1DatasetAccessList.html#ac57c123c6b730afa67146cab97d295c9", null ],
+    [ "efile_prefix", "classhdf5_1_1property_1_1DatasetAccessList.html#a263c6ef225002cd0081885fa3600ddd2", null ],
+    [ "efile_prefix", "classhdf5_1_1property_1_1DatasetAccessList.html#a919443d2c75563161d228ec4b03bf10e", null ],
     [ "virtual_view", "classhdf5_1_1property_1_1DatasetAccessList.html#ae2f7c34e88cd92a7c2a0a06df0af9ed6", null ],
     [ "virtual_view", "classhdf5_1_1property_1_1DatasetAccessList.html#a636b9854743133a0948ee368faf50fcc", null ]
 ];

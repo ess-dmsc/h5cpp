@@ -9,6 +9,7 @@ var namespacehdf5_1_1property =
     [ "DatasetCreationList", "classhdf5_1_1property_1_1DatasetCreationList.html", "classhdf5_1_1property_1_1DatasetCreationList" ],
     [ "DatasetTransferList", "classhdf5_1_1property_1_1DatasetTransferList.html", "classhdf5_1_1property_1_1DatasetTransferList" ],
     [ "DatatypeAccessList", "classhdf5_1_1property_1_1DatatypeAccessList.html", "classhdf5_1_1property_1_1DatatypeAccessList" ],
+    [ "ExternalFile", "classhdf5_1_1property_1_1ExternalFile.html", "classhdf5_1_1property_1_1ExternalFile" ],
     [ "FileAccessList", "classhdf5_1_1property_1_1FileAccessList.html", "classhdf5_1_1property_1_1FileAccessList" ],
     [ "FileCreationList", "classhdf5_1_1property_1_1FileCreationList.html", "classhdf5_1_1property_1_1FileCreationList" ],
     [ "FileMountList", "classhdf5_1_1property_1_1FileMountList.html", "classhdf5_1_1property_1_1FileMountList" ],

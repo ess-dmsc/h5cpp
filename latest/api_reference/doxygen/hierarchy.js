@@ -31,6 +31,7 @@ var hierarchy =
       [ "hdf5::file::MemoryDriver", "classhdf5_1_1file_1_1MemoryDriver.html", null ],
       [ "hdf5::file::PosixDriver", "classhdf5_1_1file_1_1PosixDriver.html", null ]
     ] ],
+    [ "hdf5::property::ExternalFile", "classhdf5_1_1property_1_1ExternalFile.html", null ],
     [ "hdf5::file::File", "classhdf5_1_1file_1_1File.html", null ],
     [ "hdf5::filter::Filter", "classhdf5_1_1filter_1_1Filter.html", [
       [ "hdf5::filter::Deflate", "classhdf5_1_1filter_1_1Deflate.html", null ],

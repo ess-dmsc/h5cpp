@@ -468,7 +468,8 @@ Functions</h2></td></tr>
 <div class="ttc" id="aclasshdf5_1_1node_1_1Dataset_html_a29ce60bee7e124d10690e52c972122e9"><div class="ttname"><a href="classhdf5_1_1node_1_1Dataset.html#a29ce60bee7e124d10690e52c972122e9">hdf5::node::Dataset::dataspace</a></div><div class="ttdeci">dataspace::Dataspace dataspace() const</div><div class="ttdoc">get dataspace of dataset</div></div>
 <div class="ttc" id="aclasshdf5_1_1node_1_1Group_html"><div class="ttname"><a href="classhdf5_1_1node_1_1Group.html">hdf5::node::Group</a></div><div class="ttdef"><b>Definition</b> group.hpp:51</div></div>
 <div class="ttc" id="anamespacehdf5_1_1node_html_a6f632646f9466dcd09f1a8b137ef58d2"><div class="ttname"><a href="namespacehdf5_1_1node.html#a6f632646f9466dcd09f1a8b137ef58d2">hdf5::node::get_dataset</a></div><div class="ttdeci">Dataset get_dataset(const Group &amp;base, const Path &amp;path, const property::LinkAccessList &amp;lapl=property::LinkAccessList())</div><div class="ttdoc">get dataset</div></div>
-</div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
+</div><!-- fragment --><p>If <code>lapl</code> is a dataset access property list its properties, e.g. the external file prefix or the chunk cache, are applied to the dataset unless the dataset is already open.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">std::runtime_error</td><td>in case of a failure </td></tr>
   </table>
@@ -1376,7 +1377,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1node.html">node</a></li>
-    <li class="footer">Generated on Mon Nov 16 2026 10:11:11 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 2 2026 05:05:41 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
