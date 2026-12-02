@@ -71,9 +71,10 @@ class DLL_EXPORT Dataspace {
   //!
   //! \brief move constructor
   //!
-  //! Use default implementation here.
+  //! The selection manager of the new instance refers to the new instance,
+  //! only the handle is moved.
   //!
-  Dataspace(Dataspace &&type) = default;
+  Dataspace(Dataspace &&space) noexcept;
 
   //!
   //! \brief copy constructor

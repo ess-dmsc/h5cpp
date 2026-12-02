@@ -24,6 +24,7 @@
 //   Martin Shetty <martin.shetty@esss.se>
 // Created on: Aug 24, 2017
 //
+#include <sstream>
 #include <h5cpp/dataspace/simple.hpp>
 #include <h5cpp/error/error.hpp>
 
@@ -69,6 +70,13 @@ void Simple::dimensions(const Dimensions &current, const Dimensions &maximum) {
       *maximum_ptr = maximum.data();
   if (maximum.empty())
     maximum_ptr = current.data();
+  else if (maximum.size() != current.size()) {
+    std::stringstream ss;
+    ss << "The rank of the maximum dimensions (" << maximum.size()
+       << ") differs from the rank of the current dimensions ("
+       << current.size() << ")!";
+    throw std::runtime_error(ss.str());
+  }
 
   if (H5Sset_extent_simple(static_cast<hid_t>(*this),
 			   static_cast<int>(current.size()), current_ptr,

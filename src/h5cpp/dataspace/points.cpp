@@ -80,6 +80,23 @@ void Points::add(const std::vector<hsize_t>& coords)
 void Points::apply(const Dataspace& space,
                    SelectionOperation ops) const
 {
+  // H5Sselect_elements reads rank(space) coordinates for every point
+  if (points() > 0)
+  {
+    int rank = H5Sget_simple_extent_ndims(static_cast<hid_t>(space));
+    if (rank < 0)
+    {
+      error::Singleton::instance().throw_with_stack("Failure retrieving the rank of the dataspace "
+                                                        "for a point selection");
+    }
+    if (rank_ != static_cast<size_t>(rank))
+    {
+      std::stringstream ss;
+      ss << "Points of rank " << rank_ << " do not fit a dataspace of rank "
+         << rank << "!";
+      throw std::runtime_error(ss.str());
+    }
+  }
   if (0 > H5Sselect_elements(static_cast<hid_t>(space),
                              static_cast<H5S_seloper_t>(ops),
                              points(), coordinates_.data()))

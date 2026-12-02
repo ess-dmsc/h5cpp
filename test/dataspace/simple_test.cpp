@@ -135,3 +135,60 @@ SCENARIO("Resizing a simple dataspace") {
     }
   }
 }
+
+SCENARIO("moving simple dataspaces") {
+  using dataspace::Hyperslab;
+  using dataspace::Points;
+  using dataspace::SelectionOperation;
+  GIVEN("a simple dataspace moved into a new instance") {
+    Simple original({10});
+    Simple moved(std::move(original));
+    THEN("the selection of the new instance works") {
+      moved.selection(SelectionOperation::Set, Hyperslab({0}, {2}));
+      REQUIRE(moved.selection.size() == 2lu);
+    }
+  }
+  GIVEN("simple dataspaces stored in a vector") {
+    std::vector<Simple> spaces;
+    for (size_t i = 0; i != 10; ++i)
+      spaces.push_back(Simple({i + 1}));
+    THEN("the selections refer to the stored dataspaces") {
+      for (size_t i = 0; i != 10; ++i) {
+        spaces[i].selection.all();
+        REQUIRE(spaces[i].selection.size() == i + 1);
+      }
+    }
+  }
+}
+
+SCENARIO("dimensions of different ranks") {
+  using dataspace::Hyperslab;
+  using dataspace::Points;
+  using dataspace::SelectionOperation;
+  THEN("maximum dimensions of a different rank are refused") {
+    REQUIRE_THROWS_AS(Simple({2, 3}, {4}), std::runtime_error);
+  }
+  GIVEN("a two-dimensional dataspace") {
+    Simple space({10, 10});
+    THEN("a one-dimensional hyperslab is refused") {
+      REQUIRE_THROWS_AS(
+          space.selection(SelectionOperation::Set, Hyperslab({1}, {2})),
+          std::runtime_error);
+    }
+    THEN("a hyperslab with vectors of different sizes is refused") {
+      REQUIRE_THROWS_AS(
+          space.selection(SelectionOperation::Set,
+                          Hyperslab({1, 1}, {2, 2}, {1}, {1, 1})),
+          std::runtime_error);
+    }
+    THEN("one-dimensional points are refused") {
+      REQUIRE_THROWS_AS(
+          space.selection(SelectionOperation::Set, Points({{1}, {2}})),
+          std::runtime_error);
+    }
+    THEN("two-dimensional points are selected") {
+      space.selection(SelectionOperation::Set, Points({{1, 1}, {2, 2}}));
+      REQUIRE(space.selection.size() == 2lu);
+    }
+  }
+}

@@ -148,20 +148,27 @@ SCENARIO("test case one for a point selection") {
 SCENARIO("test case two for point selection") {
   dataspace::Simple space({10, 1024, 1024});
 
-  dataspace::Points points(2);
-  points.add({1, 1});
-  points.add({2, 2});
-  points.add({3, 3});
-  points.add({4, 4});
+  // points of a different rank than the dataspace are refused
+  dataspace::Points points_rank2(2);
+  points_rank2.add({1, 1});
+  points_rank2.add({2, 2});
+  REQUIRE_THROWS_AS(
+      space.selection(dataspace::SelectionOperation::Set, points_rank2),
+      std::runtime_error);
 
-  // TODO: why does this not throw when rank is not matching?
+  dataspace::Points points(3);
+  points.add({1, 1, 1});
+  points.add({2, 2, 2});
+  points.add({3, 3, 3});
+  points.add({4, 4, 4});
+
   REQUIRE_NOTHROW(space.selection(dataspace::SelectionOperation::Set, points));
   REQUIRE(space.selection.size() == 4ul);
   REQUIRE(space.selection.type() == dataspace::SelectionType::Points);
 
-  dataspace::Points points2(2);
-  points2.add({5, 5});
-  points2.add({6, 6});
+  dataspace::Points points2(3);
+  points2.add({5, 5, 5});
+  points2.add({6, 6, 6});
 
   REQUIRE_NOTHROW(
       space.selection(dataspace::SelectionOperation::Append, points2));
