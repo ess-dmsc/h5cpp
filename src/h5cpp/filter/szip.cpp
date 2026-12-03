@@ -80,12 +80,13 @@ void SZip::pixels_per_block(unsigned int pixels_per_block)
 }
 
 void SZip::operator()(const property::DatasetCreationList &dcpl,
-                         Availability) const
+                         Availability flag) const
 {
   if(H5Pset_szip(static_cast<hid_t>(dcpl), option_mask_, pixels_per_block_)<0)
   {
     error::Singleton::instance().throw_with_stack("Could not apply SZip filter!");
   }
+  apply_availability(dcpl, flag);
 }
 
 std::ostream &operator<<(std::ostream &stream,const SZip::OptionMask &flags)

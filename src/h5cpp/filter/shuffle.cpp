@@ -37,12 +37,13 @@ Shuffle::~Shuffle()
 {}
 
 void Shuffle::operator()(const property::DatasetCreationList &dcpl,
-                         Availability) const
+                         Availability flag) const
 {
   if(H5Pset_shuffle(static_cast<hid_t>(dcpl))<0)
   {
     error::Singleton::instance().throw_with_stack("Failure to set shuffle filter!");
   }
+  apply_availability(dcpl, flag);
 }
 
 } // namespace filter

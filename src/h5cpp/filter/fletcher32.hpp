@@ -58,6 +58,9 @@ class DLL_EXPORT Fletcher32 : public Filter
     //! \param dcpl reference to the dataset creation property list
     //! \param flag availability flag
     //!
+    //! The filter is mandatory by default like in HDF5, the flag is applied
+    //! to the property list as requested.
+    //!
     virtual void operator()(const property::DatasetCreationList &dcpl,
                             Availability flag = Availability::Mandatory) const override;
 };
