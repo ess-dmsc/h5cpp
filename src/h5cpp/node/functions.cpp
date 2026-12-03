@@ -25,6 +25,7 @@
 #include <sstream>
 #include <h5cpp/node/functions.hpp>
 #include <h5cpp/property/property_class.hpp>
+#include <h5cpp/core/object_id.hpp>
 
 namespace hdf5 {
 namespace node {
@@ -272,24 +273,46 @@ Group get_group(const Group &base,const Path &group_path,
 Dataset get_dataset(const Group &base,const Path &dataset_path,
                     const property::LinkAccessList &lapl)
 {
-  Node n = get_node(base,dataset_path,lapl);
-  if(!is_dataset(n))
-  {
-    std::stringstream ss;
-    ss<<"Node ["<<n.link().path()<<"] is not a dataset!";
-    throw std::runtime_error(ss.str());
-  }
-
   // a dataset access property list, e.g. with the external file prefix or
-  // the chunk cache, is applied by reopening the dataset with H5Dopen.
-  // The node handle is released first, since HDF5 refuses to open a dataset
-  // which is already open with different access properties.
+  // the chunk cache, is applied by opening the dataset with H5Dopen.
+  // The dataset is checked without opening it, since HDF5 refuses to open
+  // a dataset which is already open with a different external file prefix.
   if(lapl.get_class() == property::kDatasetAccess)
   {
-    Link link = n.link();
-    n = Node();
-    hid_t id = H5Dopen2(static_cast<hid_t>(base),
-                        static_cast<std::string>(dataset_path).c_str(),
+    Group parent = get_real_base(base,dataset_path,lapl);
+    std::string name = dataset_path.name();
+    Link link(parent.link().file(),parent.link().path(),name);
+
+    if(!parent.links.exists(name,lapl) ||
+       H5Oexists_by_name(static_cast<hid_t>(parent),name.c_str(),
+                         static_cast<hid_t>(lapl)) <= 0)
+    {
+      std::stringstream ss;
+      ss<<"No node ["<<name<<"] below ["<<parent.link().path()<<"]!";
+      throw std::runtime_error(ss.str());
+    }
+
+    H5O_info_t_ info;
+#if H5_VERSION_LE(1,10,2)
+    if(H5Oget_info_by_name(static_cast<hid_t>(parent),name.c_str(),&info,
+                           static_cast<hid_t>(lapl)) < 0)
+#else
+    if(H5Oget_info_by_name1(static_cast<hid_t>(parent),name.c_str(),&info,
+                            static_cast<hid_t>(lapl)) < 0)
+#endif
+    {
+      std::stringstream ss;
+      ss<<"Failure retrieving the object type of ["<<link.path()<<"]!";
+      error::Singleton::instance().throw_with_stack(ss.str());
+    }
+    if(info.type != H5O_TYPE_DATASET)
+    {
+      std::stringstream ss;
+      ss<<"Node ["<<link.path()<<"] is not a dataset!";
+      throw std::runtime_error(ss.str());
+    }
+
+    hid_t id = H5Dopen2(static_cast<hid_t>(parent),name.c_str(),
                         static_cast<hid_t>(lapl));
     if(id < 0)
     {
@@ -299,6 +322,14 @@ Dataset get_dataset(const Group &base,const Path &dataset_path,
       error::Singleton::instance().throw_with_stack(ss.str());
     }
     return Dataset(Node(ObjectHandle(id),link));
+  }
+
+  Node n = get_node(base,dataset_path,lapl);
+  if(!is_dataset(n))
+  {
+    std::stringstream ss;
+    ss<<"Node ["<<n.link().path()<<"] is not a dataset!";
+    throw std::runtime_error(ss.str());
   }
 
   return n;

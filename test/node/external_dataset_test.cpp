@@ -183,3 +183,35 @@ SCENARIO("external files relative to the HDF5 file") {
   fs::current_path(cwd);
 }
 #endif
+
+#if H5_VERSION_GE(1, 10, 0)
+SCENARIO("reopening a dataset with different access properties") {
+  auto type = datatype::create<uint32_t>();
+  auto file = file::create("external_dataset_reopen.h5",
+                           file::AccessFlags::Truncate);
+  property::DatasetAccessList dapl_a;
+  dapl_a.efile_prefix("/tmp/prefix_a");
+  property::DatasetAccessList dapl_b;
+  dapl_b.efile_prefix("/tmp/prefix_b");
+  GIVEN("a dataset which is still open with one prefix") {
+    node::Dataset dataset(file.root(), "data", type, dataspace::Simple({3}),
+                          property::LinkCreationList(),
+                          property::DatasetCreationList(), dapl_a);
+    THEN("reopening it with another prefix fails") {
+      REQUIRE_THROWS_AS(file.root().get_dataset("data", dapl_b),
+                        std::runtime_error);
+    }
+    THEN("reopening it with the same prefix works") {
+      REQUIRE_NOTHROW(file.root().get_dataset("data", dapl_a));
+    }
+    AND_WHEN("the dataset is closed") {
+      dataset = node::Dataset();
+      THEN("it can be reopened with another prefix") {
+        auto reopened = file.root().get_dataset("data", dapl_b);
+        REQUIRE(reopened.access_list().efile_prefix() ==
+                fs::path("/tmp/prefix_b"));
+      }
+    }
+  }
+}
+#endif
