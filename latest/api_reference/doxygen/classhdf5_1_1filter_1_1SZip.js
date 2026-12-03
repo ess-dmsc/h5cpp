@@ -12,7 +12,7 @@ var classhdf5_1_1filter_1_1SZip =
     [ "SZip", "classhdf5_1_1filter_1_1SZip.html#a0f47671d49d0ebbce4e52d11b88e6ce5", null ],
     [ "SZip", "classhdf5_1_1filter_1_1SZip.html#acd00e227f4f6323aa1e79eb772501e11", null ],
     [ "~SZip", "classhdf5_1_1filter_1_1SZip.html#a43ee163efb4ff3e5e631f5b6b9de9458", null ],
-    [ "operator()", "classhdf5_1_1filter_1_1SZip.html#aed0349202b9c08ce4923772f7eb0720a", null ],
+    [ "operator()", "classhdf5_1_1filter_1_1SZip.html#a45b30a2b5e8e5edfe2c2939fd7337143", null ],
     [ "option_mask", "classhdf5_1_1filter_1_1SZip.html#a13c4e516ffff82b41891c8995653a1bc", null ],
     [ "option_mask", "classhdf5_1_1filter_1_1SZip.html#a36e09ff1899958d672f0b301416c655c", null ],
     [ "option_mask", "classhdf5_1_1filter_1_1SZip.html#a30f127156af0247c59c899f79fb8bb54", null ],

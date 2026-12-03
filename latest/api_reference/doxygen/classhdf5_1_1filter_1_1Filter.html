@@ -153,6 +153,9 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a586e645c7297b2cee14e57740519f161" id="r_a586e645c7297b2cee14e57740519f161"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1filter_1_1Filter.html#a586e645c7297b2cee14e57740519f161">Filter</a> (<a class="el" href="namespacehdf5_1_1filter.html#acf03367db383fe5e643db121a041adea">FilterID</a> <a class="el" href="classhdf5_1_1filter_1_1Filter.html#a0922f296e404a30e8f9e5ba9c35ab716">id</a>)</td></tr>
 <tr class="memdesc:a586e645c7297b2cee14e57740519f161"><td class="mdescLeft">&#160;</td><td class="mdescRight">construtor  <br /></td></tr>
 <tr class="separator:a586e645c7297b2cee14e57740519f161"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a416e7fb1182d72f3b9caa3b6323aa6" id="r_a9a416e7fb1182d72f3b9caa3b6323aa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1filter_1_1Filter.html#a9a416e7fb1182d72f3b9caa3b6323aa6">apply_availability</a> (const <a class="el" href="classhdf5_1_1property_1_1DatasetCreationList.html">property::DatasetCreationList</a> &amp;dcpl, <a class="el" href="namespacehdf5_1_1filter.html#a23e7a93694ab3e81531c8d4f7cb7c789">Availability</a> flag) const</td></tr>
+<tr class="memdesc:a9a416e7fb1182d72f3b9caa3b6323aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">sets the availability flag of the filter in a property list  <br /></td></tr>
+<tr class="separator:a9a416e7fb1182d72f3b9caa3b6323aa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Base class for all filters. These classes are primarily intended to allow easy configuration of filters. They basically only store the fitlers parameters and apply them to the dataset creation property list. </p>
@@ -260,6 +263,56 @@ Protected Member Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a9a416e7fb1182d72f3b9caa3b6323aa6" name="a9a416e7fb1182d72f3b9caa3b6323aa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a416e7fb1182d72f3b9caa3b6323aa6">&#9670;&#160;</a></span>apply_availability()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hdf5::filter::Filter::apply_availability </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhdf5_1_1property_1_1DatasetCreationList.html">property::DatasetCreationList</a> &amp;&#160;</td>
+          <td class="paramname"><em>dcpl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacehdf5_1_1filter.html#a23e7a93694ab3e81531c8d4f7cb7c789">Availability</a>&#160;</td>
+          <td class="paramname"><em>flag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Changes the flag of the filter added to the property list, e.g. by a function like H5Pset_deflate, if it differs from the requested one.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>in case of a failure </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dcpl</td><td>reference to the dataset creation property list </td></tr>
+    <tr><td class="paramname">flag</td><td>the requested availability of the filter </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a0922f296e404a30e8f9e5ba9c35ab716" name="a0922f296e404a30e8f9e5ba9c35ab716"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0922f296e404a30e8f9e5ba9c35ab716">&#9670;&#160;</a></span>id()</h2>
 
@@ -381,12 +434,12 @@ Protected Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dcpl</td><td>reference to the dataset creation property list </td></tr>
-    <tr><td class="paramname">flag</td><td>determines the availability requirement for a filter which is <em>mandatory</em> by default. </td></tr>
+    <tr><td class="paramname">flag</td><td>determines the availability requirement for a filter which is <em>mandatory</em> by default. The built-in filters use the defaults of HDF5 when they are called directly, i.e. <em>optional</em> except for <a class="el" href="classhdf5_1_1filter_1_1Fletcher32.html" title="Fletcher32 checksum filter.">Fletcher32</a>. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classhdf5_1_1filter_1_1Deflate.html#ad80cfe84df6feaa630a5fcc904b3ffa4">hdf5::filter::Deflate</a>, <a class="el" href="classhdf5_1_1filter_1_1ExternalFilter.html#aa9879bafc0f2a38924a11aa6935c65de">hdf5::filter::ExternalFilter</a>, <a class="el" href="classhdf5_1_1filter_1_1Fletcher32.html#abfedc105389fb41f2d13ee852522ef67">hdf5::filter::Fletcher32</a>, <a class="el" href="classhdf5_1_1filter_1_1NBit.html#a0c5be19e8d99ff7b2b64d125fd1678d0">hdf5::filter::NBit</a>, <a class="el" href="classhdf5_1_1filter_1_1ScaleOffset.html#ae6291ce920718dedaceae68570b98e7d">hdf5::filter::ScaleOffset</a>, <a class="el" href="classhdf5_1_1filter_1_1Shuffle.html#a90a0cfd64a6f97610180145a99b37f23">hdf5::filter::Shuffle</a>, and <a class="el" href="classhdf5_1_1filter_1_1SZip.html#aed0349202b9c08ce4923772f7eb0720a">hdf5::filter::SZip</a>.</p>
+<p>Implemented in <a class="el" href="classhdf5_1_1filter_1_1ExternalFilter.html#aa9879bafc0f2a38924a11aa6935c65de">hdf5::filter::ExternalFilter</a>, <a class="el" href="classhdf5_1_1filter_1_1Fletcher32.html#abfedc105389fb41f2d13ee852522ef67">hdf5::filter::Fletcher32</a>, <a class="el" href="classhdf5_1_1filter_1_1Deflate.html#a8abf64d53e9f509cecadef24b42f2b2a">hdf5::filter::Deflate</a>, <a class="el" href="classhdf5_1_1filter_1_1NBit.html#abbf7dc47e70e4aef2bdd9d5fc8b9b391">hdf5::filter::NBit</a>, <a class="el" href="classhdf5_1_1filter_1_1ScaleOffset.html#a0cbcd1351803c67aff5d0a02bf8dc6c3">hdf5::filter::ScaleOffset</a>, <a class="el" href="classhdf5_1_1filter_1_1Shuffle.html#a86c0a24db2192c9011a9ccb848ac70b1">hdf5::filter::Shuffle</a>, and <a class="el" href="classhdf5_1_1filter_1_1SZip.html#a45b30a2b5e8e5edfe2c2939fd7337143">hdf5::filter::SZip</a>.</p>
 
 </div>
 </div>
@@ -399,7 +452,7 @@ Protected Member Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1filter.html">filter</a></li><li class="navelem"><a class="el" href="classhdf5_1_1filter_1_1Filter.html">Filter</a></li>
-    <li class="footer">Generated on Thu Dec 3 2026 09:35:34 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Thu Dec 3 2026 09:49:45 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

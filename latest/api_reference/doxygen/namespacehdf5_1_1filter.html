@@ -234,13 +234,19 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Checks if external filter is installed</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>in case of a failure of the HDF5 library </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">id</td><td>the ID of the filter </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>status flag if the filter available </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>status flag if the filter available, false for identifiers outside of the valid range of filter identifiers </dd></dl>
 
 </div>
 </div>
@@ -650,7 +656,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1filter.html">filter</a></li>
-    <li class="footer">Generated on Thu Dec 3 2026 09:35:34 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Thu Dec 3 2026 09:49:45 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

@@ -157,6 +157,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a586e645c7297b2cee14e57740519f161 inherit pro_methods_classhdf5_1_1filter_1_1Filter" id="r_a586e645c7297b2cee14e57740519f161"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1filter_1_1Filter.html#a586e645c7297b2cee14e57740519f161">Filter</a> (<a class="el" href="namespacehdf5_1_1filter.html#acf03367db383fe5e643db121a041adea">FilterID</a> <a class="el" href="classhdf5_1_1filter_1_1Filter.html#a0922f296e404a30e8f9e5ba9c35ab716">id</a>)</td></tr>
 <tr class="memdesc:a586e645c7297b2cee14e57740519f161 inherit pro_methods_classhdf5_1_1filter_1_1Filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">construtor  <br /></td></tr>
 <tr class="separator:a586e645c7297b2cee14e57740519f161 inherit pro_methods_classhdf5_1_1filter_1_1Filter"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a416e7fb1182d72f3b9caa3b6323aa6 inherit pro_methods_classhdf5_1_1filter_1_1Filter" id="r_a9a416e7fb1182d72f3b9caa3b6323aa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1filter_1_1Filter.html#a9a416e7fb1182d72f3b9caa3b6323aa6">apply_availability</a> (const <a class="el" href="classhdf5_1_1property_1_1DatasetCreationList.html">property::DatasetCreationList</a> &amp;dcpl, <a class="el" href="namespacehdf5_1_1filter.html#a23e7a93694ab3e81531c8d4f7cb7c789">Availability</a> flag) const</td></tr>
+<tr class="memdesc:a9a416e7fb1182d72f3b9caa3b6323aa6 inherit pro_methods_classhdf5_1_1filter_1_1Filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">sets the availability flag of the filter in a property list  <br /></td></tr>
+<tr class="separator:a9a416e7fb1182d72f3b9caa3b6323aa6 inherit pro_methods_classhdf5_1_1filter_1_1Filter"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>If applied to a dataset creation property list this filter will setup the fletcher32 checksum filter. </p>
@@ -247,10 +250,11 @@ Additional Inherited Members</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dcpl</td><td>reference to the dataset creation property list </td></tr>
-    <tr><td class="paramname">flag</td><td>availability flag </td></tr>
+    <tr><td class="paramname">flag</td><td>availability flag</td></tr>
   </table>
   </dd>
 </dl>
+<p>The filter is mandatory by default like in HDF5, the flag is applied to the property list as requested. </p>
 
 <p>Implements <a class="el" href="classhdf5_1_1filter_1_1Filter.html#a6f700de14953196fe8d6c5ac70c2c8b7">hdf5::filter::Filter</a>.</p>
 
@@ -265,7 +269,7 @@ Additional Inherited Members</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1filter.html">filter</a></li><li class="navelem"><a class="el" href="classhdf5_1_1filter_1_1Fletcher32.html">Fletcher32</a></li>
-    <li class="footer">Generated on Thu Dec 3 2026 09:35:34 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Thu Dec 3 2026 09:49:45 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

@@ -164,25 +164,25 @@ $(document).ready(function(){initNavTree('scaleoffset_8hpp_source.html',''); ini
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classhdf5_1_1filter_1_1ScaleOffset.html#a912a8ec51654e36e8c71986d26c45071">   85</a></span>    <span class="keywordtype">void</span> scale_factor(<span class="keywordtype">int</span> scale_factor);</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classhdf5_1_1filter_1_1ScaleOffset.html#ae6291ce920718dedaceae68570b98e7d">   87</a></span>    virtual <span class="keywordtype">void</span> operator()(const property::DatasetCreationList &amp;dcpl,</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                            <a class="code hl_enumeration" href="namespacehdf5_1_1filter.html#a23e7a93694ab3e81531c8d4f7cb7c789">Availability</a> flag=<a class="code hl_enumeration" href="namespacehdf5_1_1filter.html#a23e7a93694ab3e81531c8d4f7cb7c789">Availability</a>::Mandatory) const override;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  private:</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_class" href="classhdf5_1_1filter_1_1ScaleOffset.html">ScaleOffset</a>::<a class="code hl_enumeration" href="classhdf5_1_1filter_1_1ScaleOffset.html#af41c90da85ccd5e6bc82435102d1ad84">ScaleType</a> scale_type_;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">int</span> scale_factor_;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>};</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classhdf5_1_1filter_1_1ScaleOffset.html#a0cbcd1351803c67aff5d0a02bf8dc6c3">   90</a></span>    virtual <span class="keywordtype">void</span> operator()(const property::DatasetCreationList &amp;dcpl,</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>                            <a class="code hl_enumeration" href="namespacehdf5_1_1filter.html#a23e7a93694ab3e81531c8d4f7cb7c789">Availability</a> flag=<a class="code hl_enumeration" href="namespacehdf5_1_1filter.html#a23e7a93694ab3e81531c8d4f7cb7c789">Availability</a>::Optional) const override;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  private:</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <a class="code hl_class" href="classhdf5_1_1filter_1_1ScaleOffset.html">ScaleOffset</a>::<a class="code hl_enumeration" href="classhdf5_1_1filter_1_1ScaleOffset.html#af41c90da85ccd5e6bc82435102d1ad84">ScaleType</a> scale_type_;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordtype">int</span> scale_factor_;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>};</div>
 </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="preprocessor">#ifdef __clang__</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="preprocessor">#pragma clang diagnostic pop</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="namespacehdf5_1_1filter.html#acd10c15eac82be6d2a3527bffcec001a">  107</a></span><a class="code hl_define" href="windows_8hpp.html#a1ca888bd091694c05472e1b91df1a97b">DLL_EXPORT</a> std::ostream &amp;<a class="code hl_function" href="namespacehdf5.html#a72e21089cc9ef43c282cdf49cc77b13f">operator&lt;&lt;</a>(std::ostream &amp;stream, <span class="keyword">const</span> <a class="code hl_enumeration" href="classhdf5_1_1filter_1_1ScaleOffset.html#af41c90da85ccd5e6bc82435102d1ad84">ScaleOffset::ScaleType</a> &amp;scale_type);</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>} <span class="comment">// namespace filter</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>} <span class="comment">// namespace hdf5</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="preprocessor">#ifdef __clang__</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="preprocessor">#pragma clang diagnostic pop</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="namespacehdf5_1_1filter.html#acd10c15eac82be6d2a3527bffcec001a">  110</a></span><a class="code hl_define" href="windows_8hpp.html#a1ca888bd091694c05472e1b91df1a97b">DLL_EXPORT</a> std::ostream &amp;<a class="code hl_function" href="namespacehdf5.html#a72e21089cc9ef43c282cdf49cc77b13f">operator&lt;&lt;</a>(std::ostream &amp;stream, <span class="keyword">const</span> <a class="code hl_enumeration" href="classhdf5_1_1filter_1_1ScaleOffset.html#af41c90da85ccd5e6bc82435102d1ad84">ScaleOffset::ScaleType</a> &amp;scale_type);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>} <span class="comment">// namespace filter</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>} <span class="comment">// namespace hdf5</span></div>
 <div class="ttc" id="aclasshdf5_1_1filter_1_1Filter_html"><div class="ttname"><a href="classhdf5_1_1filter_1_1Filter.html">hdf5::filter::Filter</a></div><div class="ttdoc">abstract filter class</div><div class="ttdef"><b>Definition</b> filter.hpp:46</div></div>
 <div class="ttc" id="aclasshdf5_1_1filter_1_1ScaleOffset_html"><div class="ttname"><a href="classhdf5_1_1filter_1_1ScaleOffset.html">hdf5::filter::ScaleOffset</a></div><div class="ttdef"><b>Definition</b> scaleoffset.hpp:43</div></div>
 <div class="ttc" id="aclasshdf5_1_1filter_1_1ScaleOffset_html_a0bb19f353f1d6f1cb36c5f3e4eb8e931"><div class="ttname"><a href="classhdf5_1_1filter_1_1ScaleOffset.html#a0bb19f353f1d6f1cb36c5f3e4eb8e931">hdf5::filter::ScaleOffset::ScaleOffset</a></div><div class="ttdeci">ScaleOffset()</div><div class="ttdoc">default constructor</div></div>
@@ -201,7 +201,7 @@ $(document).ready(function(){initNavTree('scaleoffset_8hpp_source.html',''); ini
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_98cdb10f369f6a3b9149e010b312bf5d.html">src</a></li><li class="navelem"><a class="el" href="dir_d5707e9c49c866cafbccdcb77782f600.html">h5cpp</a></li><li class="navelem"><a class="el" href="dir_91931451a5d460128d3bf8a521a0a44c.html">filter</a></li><li class="navelem"><a class="el" href="scaleoffset_8hpp.html">scaleoffset.hpp</a></li>
-    <li class="footer">Generated on Thu Dec 3 2026 09:35:34 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Thu Dec 3 2026 09:49:45 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

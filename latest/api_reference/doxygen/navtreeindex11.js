@@ -1,5 +1,7 @@
 var NAVTREEINDEX11 =
 {
+"nexus_8hpp.html":[6,0,0,0,0,13],
+"nexus_8hpp_source.html":[6,0,0,0,0,13],
 "node_2functions_8hpp.html":[6,0,0,0,0,8,2],
 "node_2functions_8hpp.html#a0123859016585a8ab1b8da5f5f3086d7":[6,0,0,0,0,8,2,0],
 "node_2functions_8hpp.html#a06450bd1d46b3723bffd5b2066083472":[6,0,0,0,0,8,2,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX11 =
 "topics.html":[3],
 "type_8hpp.html":[6,0,0,0,0,3,8],
 "type_8hpp.html#a3b7b3b477367d968955f89ebac18f67a":[6,0,0,0,0,3,8,2],
-"type_8hpp.html#a3b7b3b477367d968955f89ebac18f67aa1fbb1e3943c2c6c560247ac8f9289780":[6,0,0,0,0,3,8,2,1],
-"type_8hpp.html#a3b7b3b477367d968955f89ebac18f67aacbf169aecd4365561eb6b245659f55d8":[6,0,0,0,0,3,8,2,2],
-"type_8hpp.html#a3b7b3b477367d968955f89ebac18f67aaf60357a8d17e45793298323f1b372a74":[6,0,0,0,0,3,8,2,0]
+"type_8hpp.html#a3b7b3b477367d968955f89ebac18f67aa1fbb1e3943c2c6c560247ac8f9289780":[6,0,0,0,0,3,8,2,1]
 };
