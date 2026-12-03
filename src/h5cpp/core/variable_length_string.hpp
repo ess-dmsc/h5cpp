@@ -97,7 +97,11 @@ struct VarLengthStringTrait<std::string>
 
   static void from_buffer(const BufferType &buffer,DataType &data)
   {
-    data = DataType(buffer[0],std::strlen(buffer[0]));
+    // HDF5 returns a null pointer for an element which was never written
+    if(buffer.empty() || buffer[0] == nullptr)
+      data = DataType();
+    else
+      data = DataType(buffer[0],std::strlen(buffer[0]));
   }
 };
 
@@ -123,7 +127,10 @@ struct VarLengthStringTrait<std::vector<std::string>>
     std::transform(buffer.begin(),buffer.end(),data.begin(),
                    [](const char *ptr)
                    {
-                     return std::string(ptr,std::strlen(ptr));
+                     // HDF5 returns a null pointer for an element which
+                     // was never written
+                     return ptr == nullptr ? std::string()
+                                           : std::string(ptr,std::strlen(ptr));
                    });
   }
 };
