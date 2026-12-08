@@ -390,12 +390,18 @@ SCENARIO("reading storage and chunk information of datasets") {
       REQUIRE(dataset.storage_size() == 4 * chunk * sizeof(int));
       haddr_t offset = dataset.offset();
       REQUIRE(offset != HADDR_UNDEF);
-      f.flush(file::Scope::Global);
+      // the file is read by another stream only after HDF5 closed it,
+      // e.g. on Windows an open HDF5 file can't be read by other streams
+      dataset.close();
+      root.close();
+      f.close();
       std::ifstream stream("dataset_chunk_info.h5", std::ios::binary);
+      REQUIRE(stream.is_open());
       stream.seekg(static_cast<std::streamoff>(offset));
       Ints raw(data.size());
       stream.read(reinterpret_cast<char *>(raw.data()),
                   static_cast<std::streamsize>(raw.size() * sizeof(int)));
+      REQUIRE(stream.good());
       REQUIRE(raw == data);
     }
   }
