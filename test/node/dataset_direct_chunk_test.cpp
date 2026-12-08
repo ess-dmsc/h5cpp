@@ -30,6 +30,8 @@
 #include <catch2/catch_all.hpp>
 #endif
 #include <h5cpp/hdf5.hpp>
+#include <algorithm>
+#include <numeric>
 
 using namespace hdf5;
 

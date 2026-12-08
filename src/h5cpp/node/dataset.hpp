@@ -44,6 +44,7 @@
 #include <h5cpp/contrib/stl/string.hpp>
 #include <h5cpp/error/error.hpp>
 #include <vector>
+#include <sstream>
 #include <h5cpp/core/utilities.hpp>
 
 namespace hdf5 {
