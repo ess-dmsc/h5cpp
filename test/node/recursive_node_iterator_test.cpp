@@ -146,3 +146,32 @@ SCENARIO("testing recursive node iteration") {
     }
   }
 }
+
+SCENARIO("testing recursive iteration with a soft link to a parent group") {
+  auto f = file::create("recursive_iterator_cycle_test.h5",
+                        file::AccessFlags::Truncate);
+  auto a = node::Group(f.root(), "a");
+  auto b = node::Group(a, "b");
+  node::Group(b, "c");
+  // a cycle: /a/b/up -> /a
+  node::link(Path("/a"), b, Path("up"));
+
+  THEN("the recursive node iteration ends and visits every node once") {
+    Paths paths;
+    std::transform(node::RecursiveNodeIterator::begin(f.root()),
+                   node::RecursiveNodeIterator::end(f.root()),
+                   std::back_inserter(paths),
+                   [](const node::Node &n) { return n.link().path(); });
+    REQUIRE(paths == Paths{Path("/a"), Path("/a/b"), Path("/a/b/c"),
+                           Path("/a/b/up")});
+  }
+  THEN("the recursive link iteration ends and visits every link once") {
+    Paths paths;
+    std::transform(node::RecursiveLinkIterator::begin(f.root()),
+                   node::RecursiveLinkIterator::end(f.root()),
+                   std::back_inserter(paths),
+                   [](const node::Link &l) { return l.path(); });
+    REQUIRE(paths == Paths{Path("/a"), Path("/a/b"), Path("/a/b/c"),
+                           Path("/a/b/up")});
+  }
+}

@@ -80,75 +80,75 @@ SCENARIO("writing the property list class to a stream") {
   WHEN("writing the AttributeCreate class") {
     stream << pl::kAttributeCreate;
     THEN("the output will be") {
-      REQUIRE(stream.str() == "AttributeClass(attribute create)");
+      REQUIRE(stream.str() == "PropertyClass(attribute create)");
     }
   }
   WHEN("writing DatasetAccess class") {
     stream << pl::kDatasetAccess;
-    REQUIRE(stream.str() == "AttributeClass(dataset access)");
+    REQUIRE(stream.str() == "PropertyClass(dataset access)");
   }
   WHEN("writing DatasetCreate class") {
     stream << pl::kDatasetCreate;
-    REQUIRE(stream.str() == "AttributeClass(dataset create)");
+    REQUIRE(stream.str() == "PropertyClass(dataset create)");
   }
   WHEN("writing DatasetXfer class") {
     stream << pl::kDatasetXfer;
-    REQUIRE(stream.str() == "AttributeClass(data transfer)");
+    REQUIRE(stream.str() == "PropertyClass(data transfer)");
   }
   WHEN("writing DatatypeAccess class") {
     stream << pl::kDatatypeAccess;
-    REQUIRE(stream.str() == "AttributeClass(datatype access)");
+    REQUIRE(stream.str() == "PropertyClass(datatype access)");
   }
   WHEN("writing DatatyepCreate") {
     stream << pl::kDatatypeCreate;
-    REQUIRE(stream.str() == "AttributeClass(datatype create)");
+    REQUIRE(stream.str() == "PropertyClass(datatype create)");
   }
   WHEN("writing FileAccess class") {
     stream << pl::kFileAccess;
-    REQUIRE(stream.str() == "AttributeClass(file access)");
+    REQUIRE(stream.str() == "PropertyClass(file access)");
   }
   WHEN("writing FileCreate class") {
     stream << pl::kFileCreate;
-    REQUIRE(stream.str() == "AttributeClass(file create)");
+    REQUIRE(stream.str() == "PropertyClass(file create)");
   }
   WHEN("writing FileMount class") {
     stream << pl::kFileMount;
-    REQUIRE(stream.str() == "AttributeClass(file mount)");
+    REQUIRE(stream.str() == "PropertyClass(file mount)");
   }
   WHEN("writing GroupAccess class") {
     stream << pl::kGroupAccess;
-    REQUIRE(stream.str() == "AttributeClass(group access)");
+    REQUIRE(stream.str() == "PropertyClass(group access)");
   }
   WHEN("writing GroupCreate class") {
     stream << pl::kGroupCreate;
-    REQUIRE(stream.str() == "AttributeClass(group create)");
+    REQUIRE(stream.str() == "PropertyClass(group create)");
   }
   WHEN("writing LinkAccess class") {
     stream << pl::kLinkAccess;
-    REQUIRE(stream.str() == "AttributeClass(link access)");
+    REQUIRE(stream.str() == "PropertyClass(link access)");
   }
   WHEN("writing LinkCreate class") {
     stream << pl::kLinkCreate;
-    REQUIRE(stream.str() == "AttributeClass(link create)");
+    REQUIRE(stream.str() == "PropertyClass(link create)");
   }
   WHEN("writing ObjectCopy class") {
     stream << pl::kObjectCopy;
-    REQUIRE(stream.str() == "AttributeClass(object copy)");
+    REQUIRE(stream.str() == "PropertyClass(object copy)");
   }
   WHEN("writing ObjectCreate class") {
     stream << pl::kObjectCreate;
-    REQUIRE(stream.str() == "AttributeClass(object create)");
+    REQUIRE(stream.str() == "PropertyClass(object create)");
   }
   WHEN("writing StringCreate class") {
     stream << pl::kStringCreate;
-    REQUIRE(stream.str() == "AttributeClass(string create)");
+    REQUIRE(stream.str() == "PropertyClass(string create)");
   }
 
   GIVEN("a default constructed class") {
     pl::Class cl;
-    THEN("the output would be AttributeClass()") {
+    THEN("the output would be PropertyClass()") {
       stream << cl;
-      REQUIRE(stream.str() == "AttributeClass()");
+      REQUIRE(stream.str() == "PropertyClass()");
     }
   }
 }

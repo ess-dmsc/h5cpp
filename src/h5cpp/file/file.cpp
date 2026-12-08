@@ -93,7 +93,12 @@ void File::close()
     // closes all copies of file hid_t's created with Node::link_.parent_file_
     while(H5Iget_type(mid) > 0)
     {
-      H5Fclose(mid);
+      if(H5Fclose(mid) < 0)
+      {
+        // the identifier stays valid, i.e. the loop would never end
+        error::Singleton::instance().throw_with_stack(
+            "Failure to close the file!");
+      }
     }
   }
   else

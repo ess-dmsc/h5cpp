@@ -14,7 +14,8 @@ sources=files('ObjectHandleDefault.cpp',
               'iterator_test.cpp',
               'path_test.cpp',
               'version_test.cpp',
-              'object_id_test.cpp')
+              'object_id_test.cpp',
+              'utilities_test.cpp')
 
 headers=files('object_handle_test.hpp')
 
