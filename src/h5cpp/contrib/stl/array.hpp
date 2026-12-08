@@ -46,6 +46,10 @@ class TypeTrait<std::array<T, N>> {
   static const void *cptr(const std::array<T, N> &value) {
     return reinterpret_cast<const void *>(value.data());
   }
+
+  static size_t size(const std::array<T, N> &) {
+    return N;
+  }
 };
 
 } // end of namespace dataspace

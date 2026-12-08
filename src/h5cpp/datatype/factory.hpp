@@ -28,6 +28,8 @@
 #pragma once
 
 #include <h5cpp/datatype/type_trait.hpp>
+#include <type_traits>
+#include <utility>
 
 namespace hdf5 {
 namespace datatype {
@@ -45,6 +47,41 @@ typename TypeTrait<typename std::remove_const<T>::type>::TypeClass create(const 
 template<typename T>
 const Datatype & get(const T &v = T{}) {
   return TypeTrait<typename std::remove_const<T>::type>::get(v);
+}
+
+namespace detail {
+
+//! true if the data type trait of T provides size()
+template<typename T, typename = void>
+struct HasTraitSize : std::false_type {};
+
+template<typename T>
+struct HasTraitSize<T, std::void_t<decltype(
+    TypeTrait<typename std::remove_const<T>::type>::size(
+        std::declval<const T &>()))>> : std::true_type {};
+
+} // namespace detail
+
+//!
+//! \brief size of one element of an instance of T in memory in bytes
+//!
+//! The size() function of the data type trait of T is used if the trait
+//! provides it, otherwise the size of the data type created for the
+//! instance.  Together with dataspace::size() it gives the size of the
+//! memory buffer of the instance, e.g. for Dataset::read_chunk().
+//!
+//! \tparam T type of the instance
+//! \param v instance of T
+//! \return element size in bytes
+//!
+template<typename T>
+size_t size(const T &v = T{}) {
+  using Trait = TypeTrait<typename std::remove_const<T>::type>;
+  if constexpr (detail::HasTraitSize<T>::value) {
+    return Trait::size(v);
+  } else {
+    return Trait::create(v).size();
+  }
 }
 
 //!

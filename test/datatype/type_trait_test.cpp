@@ -34,6 +34,11 @@
 #endif
 #include <h5cpp/datatype/datatype.hpp>
 #include <h5cpp/datatype/type_trait.hpp>
+#include <h5cpp/hdf5.hpp>
+#include <h5cpp/contrib/stl/array.hpp>
+#include <array>
+#include <cstdint>
+#include <vector>
 #include <tuple>
 
 namespace ds = hdf5::datatype;
@@ -116,4 +121,14 @@ SCENARIO("tesing standard type straits with cref", "[datatype][numeric]") {
       REQUIRE(H5Tequal(static_cast<hid_t>(dt(param)), hid(param)));
     }
   }
+}
+
+SCENARIO("element sizes of the data type traits", "[datatype]") {
+  REQUIRE(hdf5::datatype::size<int>() == sizeof(int));
+  REQUIRE(hdf5::datatype::size(3.5) == sizeof(double));
+  REQUIRE(hdf5::datatype::size<std::uint16_t>() == sizeof(std::uint16_t));
+  // containers have the size of their elements
+  REQUIRE(hdf5::datatype::size(std::vector<float>(10)) == sizeof(float));
+  REQUIRE(hdf5::datatype::size(std::array<std::int64_t, 3>()) ==
+          sizeof(std::int64_t));
 }

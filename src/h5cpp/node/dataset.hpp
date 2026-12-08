@@ -378,9 +378,13 @@ class DLL_EXPORT Dataset : public Node
     //!
     //! \brief read dataset chunk  (*since hdf5 1.10.2*)
     //!
-    //! Read a chunk from a dataset to an instance of T.
+    //! Read a chunk from a dataset to an instance of T.  The size of the
+    //! memory buffer of the instance, see dataspace::size() and
+    //! datatype::size(), is checked against the stored size of the chunk,
+    //! i.e. a chunk which doesn't fit into the buffer is not read.
     //!
-    //! \throws std::runtime_error in case of a failure
+    //! \throws std::runtime_error in case of a failure, e.g. if the chunk
+    //!                            doesn't fit into the buffer
     //! \tparam T source type
     //! \param data reference to the source instance of T
     //! \param offset logical position of the first element of the chunk in the dataset's dataspace
@@ -605,6 +609,16 @@ class DLL_EXPORT Dataset : public Node
     filter::ExternalFilters filters() const;
 
   private:
+#if H5_VERSION_GE(1,10,2)
+    //!
+    //! \brief read a chunk without checking the size of the buffer
+    //!
+    template<typename T>
+      std::uint32_t read_chunk_unchecked(T &data,
+                                         const datatype::Datatype &mem_type,
+                                         std::vector<hsize_t> & offset,
+                                         const property::DatasetTransferList &dtpl) const;
+#endif
     datatype::Datatype file_type_;
     datatype::Class file_type_class;
     dataspace::DataspacePool space_pool;
@@ -1026,7 +1040,18 @@ std::uint32_t Dataset::read_chunk(T &data,
 				  std::vector<hsize_t> & offset,
 				  const property::DatasetTransferList &dtpl) const
 {
-  std::uint32_t filter_mask;
+  // the chunk is read only if it fits into the memory buffer
+  size_t byte_size = dataspace::size(data) * mem_type.size();
+  return read_chunk(data, byte_size, mem_type, offset, dtpl);
+}
+
+template<typename T>
+std::uint32_t Dataset::read_chunk_unchecked(T &data,
+				  const datatype::Datatype &mem_type,
+				  std::vector<hsize_t> & offset,
+				  const property::DatasetTransferList &dtpl) const
+{
+  std::uint32_t filter_mask = 0;
   if(mem_type.get_class() == datatype::Class::Integer)
     {
 #if H5_VERSION_GE(2,0,0)
@@ -1096,14 +1121,17 @@ std::uint32_t Dataset::read_chunk(T &data,
 	  error::Singleton::instance().throw_with_stack(ss.str());
 	}
 #else
-      if(chunk_storage_size(offset) <= byte_size){
+      hsize_t chunk_size = chunk_storage_size(offset);
+      if(chunk_size <= byte_size){
 	// the filter mask of the chunk is returned to the caller
-	filter_mask = read_chunk(data, mem_type, offset, dtpl);
+	filter_mask = read_chunk_unchecked(data, mem_type, offset, dtpl);
       }
       else {
 	std::stringstream ss;
-	ss<<"Failure to read chunk data from dataset ["<<link().path()<<"]!";
-	error::Singleton::instance().throw_with_stack(ss.str());
+	ss<<"Failure to read chunk data from dataset ["<<link().path()<<"]: "
+	  <<"the chunk of "<<chunk_size<<" bytes doesn't fit into the buffer of "
+	  <<byte_size<<" bytes!";
+	throw std::runtime_error(ss.str());
       }
 #endif
     }
