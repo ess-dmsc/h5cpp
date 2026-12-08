@@ -192,6 +192,33 @@ DLL_EXPORT void link(const Node &target,
 
 
 //!
+//! \brief Create a hard link
+//!
+//! Create a hard link at `link_path` under `link_base` to the `target`
+//! object.  The new link refers to the object itself, i.e. the object
+//! can be accessed through it also when its other links are moved or
+//! removed.  If `link_path` is a relative path the new link is relative
+//! to `link_base`, otherwise `link_base` is only used to determine the
+//! file.  Intermediate groups are created if the link creation property
+//! list allows it.
+//!
+//! \throws std::runtime_error in case of a failure, e.g. if `target` and
+//!                            `link_base` are in different files or
+//!                            `link_path` already exists
+//!
+//! \param target the target object
+//! \param link_base the base group for the link location
+//! \param link_path path to the new link (either relative or absolute)
+//! \param lcpl optional link creation property list
+//! \param lapl optional link access property list
+//!
+DLL_EXPORT void hard_link(const Node &target,
+                          const Group &link_base,
+                          const Path &link_path,
+                          const property::LinkCreationList &lcpl = property::LinkCreationList(),
+                          const property::LinkAccessList &lapl = property::LinkAccessList());
+
+//!
 //! \brief Create a soft link
 //!
 //! Create a link from `link_path` under `link_base` to object at `target_path`. The object
