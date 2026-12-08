@@ -190,6 +190,16 @@ void Dataset::refresh() const
   }
 }
 
+void Dataset::flush() const
+{
+  if(H5Dflush(static_cast<hid_t>(*this))<0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to flush dataset ["<<link().path()<<"]!";
+    hdf5::error::Singleton::instance().throw_with_stack(ss.str());
+  }
+}
+
 #endif
 
 

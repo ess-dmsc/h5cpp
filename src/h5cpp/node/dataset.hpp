@@ -195,6 +195,18 @@ class DLL_EXPORT Dataset : public Node
     //! \throws std::runtime_error in case of a failure
     //!
     void refresh() const;
+
+    //!
+    //! \brief flush the dataset (*since hdf5 1.10.0*)
+    //!
+    //! Writes the buffers of the dataset to the file, e.g. after new data
+    //! is appended in SWMR writing mode, so that readers can see it
+    //! after Dataset::refresh().
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \sa file::File::start_swmr_write()
+    //!
+    void flush() const;
 #endif
 
 

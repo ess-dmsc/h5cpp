@@ -124,6 +124,18 @@ class DLL_EXPORT Node
     //!
     const Link &link() const;
 
+#if (defined(_DOXYGEN_) || H5_VERSION_GE(1,10,0))
+    //!
+    //! \brief flush the object (*since hdf5 1.10.0*)
+    //!
+    //! Writes the buffers of the object to the file, e.g. for readers of
+    //! a file in SWMR writing mode.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    void flush() const;
+#endif
+
     //!
     //! \brief access to the attribute manager
     //!
