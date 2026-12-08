@@ -34,6 +34,9 @@
 #include <h5cpp/dataspace/pool.hpp>
 #include <h5cpp/property/dataset_transfer.hpp>
 #include <h5cpp/core/types.hpp>
+#include <cstdint>
+#include <ostream>
+#include <type_traits>
 #include <h5cpp/core/variable_length_string.hpp>
 #include <h5cpp/core/fixed_length_string.hpp>
 #include <h5cpp/core/windows.hpp>
@@ -50,6 +53,42 @@ namespace hdf5 {
 namespace node {
 
 class Selection;
+
+//!
+//! \brief allocation status of the storage of a dataset
+//!
+enum class SpaceStatus : std::underlying_type<H5D_space_status_t>::type {
+  NotAllocated = H5D_SPACE_STATUS_NOT_ALLOCATED,   //!< no storage allocated
+  PartAllocated = H5D_SPACE_STATUS_PART_ALLOCATED, //!< some chunks allocated
+  Allocated = H5D_SPACE_STATUS_ALLOCATED           //!< storage allocated
+};
+
+DLL_EXPORT std::ostream &operator<<(std::ostream &stream,
+                                    const SpaceStatus &status);
+
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wpadded"
+#endif
+//!
+//! \brief storage information of a chunk of a dataset
+//!
+//! A chunk which is not written has no file address, see allocated().
+//!
+struct DLL_EXPORT ChunkInfo {
+  Dimensions offset;              //!< chunk offset in the dataset
+  std::uint32_t filter_mask = 0;  //!< filters skipped for the chunk
+  haddr_t address = HADDR_UNDEF;  //!< file address of the chunk
+  hsize_t size = 0;               //!< stored size of the chunk in bytes
+
+  //!
+  //! \brief true if the chunk is stored in the file
+  //!
+  bool allocated() const noexcept { return address != HADDR_UNDEF; }
+};
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -470,6 +509,70 @@ class DLL_EXPORT Dataset : public Node
     //!
       hsize_t chunk_storage_size(std::vector<hsize_t> offset)  const;
 
+#endif
+
+    //!
+    //! \brief get the storage size of the dataset in the file
+    //!
+    //! The size in bytes of the stored data, e.g. of the compressed
+    //! chunks, without metadata.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    hsize_t storage_size() const;
+
+    //!
+    //! \brief get the allocation status of the dataset storage
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    SpaceStatus space_status() const;
+
+    //!
+    //! \brief get the file address of the raw data
+    //!
+    //! Only contiguous datasets with allocated storage have an address,
+    //! otherwise HADDR_UNDEF is returned.
+    //!
+    haddr_t offset() const;
+
+#if (defined(_DOXYGEN_) || H5_VERSION_GE(1,10,5))
+    //!
+    //! \brief get the number of written chunks (*since hdf5 1.10.5*)
+    //!
+    //! The number is 0 if the dataset is not chunked.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    size_t chunk_count() const;
+
+    //!
+    //! \brief get a written chunk by its index (*since hdf5 1.10.5*)
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \param index chunk index, smaller than chunk_count()
+    //!
+    ChunkInfo chunk_info(size_t index) const;
+
+    //!
+    //! \brief get a chunk by its offset (*since hdf5 1.10.5*)
+    //!
+    //! A chunk which is not written isn't allocated, see
+    //! ChunkInfo::allocated().
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \param offset logical position of the first element of the chunk
+    //!
+    ChunkInfo chunk_info(const Dimensions &offset) const;
+
+    //!
+    //! \brief get all written chunks (*since hdf5 1.10.5*)
+    //!
+    //! The chunks are iterated with H5Dchunk_iter for hdf5 >= 1.14.0.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    std::vector<ChunkInfo> chunks() const;
 #endif
 
     //!

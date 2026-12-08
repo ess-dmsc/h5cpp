@@ -30,6 +30,9 @@
 #include <catch2/catch_all.hpp>
 #endif
 #include <h5cpp/hdf5.hpp>
+#include <fstream>
+#include <numeric>
+#include <sstream>
 
 using namespace hdf5;
 
@@ -286,3 +289,121 @@ TEST_F(DatasetDirectChunkTest, write_chunk_deflate) {
   EXPECT_EQ(filters[0].name(), "deflate");
 }
 */
+
+#if H5_VERSION_GE(1, 10, 5)
+SCENARIO("reading storage and chunk information of datasets") {
+  using Ints = std::vector<int>;
+  const hsize_t chunk = 16;
+  auto f = file::create("dataset_chunk_info.h5", file::AccessFlags::Truncate);
+  auto root = f.root();
+  dataspace::Simple space{{4 * chunk}};
+
+  GIVEN("a chunked dataset with some written chunks") {
+    property::DatasetCreationList dcpl;
+    dcpl.layout(property::DatasetLayout::Chunked);
+    dcpl.chunk({chunk});
+    node::Dataset dataset(root, "chunked", datatype::create<int>(), space,
+                          property::LinkCreationList(), dcpl);
+    REQUIRE(dataset.space_status() == node::SpaceStatus::NotAllocated);
+    REQUIRE(dataset.chunk_count() == 0);
+    REQUIRE(dataset.chunks().empty());
+
+    // the first and the third chunk
+    Ints data(chunk);
+    for (hsize_t start : {hsize_t(0), 2 * chunk}) {
+      std::iota(data.begin(), data.end(), static_cast<int>(start));
+      dataset.write(data, dataspace::Hyperslab{{start}, {chunk}});
+    }
+    THEN("the chunks are listed") {
+      REQUIRE(dataset.space_status() == node::SpaceStatus::PartAllocated);
+      REQUIRE(dataset.storage_size() == 2 * chunk * sizeof(int));
+      REQUIRE(dataset.offset() == HADDR_UNDEF);
+      REQUIRE(dataset.chunk_count() == 2);
+      auto chunks = dataset.chunks();
+      REQUIRE(chunks.size() == 2);
+      REQUIRE(chunks[0].offset == Dimensions{0});
+      REQUIRE(chunks[1].offset == Dimensions{2 * chunk});
+      for (size_t index = 0; index < chunks.size(); ++index) {
+        const auto &info = chunks[index];
+        REQUIRE(info.allocated());
+        REQUIRE(info.size == chunk * sizeof(int));
+        REQUIRE(info.filter_mask == 0);
+        // the same chunk by its index and by its offset
+        auto by_index = dataset.chunk_info(index);
+        auto by_offset = dataset.chunk_info(info.offset);
+        REQUIRE(by_index.offset == info.offset);
+        REQUIRE(by_index.address == info.address);
+        REQUIRE(by_offset.address == info.address);
+        REQUIRE(by_offset.size == info.size);
+        // the chunk can be read with direct chunk IO
+        Ints read(chunk);
+        std::vector<hsize_t> offset(info.offset.begin(), info.offset.end());
+        dataset.read_chunk(read, offset);
+        Ints expected(chunk);
+        std::iota(expected.begin(), expected.end(),
+                  static_cast<int>(info.offset[0]));
+        REQUIRE(read == expected);
+      }
+      AND_THEN("a chunk which is not written is not allocated") {
+        auto info = dataset.chunk_info(Dimensions{chunk});
+        REQUIRE_FALSE(info.allocated());
+        REQUIRE(info.size == 0);
+      }
+      AND_THEN("wrong indices and offsets fail") {
+        REQUIRE_THROWS_AS(dataset.chunk_info(size_t(2)), std::runtime_error);
+        REQUIRE_THROWS_AS(dataset.chunk_info(Dimensions{0, 0}),
+                          std::runtime_error);
+      }
+    }
+  }
+
+  GIVEN("a compressed chunked dataset") {
+    property::DatasetCreationList dcpl;
+    dcpl.layout(property::DatasetLayout::Chunked);
+    dcpl.chunk({chunk});
+    filter::Deflate(9)(dcpl);
+    node::Dataset dataset(root, "compressed", datatype::create<int>(), space,
+                          property::LinkCreationList(), dcpl);
+    dataset.write(Ints(4 * chunk, 7));
+    THEN("the storage size is smaller than the data size") {
+      REQUIRE(dataset.space_status() == node::SpaceStatus::Allocated);
+      REQUIRE(dataset.chunk_count() == 4);
+      REQUIRE(dataset.storage_size() < 4 * chunk * sizeof(int));
+      hsize_t total = 0;
+      for (const auto &info : dataset.chunks())
+        total += info.size;
+      REQUIRE(total == dataset.storage_size());
+    }
+  }
+
+  GIVEN("a contiguous dataset") {
+    node::Dataset dataset(root, "contiguous", datatype::create<int>(), space);
+    REQUIRE(dataset.space_status() == node::SpaceStatus::NotAllocated);
+    REQUIRE(dataset.storage_size() == 0);
+    REQUIRE(dataset.chunk_count() == 0);
+    REQUIRE(dataset.chunks().empty());
+    Ints data(4 * chunk);
+    std::iota(data.begin(), data.end(), 0);
+    dataset.write(data);
+    THEN("its raw data are stored at its offset") {
+      REQUIRE(dataset.space_status() == node::SpaceStatus::Allocated);
+      REQUIRE(dataset.storage_size() == 4 * chunk * sizeof(int));
+      haddr_t offset = dataset.offset();
+      REQUIRE(offset != HADDR_UNDEF);
+      f.flush(file::Scope::Global);
+      std::ifstream stream("dataset_chunk_info.h5", std::ios::binary);
+      stream.seekg(static_cast<std::streamoff>(offset));
+      Ints raw(data.size());
+      stream.read(reinterpret_cast<char *>(raw.data()),
+                  static_cast<std::streamsize>(raw.size() * sizeof(int)));
+      REQUIRE(raw == data);
+    }
+  }
+
+  GIVEN("a space status") {
+    std::stringstream stream;
+    stream << node::SpaceStatus::PartAllocated;
+    REQUIRE(stream.str() == "PART_ALLOCATED");
+  }
+}
+#endif

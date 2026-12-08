@@ -212,6 +212,180 @@ hsize_t Dataset::chunk_storage_size(
 
 #endif
 
+std::ostream &operator<<(std::ostream &stream, const SpaceStatus &status)
+{
+  switch (status)
+  {
+    case SpaceStatus::NotAllocated: return stream << "NOT_ALLOCATED";
+    case SpaceStatus::PartAllocated: return stream << "PART_ALLOCATED";
+    case SpaceStatus::Allocated: return stream << "ALLOCATED";
+  }
+  return stream;
+}
+
+hsize_t Dataset::storage_size() const
+{
+  // H5Dget_storage_size returns 0 also in case of an error
+  H5Eclear2(H5E_DEFAULT);
+  hsize_t size = H5Dget_storage_size(static_cast<hid_t>(*this));
+  if (size == 0 && H5Eget_num(H5E_DEFAULT) > 0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to read the storage size of dataset ["<<link().path()<<"]!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+  return size;
+}
+
+SpaceStatus Dataset::space_status() const
+{
+  H5D_space_status_t status = H5D_SPACE_STATUS_ERROR;
+  if (H5Dget_space_status(static_cast<hid_t>(*this), &status) < 0 ||
+      status == H5D_SPACE_STATUS_ERROR)
+  {
+    std::stringstream ss;
+    ss<<"Failure to read the space status of dataset ["<<link().path()<<"]!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+  return static_cast<SpaceStatus>(status);
+}
+
+haddr_t Dataset::offset() const
+{
+  // HADDR_UNDEF for datasets without a raw data address, e.g. chunked ones
+  return H5Dget_offset(static_cast<hid_t>(*this));
+}
+
+#if H5_VERSION_GE(1,10,5)
+
+namespace {
+
+//! rank of the dataspace of a dataset
+size_t dataset_rank(const Dataset &dataset)
+{
+  int rank = H5Sget_simple_extent_ndims(
+      static_cast<hid_t>(dataset.dataspace()));
+  if (rank < 0)
+  {
+    error::Singleton::instance().throw_with_stack(
+        "Failure to read the rank of a dataset!");
+  }
+  return static_cast<size_t>(rank);
+}
+
+#if H5_VERSION_GE(1,14,0)
+
+//! data of the chunk iteration
+struct ChunkIteration
+{
+  size_t rank;
+  std::vector<ChunkInfo> *chunks;
+};
+
+//! callback of H5Dchunk_iter, the size type depends on the hdf5 version
+template<typename SizeT>
+int chunk_iteration(const hsize_t *offset, unsigned filter_mask,
+                    haddr_t address, SizeT size, void *op_data)
+{
+  auto data = static_cast<ChunkIteration *>(op_data);
+  ChunkInfo info;
+  info.offset = Dimensions(offset, offset + data->rank);
+  info.filter_mask = filter_mask;
+  info.address = address;
+  info.size = static_cast<hsize_t>(size);
+  data->chunks->push_back(info);
+  return H5_ITER_CONT;
+}
+
+#endif
+
+} // namespace
+
+size_t Dataset::chunk_count() const
+{
+  if (creation_list().layout() != property::DatasetLayout::Chunked)
+    return 0;
+  hsize_t count = 0;
+  if (H5Dget_num_chunks(static_cast<hid_t>(*this), H5S_ALL, &count) < 0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to read the number of chunks of dataset ["<<link().path()<<"]!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+  return static_cast<size_t>(count);
+}
+
+ChunkInfo Dataset::chunk_info(size_t index) const
+{
+  if (index >= chunk_count())
+  {
+    std::stringstream ss;
+    ss<<"Chunk index "<<index<<" of dataset ["<<link().path()<<"] is out of range!";
+    throw std::runtime_error(ss.str());
+  }
+  ChunkInfo info;
+  info.offset = Dimensions(dataset_rank(*this));
+  unsigned filter_mask = 0;
+  if (H5Dget_chunk_info(static_cast<hid_t>(*this), H5S_ALL,
+                        static_cast<hsize_t>(index), info.offset.data(),
+                        &filter_mask, &info.address, &info.size) < 0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to read chunk "<<index<<" of dataset ["<<link().path()<<"]!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+  info.filter_mask = filter_mask;
+  return info;
+}
+
+ChunkInfo Dataset::chunk_info(const Dimensions &offset) const
+{
+  if (offset.size() != dataset_rank(*this))
+  {
+    std::stringstream ss;
+    ss<<"Chunk offset rank "<<offset.size()<<" does not match the rank of "
+      <<"dataset ["<<link().path()<<"]!";
+    throw std::runtime_error(ss.str());
+  }
+  ChunkInfo info;
+  info.offset = offset;
+  unsigned filter_mask = 0;
+  if (H5Dget_chunk_info_by_coord(static_cast<hid_t>(*this), offset.data(),
+                                 &filter_mask, &info.address,
+                                 &info.size) < 0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to read a chunk of dataset ["<<link().path()<<"]!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+  info.filter_mask = filter_mask;
+  return info;
+}
+
+std::vector<ChunkInfo> Dataset::chunks() const
+{
+  std::vector<ChunkInfo> result;
+  if (creation_list().layout() != property::DatasetLayout::Chunked)
+    return result;
+#if H5_VERSION_GE(1,14,0)
+  ChunkIteration data{dataset_rank(*this), &result};
+  if (H5Dchunk_iter(static_cast<hid_t>(*this), H5P_DEFAULT,
+                    &chunk_iteration, &data) < 0)
+  {
+    std::stringstream ss;
+    ss<<"Failure to iterate over the chunks of dataset ["<<link().path()<<"]!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+#else
+  size_t count = chunk_count();
+  for (size_t index = 0; index < count; ++index)
+    result.push_back(chunk_info(index));
+#endif
+  return result;
+}
+
+#endif
+
 void Dataset::write(const char *data,const property::DatasetTransferList &dtpl)
 {
   write(std::string(data),dtpl);
