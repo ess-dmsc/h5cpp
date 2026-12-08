@@ -27,6 +27,8 @@
 //
 
 #include <cstdlib>
+#include <string>
+#include <vector>
 #include <sstream>
 #include <stdexcept>
 #include <h5cpp/node/dataset.hpp>
@@ -142,8 +144,209 @@ property::DatasetCreationList Dataset::creation_list() const
     hdf5::error::Singleton::instance().throw_with_stack(ss.str());
   }
 
-  return property::DatasetCreationList(ObjectHandle(id));
+  property::DatasetCreationList dcpl{ObjectHandle(id)};
+#if H5_VERSION_GE(1,10,0)
+  resolve_virtual_sources(dcpl);
+#endif
+  return dcpl;
 }
+
+#if H5_VERSION_GE(1,10,0)
+property::VirtualDataMaps Dataset::virtual_maps() const
+{
+  return creation_list().virtual_maps();
+}
+
+namespace {
+
+//!
+//! \brief switches off the automatic printing of the HDF5 error stack
+//!
+class ErrorPrintGuard
+{
+  public:
+    ErrorPrintGuard()
+    {
+      if(H5Eget_auto2(H5E_DEFAULT, &function_, &data_) >= 0)
+        valid_ = H5Eset_auto2(H5E_DEFAULT, nullptr, nullptr) >= 0;
+    }
+    ~ErrorPrintGuard()
+    {
+      if(valid_)
+        H5Eset_auto2(H5E_DEFAULT, function_, data_);
+    }
+    ErrorPrintGuard(const ErrorPrintGuard &) = delete;
+    ErrorPrintGuard &operator=(const ErrorPrintGuard &) = delete;
+  private:
+    H5E_auto2_t function_ {nullptr};
+    void *data_ {nullptr};
+    bool valid_ {false};
+};
+
+//!
+//! \brief splits a list of path prefixes
+//!
+std::vector<std::string> split_prefixes(const std::string &prefixes)
+{
+#ifdef _WIN32
+  const char separator = ';';
+#else
+  const char separator = ':';
+#endif
+  std::vector<std::string> result;
+  std::stringstream stream(prefixes);
+  std::string prefix;
+  while(std::getline(stream, prefix, separator))
+    if(!prefix.empty())
+      result.push_back(prefix);
+  return result;
+}
+
+//!
+//! \brief replaces ${ORIGIN} in a prefix by the directory of the file
+//!
+std::string expand_origin(std::string prefix, const std::string &origin)
+{
+  const std::string tag = "${ORIGIN}";
+  size_t position = prefix.find(tag);
+  if(position != std::string::npos)
+    prefix.replace(position, tag.size(), origin);
+  return prefix;
+}
+
+//!
+//! \brief candidate paths of a source file, in the order used by HDF5
+//!
+std::vector<fs::path> source_file_candidates(const fs::path &source,
+                                             const fs::path &vds_file,
+                                             hid_t dapl)
+{
+  std::vector<fs::path> candidates;
+  std::string origin = vds_file.parent_path().string();
+  if(source.is_absolute())
+    candidates.push_back(source);
+  if(const char *env = std::getenv("HDF5_VDS_PREFIX"))
+    for(const auto &prefix: split_prefixes(env))
+      candidates.push_back(fs::path(expand_origin(prefix, origin)) / source);
+#if H5_VERSION_GE(1,10,2)
+  ssize_t size = H5Pget_virtual_prefix(dapl, nullptr, 0);
+  if(size > 0)
+  {
+    std::vector<char> buffer(static_cast<size_t>(size) + 1, '\0');
+    if(H5Pget_virtual_prefix(dapl, buffer.data(), buffer.size()) >= 0)
+      for(const auto &prefix: split_prefixes(buffer.data()))
+        candidates.push_back(fs::path(expand_origin(prefix, origin)) / source);
+  }
+#else
+  (void)dapl;
+#endif
+  if(!source.is_absolute())
+  {
+    candidates.push_back(vds_file.parent_path() / source);
+    candidates.push_back(source);
+  }
+  return candidates;
+}
+
+//!
+//! \brief checks if a source file exists without throwing
+//!
+bool source_file_exists(const fs::path &path)
+{
+  try
+  {
+    return fs::exists(path);
+  }
+  catch(...)
+  {
+    return false;
+  }
+}
+
+//!
+//! \brief dataspace of a source dataset in an open file
+//!
+//! \return dataspace identifier or a negative value
+//!
+hid_t source_dataspace(hid_t file, const std::string &dataset)
+{
+  hid_t id = H5Dopen2(file, dataset.c_str(), H5P_DEFAULT);
+  if(id < 0)
+    return -1;
+  hid_t space = H5Dget_space(id);
+  H5Dclose(id);
+  return space;
+}
+
+} // namespace
+
+void Dataset::resolve_virtual_sources(property::DatasetCreationList &dcpl) const
+{
+  size_t count = dcpl.virtual_count();
+  if(count == 0)
+    return;
+
+  hid_t dcpl_id = static_cast<hid_t>(dcpl);
+  fs::path vds_file;
+  bool vds_file_known = false;
+  ErrorPrintGuard guard;
+  for(size_t index = 0; index < count; ++index)
+  {
+    hid_t source_space = H5Pget_virtual_srcspace(dcpl_id, index);
+    if(source_space < 0)
+      continue;
+    // only sources mapped as a whole have no stored extent
+    bool unknown = H5Sget_select_type(source_space) == H5S_SEL_ALL &&
+                   H5Sget_simple_extent_type(source_space) != H5S_SIMPLE;
+    H5Sclose(source_space);
+    if(!unknown)
+      continue;
+
+    property::VirtualDataMap map = dcpl.virtual_map(index);
+    std::string source = map.source_file().string();
+    // printf-style source names refer to several source files
+    if(source.find('%') != std::string::npos)
+      continue;
+    std::string dataset = static_cast<std::string>(map.source_dataset());
+
+    hid_t space = -1;
+    if(source == ".")
+    {
+      space = source_dataspace(static_cast<hid_t>(link().file()), dataset);
+    }
+    else
+    {
+      if(!vds_file_known)
+      {
+        vds_file = link().file().path();
+        vds_file_known = true;
+      }
+      hid_t dapl = H5Dget_access_plist(static_cast<hid_t>(*this));
+      std::vector<fs::path> candidates =
+          source_file_candidates(fs::path(source), vds_file,
+                                 dapl < 0 ? H5P_DEFAULT : dapl);
+      if(dapl >= 0)
+        H5Pclose(dapl);
+      for(const auto &candidate: candidates)
+      {
+        if(!source_file_exists(candidate))
+          continue;
+        hid_t file = H5Fopen(candidate.string().c_str(), H5F_ACC_RDONLY,
+                             H5P_DEFAULT);
+        if(file < 0)
+          continue;
+        space = source_dataspace(file, dataset);
+        H5Fclose(file);
+        if(space >= 0)
+          break;
+      }
+    }
+    if(space < 0)
+      continue;
+    dcpl.virtual_source_space(index, dataspace::Dataspace(ObjectHandle(space)));
+  }
+}
+#endif
 
 property::DatasetAccessList Dataset::access_list() const
 {
@@ -224,8 +427,17 @@ void Dataset::write(const char *data,const property::DatasetTransferList &dtpl) 
 
 filter::ExternalFilters Dataset::filters() const
 {
+  // the filters don't need the source extents of a virtual dataset
+  hid_t id = H5Dget_create_plist(static_cast<hid_t>(*this));
+  if(id < 0)
+  {
+    std::stringstream ss;
+    ss<<"Cannot obtain dataset creation property list for dataset ["
+      <<link().path()<<"]!";
+    hdf5::error::Singleton::instance().throw_with_stack(ss.str());
+  }
   filter::ExternalFilters efilters = filter::ExternalFilters();
-  efilters.fill(creation_list());
+  efilters.fill(property::DatasetCreationList(ObjectHandle(id)));
   return efilters;
 }
 

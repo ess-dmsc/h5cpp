@@ -448,4 +448,120 @@ SCENARIO("source views of mappings which select a whole source") {
   }
 }
 
+SCENARIO("looking up the source extents of a virtual dataset") {
+  dataspace::Simple source_space{{2, kSize / 2}};
+  dataspace::Simple vds_space{{2, kSize}};
+  auto whole_source = [&](const fs::path &file) {
+    return property::VirtualDataMaps{property::VirtualDataMap(
+        View{vds_space, Hyperslab{{0, 0}, {2, kSize / 2}}}, file,
+        Path("/module_data"), View{source_space})};
+  };
+
+  GIVEN("a source dataset in the file of the virtual dataset") {
+    {
+      auto f = file::create("VirtualDatasetSameFileTest.h5",
+                            file::AccessFlags::Truncate);
+      node::Dataset source(f.root(), Path("module_data"),
+                           datatype::create<int>(), source_space);
+      source.write(DataVector(kSize, 5));
+      node::VirtualDataset vds(f.root(), Path("vds"),
+                               datatype::create<int>(), vds_space,
+                               whole_source("."));
+    }
+    auto f = file::open("VirtualDatasetSameFileTest.h5",
+                        file::AccessFlags::ReadOnly);
+    node::Dataset vds = f.root()["vds"];
+    THEN("the mapping gets the extent of the source dataset") {
+      auto map = vds.creation_list().virtual_map(0);
+      REQUIRE(extent(map.source_view()) == Dimensions{2, kSize / 2});
+      REQUIRE(map.source_view().size() == kSize);
+    }
+    THEN("the dataset provides the same mappings") {
+      auto maps = vds.virtual_maps();
+      REQUIRE(maps.size() == 1);
+      REQUIRE(extent(maps[0].source_view()) == Dimensions{2, kSize / 2});
+      REQUIRE(maps[0].source_file() == fs::path("."));
+      REQUIRE(maps[0].source_dataset() == Path("/module_data"));
+    }
+  }
+
+  GIVEN("a source file next to the virtual dataset file in a directory") {
+    fs::path directory("vds_source_lookup_dir");
+    fs::create_directories(directory);
+    create_source(directory / "vds_lookup_source.h5", source_space, 4);
+    {
+      auto f = file::create(directory / "VirtualDatasetLookupTest.h5",
+                            file::AccessFlags::Truncate);
+      node::VirtualDataset vds(f.root(), Path("vds"),
+                               datatype::create<int>(), vds_space,
+                               whole_source("vds_lookup_source.h5"));
+    }
+    auto f = file::open(directory / "VirtualDatasetLookupTest.h5",
+                        file::AccessFlags::ReadOnly);
+    node::Dataset vds = f.root()["vds"];
+    THEN("the source is found in the directory of the virtual dataset") {
+      auto map = vds.creation_list().virtual_map(0);
+      REQUIRE(extent(map.source_view()) == Dimensions{2, kSize / 2});
+    }
+  }
+
+  GIVEN("a virtual dataset with a missing source file") {
+    {
+      auto f = file::create("VirtualDatasetMissingSourceTest.h5",
+                            file::AccessFlags::Truncate);
+      node::VirtualDataset vds(f.root(), Path("vds"),
+                               datatype::create<int>(), vds_space,
+                               whole_source("vds_missing_source.h5"));
+    }
+    auto f = file::open("VirtualDatasetMissingSourceTest.h5",
+                        file::AccessFlags::ReadOnly);
+    node::Dataset vds = f.root()["vds"];
+    THEN("the mapping gets a one dimensional source view") {
+      property::VirtualDataMaps maps;
+      REQUIRE_NOTHROW(maps = vds.virtual_maps());
+      REQUIRE(maps.size() == 1);
+      REQUIRE(extent(maps[0].source_view()) == Dimensions{kSize});
+    }
+  }
+
+  GIVEN("a dataset which is not virtual") {
+    auto f = file::create("VirtualDatasetNoMapsTest.h5",
+                          file::AccessFlags::Truncate);
+    node::Dataset dataset(f.root(), Path("data"), datatype::create<int>(),
+                          source_space);
+    THEN("it has no mappings") {
+      REQUIRE(dataset.virtual_maps().empty());
+    }
+  }
+}
+
+SCENARIO("source views of in-memory mappings") {
+  GIVEN("an unlimited printf-style mapping of whole sources") {
+    dataspace::Simple module_space{{kSize}};
+    dataspace::Simple vds_space{{0, kSize},
+                                {dataspace::Simple::unlimited, kSize}};
+    property::DatasetCreationList dcpl;
+    property::VirtualDataMap(
+        View{vds_space,
+             Hyperslab{{0, 0}, {1, kSize}, {H5S_UNLIMITED, 1}, {1, 1}}},
+        "source_%b.h5", Path("/module_data"), View{module_space})(dcpl);
+    THEN("the source view keeps the source extent") {
+      REQUIRE(dcpl.virtual_map(0).source_view().size() == kSize);
+    }
+  }
+
+  GIVEN("a mapping with a known source dataspace") {
+    dataspace::Simple vds_space{{2, kSize}};
+    property::DatasetCreationList dcpl;
+    property::VirtualDataMap(View{vds_space, Hyperslab{{0, 0}, {1, kSize}}},
+                             "source.h5", Path("/data"),
+                             View{dataspace::Simple{{kSize}}})(dcpl);
+    THEN("a source space can't be set for a mapping which doesn't exist") {
+      REQUIRE_THROWS_AS(
+          dcpl.virtual_source_space(1, dataspace::Simple{{kSize}}),
+          std::runtime_error);
+    }
+  }
+}
+
 #endif

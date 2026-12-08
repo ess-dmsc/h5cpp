@@ -338,7 +338,49 @@ dataspace::View virtual_view(hid_t (*function)(hid_t, size_t), hid_t dcpl,
   return dataspace::View(dataspace::Dataspace(ObjectHandle(space)));
 }
 
+//!
+//! \brief number of source elements of a virtual view
+//!
+//! For an unlimited (printf-style) virtual view, one source dataset is
+//! mapped to the blocks with one index of the unlimited dimension.
+//!
+//! \param target virtual view of a mapping
+//! \return number of elements or a negative value if it is unknown
+//!
+hssize_t virtual_block_size(const dataspace::View &target) {
+  hid_t space = static_cast<hid_t>(target);
+  hssize_t size = H5Sget_select_npoints(space);
+  if (H5Sget_select_type(space) != H5S_SEL_HYPERSLABS ||
+      H5Sis_regular_hyperslab(space) <= 0)
+    return size;
+  int rank = H5Sget_simple_extent_ndims(space);
+  if (rank <= 0)
+    return size;
+  std::vector<hsize_t> start(static_cast<size_t>(rank));
+  std::vector<hsize_t> stride(start), count(start), block(start);
+  if (H5Sget_regular_hyperslab(space, start.data(), stride.data(),
+                               count.data(), block.data()) < 0)
+    return size;
+  if (std::find(count.begin(), count.end(), H5S_UNLIMITED) == count.end())
+    return size;
+  hssize_t unlimited_size = 1;
+  for (size_t dim = 0; dim < count.size(); ++dim)
+    unlimited_size *= static_cast<hssize_t>(
+        block[dim] * (count[dim] == H5S_UNLIMITED ? 1 : count[dim]));
+  return unlimited_size;
+}
+
 } // namespace
+
+void DatasetCreationList::virtual_source_space(
+    size_t index, const dataspace::Dataspace &space) {
+  if (index >= virtual_count()) {
+    std::stringstream ss;
+    ss << "Virtual dataset mapping index " << index << " is out of range!";
+    throw std::runtime_error(ss.str());
+  }
+  virtual_source_spaces_[index] = space;
+}
 
 size_t DatasetCreationList::virtual_count() const {
   if (layout() != DatasetLayout::Virtual)
@@ -366,12 +408,18 @@ VirtualDataMap DatasetCreationList::virtual_map(size_t index) const {
   if (H5Sget_select_type(space) == H5S_SEL_ALL &&
       H5Sget_simple_extent_type(space) != H5S_SIMPLE) {
     // HDF5 does not store the extent of a source dataset which is mapped
-    // as a whole, i.e. it provides a scalar dataspace.  The source elements
-    // are mapped in the order of a one dimensional source dataspace.
-    hssize_t size = H5Sget_select_npoints(static_cast<hid_t>(target));
-    if (size > 0)
-      source = dataspace::View(
-          dataspace::Simple(Dimensions{static_cast<hsize_t>(size)}));
+    // as a whole, i.e. it provides a scalar dataspace.
+    auto known = virtual_source_spaces_.find(index);
+    if (known != virtual_source_spaces_.end()) {
+      source = dataspace::View(known->second);
+    } else {
+      // The source elements are mapped in the order of a one dimensional
+      // source dataspace.  A single element keeps the scalar dataspace.
+      hssize_t size = virtual_block_size(target);
+      if (size > 1)
+        source = dataspace::View(
+            dataspace::Simple(Dimensions{static_cast<hsize_t>(size)}));
+    }
   }
   return VirtualDataMap(
       target,

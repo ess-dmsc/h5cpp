@@ -40,6 +40,7 @@
 #include <h5cpp/property/link_creation.hpp>
 #include <h5cpp/property/dataset_creation.hpp>
 #include <h5cpp/property/dataset_access.hpp>
+#include <h5cpp/property/virtual_data_map.hpp>
 #include <h5cpp/filter/external_filter.hpp>
 #include <h5cpp/contrib/stl/string.hpp>
 #include <h5cpp/error/error.hpp>
@@ -115,10 +116,34 @@ class DLL_EXPORT Dataset : public Node
     //! Returns an instance of a dataset creation property list with the
     //! values used for the creation of the dataset.
     //!
+    //! For a virtual dataset HDF5 does not store the extent of a source
+    //! dataset which is mapped as a whole.  This extent is looked up in the
+    //! accessible source datasets and set with
+    //! property::DatasetCreationList::virtual_source_space(), so the
+    //! mappings of the list get the real source extents.
+    //!
     //! \throws std::runtime_error in case of a failure
     //! \return instance of DatasetCreationList
     //!
     property::DatasetCreationList creation_list() const;
+
+#if (defined(_DOXYGEN_) || H5_VERSION_GE(1,10,0))
+    //!
+    //! \brief get the mappings of a virtual dataset (*since hdf5 1.10.0*)
+    //!
+    //! Source datasets mapped as a whole get the extent of the source
+    //! dataset if it can be opened.  The source files are searched like
+    //! in HDF5: with the prefixes of the HDF5_VDS_PREFIX environment
+    //! variable and of the dataset access property list, in the directory
+    //! of the virtual dataset file and with the source file path itself.
+    //! The list is empty if the dataset is not virtual.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \return mappings of the virtual dataset
+    //! \sa creation_list()
+    //!
+    property::VirtualDataMaps virtual_maps() const;
+#endif
 
     //!
     //! \brief get the dataset access property list for the instance
@@ -608,6 +633,15 @@ class DLL_EXPORT Dataset : public Node
     datatype::Datatype file_type_;
     datatype::Class file_type_class;
     dataspace::DataspacePool space_pool;
+#if H5_VERSION_GE(1,10,0)
+    //!
+    //! \brief sets the extents of source datasets mapped as a whole
+    //!
+    //! The extents are looked up in the accessible source datasets.
+    //! Sources which cannot be opened keep the default source view.
+    //!
+    void resolve_virtual_sources(property::DatasetCreationList &dcpl) const;
+#endif
     //!
     //! \brief static factory function for dataset creation
     //!
