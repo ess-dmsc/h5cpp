@@ -1,0 +1,13 @@
+[settings]
+arch=x86_64
+build_type=Release
+compiler=msvc
+compiler.version=195
+compiler.runtime=dynamic
+os=Windows
+
+[conf]
+tools.env.virtualenv:powershell=pwsh
+# MSVC 19.5 needs CMake >= 4.2, which doesn't build projects declaring
+# a CMake version below 3.5, e.g. the hdf5 recipe of conan (#711)
+tools.cmake.cmaketoolchain:extra_variables={"CMAKE_POLICY_VERSION_MINIMUM": "3.5"}
