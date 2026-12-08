@@ -1111,6 +1111,9 @@ std::uint32_t Dataset::read_chunk(T &data,
   if(mem_type.get_class() == datatype::Class::Integer)
     {
 #if H5_VERSION_GE(2,0,0)
+      // on exit the size is the size of the chunk, which is not read
+      // if it doesn't fit into the buffer
+      size_t buffer_size = byte_size;
       if(H5Dread_chunk(static_cast<hid_t>(*this),
 		       static_cast<hid_t>(dtpl),
 		       offset.data(),
@@ -1120,6 +1123,14 @@ std::uint32_t Dataset::read_chunk(T &data,
 	  std::stringstream ss;
 	  ss<<"Failure to read chunk data from dataset ["<<link().path()<<"]!";
 	  error::Singleton::instance().throw_with_stack(ss.str());
+	}
+      if(byte_size > buffer_size)
+	{
+	  std::stringstream ss;
+	  ss<<"Failure to read chunk data from dataset ["<<link().path()<<"]: "
+	    <<"the chunk of "<<byte_size<<" bytes doesn't fit into the buffer of "
+	    <<buffer_size<<" bytes!";
+	  throw std::runtime_error(ss.str());
 	}
 #else
       hsize_t chunk_size = chunk_storage_size(offset);
