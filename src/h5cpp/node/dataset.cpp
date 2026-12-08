@@ -306,7 +306,10 @@ size_t Dataset::chunk_count() const
   if (creation_list().layout() != property::DatasetLayout::Chunked)
     return 0;
   hsize_t count = 0;
-  if (H5Dget_num_chunks(static_cast<hid_t>(*this), H5S_ALL, &count) < 0)
+  // hdf5 1.10 doesn't accept H5S_ALL as the dataspace of the dataset
+  dataspace::Dataspace space = dataspace();
+  if (H5Dget_num_chunks(static_cast<hid_t>(*this),
+                        static_cast<hid_t>(space), &count) < 0)
   {
     std::stringstream ss;
     ss<<"Failure to read the number of chunks of dataset ["<<link().path()<<"]!";
@@ -326,7 +329,8 @@ ChunkInfo Dataset::chunk_info(size_t index) const
   ChunkInfo info;
   info.offset = Dimensions(dataset_rank(*this));
   unsigned filter_mask = 0;
-  if (H5Dget_chunk_info(static_cast<hid_t>(*this), H5S_ALL,
+  dataspace::Dataspace space = dataspace();
+  if (H5Dget_chunk_info(static_cast<hid_t>(*this), static_cast<hid_t>(space),
                         static_cast<hsize_t>(index), info.offset.data(),
                         &filter_mask, &info.address, &info.size) < 0)
   {

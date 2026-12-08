@@ -366,7 +366,9 @@ SCENARIO("reading storage and chunk information of datasets") {
                           property::LinkCreationList(), dcpl);
     dataset.write(Ints(4 * chunk, 7));
     THEN("the storage size is smaller than the data size") {
-      REQUIRE(dataset.space_status() == node::SpaceStatus::Allocated);
+      // hdf5 1.10 reports compressed chunked datasets as partly allocated
+      // even when all chunks are written
+      REQUIRE(dataset.space_status() != node::SpaceStatus::NotAllocated);
       REQUIRE(dataset.chunk_count() == 4);
       REQUIRE(dataset.storage_size() < 4 * chunk * sizeof(int));
       hsize_t total = 0;
