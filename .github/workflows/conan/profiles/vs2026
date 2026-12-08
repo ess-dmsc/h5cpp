@@ -11,3 +11,8 @@ tools.env.virtualenv:powershell=pwsh
 # MSVC 19.5 needs CMake >= 4.2, which doesn't build projects declaring
 # a CMake version below 3.5, e.g. the hdf5 recipe of conan (#711)
 tools.cmake.cmaketoolchain:extra_variables={"CMAKE_POLICY_VERSION_MINIMUM": "3.5"}
+
+[tool_requires]
+# the CMake of the windows-2025 runner has no "Visual Studio 18 2026"
+# generator, which conan uses for MSVC 19.5
+!cmake/*: cmake/[>=4.2 <5]
