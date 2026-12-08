@@ -30,6 +30,7 @@
 #include <catch2/catch_all.hpp>
 #endif
 #include <h5cpp/hdf5.hpp>
+#include <string>
 
 using namespace hdf5;
 
@@ -124,6 +125,16 @@ SCENARIO("writing a dataset in SWMR mode") {
         REQUIRE_THROWS_AS(closed.flush(), std::runtime_error);
         node::Node &node = closed;
         REQUIRE_THROWS_AS(node.flush(), std::runtime_error);
+        AND_THEN("the dataset flush is used for a dataset as a node") {
+          std::string message;
+          try {
+            node.flush();
+          } catch (const std::runtime_error &error) {
+            message = error.what();
+          }
+          REQUIRE(message.find("Failure to flush dataset") !=
+                  std::string::npos);
+        }
       }
     }
   }

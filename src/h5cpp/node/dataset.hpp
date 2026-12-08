@@ -206,7 +206,7 @@ class DLL_EXPORT Dataset : public Node
     //! \throws std::runtime_error in case of a failure
     //! \sa file::File::start_swmr_write()
     //!
-    void flush() const;
+    void flush() const override;
 #endif
 
 
