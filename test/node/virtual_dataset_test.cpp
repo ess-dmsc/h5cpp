@@ -188,4 +188,116 @@ SCENARIO("reusing a dataset creation property list for virtual datasets") {
   }
 }
 
+
+namespace {
+
+  //! regular hyperslab of a view, i.e. (start, stride, count, block)
+  static std::vector<Dimensions> regular_hyperslab(const View &view) {
+    hid_t space = static_cast<hid_t>(view);
+    int rank = H5Sget_simple_extent_ndims(space);
+    REQUIRE(rank > 0);
+    REQUIRE(H5Sis_regular_hyperslab(space) > 0);
+    std::vector<Dimensions> slab(4, Dimensions(static_cast<size_t>(rank)));
+    REQUIRE(H5Sget_regular_hyperslab(space, slab[0].data(), slab[1].data(),
+                                     slab[2].data(), slab[3].data()) >= 0);
+    return slab;
+  }
+}
+
+SCENARIO("reading the mappings of virtual datasets") {
+  create_module_file("vds_source_1.h5", create_data(kModuleSize, 1));
+  create_module_file("vds_source_2.h5", create_data(kModuleSize, 2));
+  create_module_file("vds_source_3.h5", create_data(kModuleSize, 3));
+  dataspace::Simple file_space{{3 * kModuleSize}};
+  Dimensions count{kModuleSize};
+  Dimensions stride{3};
+  Dimensions block{1};
+  {
+    auto f = file::create("VirtualDatasetMapsTest.h5",
+                          file::AccessFlags::Truncate);
+    property::VirtualDataMaps vds_map;
+    for (size_t index = 0; index < 3; ++index)
+      vds_map.push_back(property::VirtualDataMap(
+          View{file_space, Hyperslab{{index}, block, count, stride}},
+          vds_files[index], Path("/module_data"), View{module_space}));
+    node::VirtualDataset vds(f.root(), Path("interleave"), module_type,
+                             file_space, vds_map);
+  }
+
+  GIVEN("a virtual dataset of a reopened file") {
+    auto f = file::open("VirtualDatasetMapsTest.h5",
+                        file::AccessFlags::ReadOnly);
+    node::Dataset vds = f.root()["interleave"];
+    auto dcpl = vds.creation_list();
+    THEN("we can read its mappings back") {
+      REQUIRE(dcpl.layout() == property::DatasetLayout::Virtual);
+      REQUIRE(dcpl.virtual_count() == 3);
+      auto maps = dcpl.virtual_maps();
+      REQUIRE(maps.size() == 3);
+      for (size_t index = 0; index < 3; ++index) {
+        const auto &map = maps[index];
+        REQUIRE(map.source_file() == vds_files[index]);
+        REQUIRE(map.source_dataset() == Path("/module_data"));
+        REQUIRE(map.target_view().size() == kModuleSize);
+        REQUIRE(map.source_view().size() == kModuleSize);
+        auto slab = regular_hyperslab(map.target_view());
+        REQUIRE(slab[0] == Dimensions{index});
+        REQUIRE(slab[1] == stride);
+        REQUIRE(slab[2] == count);
+        REQUIRE(slab[3] == block);
+      }
+      AND_THEN("a single mapping is the same as in all mappings") {
+        auto map = dcpl.virtual_map(2);
+        REQUIRE(map.source_file() == vds_files[2]);
+        REQUIRE(regular_hyperslab(map.target_view())[0] == Dimensions{2});
+      }
+      AND_THEN("an index out of range fails") {
+        REQUIRE_THROWS_AS(dcpl.virtual_map(3), std::runtime_error);
+      }
+    }
+    THEN("we can create a copy of the virtual dataset with its mappings") {
+      auto f2 = file::create("VirtualDatasetMapsCopyTest.h5",
+                             file::AccessFlags::Truncate);
+      node::VirtualDataset copy(f2.root(), Path("copy"), module_type,
+                                file_space, dcpl.virtual_maps());
+      DataVector data(3);
+      for (size_t offset = 0; offset < kModuleSize * 3; offset += 3) {
+        REQUIRE_NOTHROW(copy.read(data, Hyperslab{{offset}, {3}}));
+        REQUIRE_THAT(data, Catch::Matchers::Equals(DataVector{1, 2, 3}));
+      }
+    }
+  }
+
+  GIVEN("a dataset which is not virtual") {
+    auto f = file::open("vds_source_1.h5", file::AccessFlags::ReadOnly);
+    node::Dataset dataset = f.root()["module_data"];
+    auto dcpl = dataset.creation_list();
+    THEN("it has no mappings") {
+      REQUIRE(dcpl.virtual_count() == 0);
+      REQUIRE(dcpl.virtual_maps().empty());
+      REQUIRE_THROWS_AS(dcpl.virtual_map(0), std::runtime_error);
+    }
+  }
+
+  GIVEN("a virtual dataset with an unlimited printf-style mapping") {
+    dataspace::Simple space{{0, kModuleSize},
+                            {dataspace::Simple::unlimited, kModuleSize}};
+    property::DatasetCreationList dcpl;
+    property::VirtualDataMap(
+        View{space, Hyperslab{{0, 0}, {1, kModuleSize},
+                              {H5S_UNLIMITED, 1}, {1, 1}}},
+        "vds_source_%b.h5", Path("/module_data"),
+        View{module_space})(dcpl);
+    THEN("we can read the mapping back") {
+      REQUIRE(dcpl.virtual_count() == 1);
+      auto map = dcpl.virtual_map(0);
+      REQUIRE(map.source_file() == fs::path("vds_source_%b.h5"));
+      REQUIRE(map.source_dataset() == Path("/module_data"));
+      auto slab = regular_hyperslab(map.target_view());
+      REQUIRE(slab[2] == Dimensions{H5S_UNLIMITED, 1});
+      REQUIRE(slab[3] == Dimensions{1, kModuleSize});
+    }
+  }
+}
+
 #endif

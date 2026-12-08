@@ -165,6 +165,9 @@ class DLL_EXPORT ExternalFile {
   hsize_t size_ = H5F_UNLIMITED;
 };
 
+class VirtualDataMap;
+class VirtualDataMaps;
+
 //!
 //! \brief dataset creation property list
 //!
@@ -343,6 +346,43 @@ class DLL_EXPORT DatasetCreationList : public ObjectCreationList {
   //! \throws std::runtime_error in case of a failure
   //!
   std::vector<ExternalFile> externals() const;
+
+#if (defined(_DOXYGEN_) || H5_VERSION_GE(1,10,0))
+  //!
+  //! \brief get the number of mappings of a virtual dataset
+  //! (*since hdf5 1.10.0*)
+  //!
+  //! The number is 0 if the dataset is not virtual.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \sa virtual_maps()
+  //!
+  size_t virtual_count() const;
+
+  //!
+  //! \brief get a mapping of a virtual dataset (*since hdf5 1.10.0*)
+  //!
+  //! The mapping can be applied to another dataset creation list,
+  //! see VirtualDataMap::operator().
+  //!
+  //! HDF5 does not store the extent of a source dataset which is mapped
+  //! as a whole, i.e. with all its elements selected.  For such a mapping
+  //! the source view gets a one dimensional dataspace with the number of
+  //! elements of the virtual view, which maps the source elements in the
+  //! same order.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \param index index of the mapping
+  //!
+  VirtualDataMap virtual_map(size_t index) const;
+
+  //!
+  //! \brief get all mappings of a virtual dataset (*since hdf5 1.10.0*)
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //!
+  VirtualDataMaps virtual_maps() const;
+#endif
 };
 
 template<typename T>
