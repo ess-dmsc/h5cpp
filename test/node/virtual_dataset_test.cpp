@@ -30,6 +30,7 @@
 #include <catch2/catch_all.hpp>
 #endif
 #include <h5cpp/hdf5.hpp>
+#include <memory>
 #include <vector>
 
 using namespace hdf5;
@@ -296,6 +297,153 @@ SCENARIO("reading the mappings of virtual datasets") {
       auto slab = regular_hyperslab(map.target_view());
       REQUIRE(slab[2] == Dimensions{H5S_UNLIMITED, 1});
       REQUIRE(slab[3] == Dimensions{1, kModuleSize});
+    }
+  }
+}
+
+
+namespace {
+
+const size_t kSize = 30;
+
+void create_source(const fs::path &filename, const dataspace::Simple &space,
+                   int value) {
+  auto f = file::create(filename, file::AccessFlags::Truncate);
+  node::Dataset dataset(f.root(), Path("module_data"),
+                        datatype::create<int>(), space);
+  DataVector data(static_cast<size_t>(space.size()), value);
+  dataset.write(data);
+}
+
+Dimensions extent(const View &view) {
+  hid_t space = static_cast<hid_t>(view);
+  int rank = H5Sget_simple_extent_ndims(space);
+  REQUIRE(rank >= 0);
+  Dimensions dims(static_cast<size_t>(rank));
+  REQUIRE(H5Sget_simple_extent_dims(space, dims.data(), nullptr) >= 0);
+  return dims;
+}
+
+} // namespace
+
+//
+// Finding 1: a printf-style mapping (unlimited virtual selection) whose
+// source is mapped as a whole loses its source extent in the file.  The
+// fallback in virtual_map() uses H5Sget_select_npoints of the unlimited
+// virtual selection, which is not positive, so the source view stays scalar
+// and the map can no longer be applied.
+//
+SCENARIO("reading an unlimited printf-style mapping back from a file") {
+  dataspace::Simple module_space{{kSize}};
+  for (int index = 0; index < 3; ++index)
+    create_source("vds_printf_source_" + std::to_string(index) + ".h5",
+                  module_space, index + 1);
+  dataspace::Simple vds_space{{0, kSize},
+                              {dataspace::Simple::unlimited, kSize}};
+  {
+    auto f = file::create("VirtualDatasetPrintfMapsTest.h5",
+                          file::AccessFlags::Truncate);
+    property::VirtualDataMaps maps{property::VirtualDataMap(
+        View{vds_space,
+             Hyperslab{{0, 0}, {1, kSize}, {H5S_UNLIMITED, 1}, {1, 1}}},
+        "vds_printf_source_%b.h5", Path("/module_data"),
+        View{module_space})};
+    node::VirtualDataset vds(f.root(), Path("printf"),
+                             datatype::create<int>(), vds_space, maps);
+  }
+
+  GIVEN("the mapping of the reopened virtual dataset") {
+    auto f = file::open("VirtualDatasetPrintfMapsTest.h5",
+                        file::AccessFlags::ReadOnly);
+    node::Dataset vds = f.root()["printf"];
+    auto dcpl = vds.creation_list();
+    REQUIRE(dcpl.virtual_count() == 1);
+    auto map = dcpl.virtual_map(0);
+
+    THEN("the source view has the number of elements of one block") {
+      REQUIRE(map.source_view().size() == kSize);
+    }
+
+    THEN("the mapping can be applied to a new virtual dataset") {
+      auto f2 = file::create("VirtualDatasetPrintfMapsCopyTest.h5",
+                             file::AccessFlags::Truncate);
+      std::unique_ptr<node::VirtualDataset> copy;
+      REQUIRE_NOTHROW(copy.reset(new node::VirtualDataset(
+          f2.root(), Path("copy"), datatype::create<int>(), vds_space,
+          dcpl.virtual_maps())));
+      AND_THEN("it reads the data of all source files") {
+        DataVector data(kSize);
+        for (size_t row = 0; row < 3; ++row) {
+          REQUIRE_NOTHROW(
+              copy->read(data, Hyperslab{{row, 0}, {1, kSize}}));
+          REQUIRE_THAT(data,
+                       Catch::Matchers::Equals(DataVector(
+                           kSize, static_cast<int>(row) + 1)));
+        }
+      }
+    }
+  }
+}
+
+//
+// Finding 2: the fallback for sources mapped as a whole rewrites the source
+// dataspace to a one dimensional Simple dataspace, even for an in-memory
+// property list which still knows the real source extent, e.g. a scalar
+// source mapped to one element, and also for multi-dimensional sources.
+//
+SCENARIO("source views of mappings which select a whole source") {
+  GIVEN("an in-memory mapping of a scalar source") {
+    dataspace::Simple vds_space{{3}};
+    property::DatasetCreationList dcpl;
+    property::VirtualDataMap(View{vds_space, Hyperslab{{1}, {1}}},
+                             "scalar_source.h5", Path("/value"),
+                             View{dataspace::Scalar()})(dcpl);
+    THEN("the source view keeps the scalar dataspace") {
+      auto map = dcpl.virtual_map(0);
+      hid_t space = static_cast<hid_t>(map.source_view());
+      REQUIRE(H5Sget_simple_extent_type(space) == H5S_SCALAR);
+      REQUIRE(map.source_view().size() == 1);
+    }
+  }
+
+  GIVEN("a two dimensional source mapped as a whole into a reopened file") {
+    dataspace::Simple source_space{{2, kSize / 2}};
+    create_source("vds_2d_source.h5", source_space, 7);
+    dataspace::Simple vds_space{{2, kSize}};
+    {
+      auto f = file::create("VirtualDataset2DMapsTest.h5",
+                            file::AccessFlags::Truncate);
+      property::VirtualDataMaps maps{property::VirtualDataMap(
+          View{vds_space, Hyperslab{{0, 0}, {2, kSize / 2}}},
+          "vds_2d_source.h5", Path("/module_data"), View{source_space})};
+      node::VirtualDataset vds(f.root(), Path("vds"),
+                               datatype::create<int>(), vds_space, maps);
+    }
+    auto f = file::open("VirtualDataset2DMapsTest.h5",
+                        file::AccessFlags::ReadOnly);
+    node::Dataset vds = f.root()["vds"];
+    auto dcpl = vds.creation_list();
+    auto map = dcpl.virtual_map(0);
+
+    THEN("the source view has the number of mapped elements") {
+      REQUIRE(map.source_view().size() == kSize);
+    }
+    THEN("the source view does not get a rank which differs from the source") {
+      // the extent is either the stored one ({2, 15}) or unknown; a
+      // synthesized one dimensional extent ({30}) contradicts the source
+      REQUIRE(extent(map.source_view()) != Dimensions{kSize});
+    }
+    THEN("a copy of the mapping reads the source data") {
+      auto f2 = file::create("VirtualDataset2DMapsCopyTest.h5",
+                             file::AccessFlags::Truncate);
+      node::VirtualDataset copy(f2.root(), Path("copy"),
+                                datatype::create<int>(), vds_space,
+                                dcpl.virtual_maps());
+      DataVector data(kSize / 2);
+      for (size_t row = 0; row < 2; ++row) {
+        REQUIRE_NOTHROW(copy.read(data, Hyperslab{{row, 0}, {1, kSize / 2}}));
+        REQUIRE_THAT(data, Catch::Matchers::Equals(DataVector(kSize / 2, 7)));
+      }
     }
   }
 }
