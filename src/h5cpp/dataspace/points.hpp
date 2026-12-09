@@ -27,6 +27,7 @@
 #pragma once
 
 #include <h5cpp/dataspace/selection.hpp>
+#include <h5cpp/dataspace/hyperslab.hpp>
 #include <h5cpp/core/windows.hpp>
 
 namespace hdf5
@@ -155,6 +156,58 @@ class DLL_EXPORT Points : public Selection
 #pragma warning(pop)
 #endif
 };
+
+//!
+//! \brief copy of a dataspace with a point selection
+//!
+//! \param space dataspace
+//! \param selection points replacing the selection of the copy
+//! \return copy of the dataspace with the selection
+//!
+DLL_EXPORT Dataspace operator||(const Dataspace &space, const Points &selection);
+
+//!
+//! \name operators combining point selections
+//!
+//! \c a \c + \c b creates a selection list which selects the points of
+//! \c a and appends the points of \c b (SelectionOperation::Append).
+//! Further point selections are appended to the result.  A selection list
+//! which is not a temporary is extended, as by \c +=, a constant selection
+//! list is copied.
+//!
+//! Point selections cannot be combined with hyperslabs, the corresponding
+//! operators are deleted.
+//!
+//! \throws std::runtime_error if a selection list contains hyperslabs
+//!
+//! @{
+DLL_EXPORT SelectionList operator+(const Points &a, const Points &b);
+DLL_EXPORT SelectionList &operator+(SelectionList &selections, const Points &b);
+DLL_EXPORT SelectionList operator+(const SelectionList &selections, const Points &b);
+DLL_EXPORT SelectionList operator+(SelectionList &&selections, const Points &b);
+DLL_EXPORT SelectionList &operator+=(SelectionList &selections, const Points &b);
+
+SelectionList operator|(const Points &, const Points &) = delete;
+SelectionList operator&(const Points &, const Points &) = delete;
+SelectionList operator^(const Points &, const Points &) = delete;
+SelectionList operator-(const Points &, const Points &) = delete;
+SelectionList operator+(const Hyperslab &, const Hyperslab &) = delete;
+SelectionList operator|(const Hyperslab &, const Points &) = delete;
+SelectionList operator|(const Points &, const Hyperslab &) = delete;
+SelectionList operator&(const Hyperslab &, const Points &) = delete;
+SelectionList operator&(const Points &, const Hyperslab &) = delete;
+SelectionList operator^(const Hyperslab &, const Points &) = delete;
+SelectionList operator^(const Points &, const Hyperslab &) = delete;
+SelectionList operator-(const Hyperslab &, const Points &) = delete;
+SelectionList operator-(const Points &, const Hyperslab &) = delete;
+SelectionList operator+(const Hyperslab &, const Points &) = delete;
+SelectionList operator+(const Points &, const Hyperslab &) = delete;
+SelectionList operator|(const SelectionList &, const Points &) = delete;
+SelectionList operator&(const SelectionList &, const Points &) = delete;
+SelectionList operator^(const SelectionList &, const Points &) = delete;
+SelectionList operator-(const SelectionList &, const Points &) = delete;
+SelectionList operator+(const SelectionList &, const Hyperslab &) = delete;
+//! @}
 
 } // namespace dataspace
 } // namespace hdf5

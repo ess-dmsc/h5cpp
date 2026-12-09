@@ -131,5 +131,24 @@ using SelectionList = std::list<OperationWithSelection>;
 
 DLL_EXPORT Dataspace operator||(const Dataspace &space, const SelectionList &selections);
 
+//!
+//! \brief append a selection to a selection list
+//!
+//! A copy of the selection is appended with the operation.  The operations
+//! of a list are applied from left to right onto a dataspace, see
+//! operator||().  Hyperslabs and point selections cannot be combined in one
+//! list as HDF5 has different operations for them.
+//!
+//! \throws std::runtime_error if the list contains selections of another
+//!                            type
+//! \param selections selection list
+//! \param operation selection operation
+//! \param selection selection to append
+//! \return reference to the selection list
+//!
+DLL_EXPORT SelectionList &append(SelectionList &selections,
+                                 SelectionOperation operation,
+                                 const Selection &selection);
+
 } // namespace dataspace
 } // namespace hdf5

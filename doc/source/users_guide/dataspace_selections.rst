@@ -24,10 +24,6 @@ All selections derive from :cpp:class:`hdf5::dataspace::Selection`. This
 class basically provides a single method to apply a selection on a dataspace. 
 
   
-.. attention::
-
-    Currently only hyperslabs are implemented in *h5cpp*.
-    
 Furthermore, selections can be combined by means of operators. This allows 
 the assembly of rather complex selections from simple ones. It is important to
 note here that it is currently not possible to mix :cpp:class:`Points` and 
@@ -170,15 +166,15 @@ For hyperslab selections we have
 |           |                                            | selection but on in   | |
 |           |                                            | both.                 | |
 +-----------+--------------------------------------------+-----------------------+-+
-| *notB*    | :cpp:enumerator:`SelectionOperation::NotB` | select elements whcih | |
-|           |                                            | are in the current    | |
-|           |                                            | but not in the        | |
-|           |                                            | previous selection.   | |
-+-----------+--------------------------------------------+-----------------------+-+
-| *notA*    | :cpp:enumerator:`SelectionOperation::NotA` | select elements which | |
+| *notB*    | :cpp:enumerator:`SelectionOperation::NotB` | select elements which | |
 |           |                                            | are in the previous   | |
 |           |                                            | but not in the        | |
-|           |                                            | current one.          | |
+|           |                                            | current selection.    | |
++-----------+--------------------------------------------+-----------------------+-+
+| *notA*    | :cpp:enumerator:`SelectionOperation::NotA` | select elements which | |
+|           |                                            | are in the current    | |
+|           |                                            | but not in the        | |
+|           |                                            | previous one.         | |
 +-----------+--------------------------------------------+-----------------------+-+
 
 .. todo::
@@ -219,7 +215,14 @@ Consider this example
     dataspace::Simple space = ...;
     
     for(auto selection: selections)
-        selection.second->apply(space,selection.first);
+        selection.selection->apply(space,selection.operation);
+
+The same list can be created with operators, see :ref:`selection-operators`
+
+.. code-block:: cpp
+
+    auto selections = dataspace::Hyperslab({0,0},{100,100}) |
+                      dataspace::Hyperslab({200,129},{100,100});
     
      
     
@@ -285,28 +288,78 @@ the different selections are combined with each other to form the set of
 selected elements can be controlled by *selection operations* which 
 are determined by the :cpp:enum:`SelectionOperation` enumerations.  
 
+.. _selection-operators:
+
 Operators
 ---------
 
-Selections can be applied directly to a dataspace using operators. In this 
-case we have to distinguish two cases 
+Hyperslabs and point selections can be combined by operators into a
+:cpp:type:`SelectionList`, and selections can be applied to a copy of a
+dataspace with the ``||`` operator.
 
-* *modifying* operations where an existing dataspace is modified 
-* and *constructing* operations which create a new dataspace. 
+Hyperslabs are combined with
 
+.. list-table::
+   :header-rows: 1
 
-Copying usage of operators 
+   * - operator
+     - operation
+     - selected elements
+   * - ``a | b``
+     - :cpp:enumerator:`SelectionOperation::Or`
+     - in ``a`` or in ``b``
+   * - ``a & b``
+     - :cpp:enumerator:`SelectionOperation::And`
+     - in ``a`` and in ``b``
+   * - ``a ^ b``
+     - :cpp:enumerator:`SelectionOperation::XOr`
+     - in either ``a`` or ``b``
+   * - ``a - b``
+     - :cpp:enumerator:`SelectionOperation::NotB`
+     - in ``a`` but not in ``b``
+
+and point selections with ``a + b``, which appends the points of ``b`` to the
+points of ``a`` (:cpp:enumerator:`SelectionOperation::Append`). Hyperslabs
+and point selections cannot be combined: the operators mixing them are
+deleted, and adding a selection of the other kind to a list throws a
+``std::runtime_error``.
+
+The first selection of a list replaces the selection of the dataspace
+(:cpp:enumerator:`SelectionOperation::Set`), the further selections are
+combined with the result *from left to right*. Further selections are thus
+added on the right side, e.g.
 
 .. code-block:: cpp
 
-    Dataspace::Simple orig_space = ...;
-    
-    function(orig_space | Hyperslab{{0,0},{100,23}} 
-                        | Hyperslab{{200,300},{300,342}});
-                        
-      
+    using namespace hdf5::dataspace;
 
+    Hyperslab a{{0}, {6}};   // elements 0..5
+    Hyperslab b{{4}, {6}};   // elements 4..9
+    Hyperslab c{{2}, {3}};   // elements 2..4
 
+    auto selections = (a | b) - c;            // elements 0, 1 and 5..9
+    auto points = Points({{1}, {3}}) + Points({{7}});   // elements 1, 3, 7
 
+As C++ evaluates ``a | b - c`` as ``a | (b - c)``, which cannot be expressed
+by operations applied from left to right, such expressions do not compile and
+parentheses are required.
 
+Applied to a named selection list, the operators add the selection to the
+list, as the compound assignment operators ``|=``, ``&=``, ``^=``, ``-=`` and
+``+=`` do. A constant list is copied.
 
+.. code-block:: cpp
+
+    SelectionList selections;
+    selections |= a;          // the first selection: Set
+    selections -= c;          // elements 0, 1 and 5
+
+The ``||`` operator creates a copy of a dataspace with a hyperslab, a point
+selection or a selection list applied, which can be used for reading or
+writing
+
+.. code-block:: cpp
+
+    auto file_space = dataset.dataspace() || (a | b) - c;
+    dataset.read(data, datatype::create<int>(),
+                 Simple({file_space.selection.size()}), file_space);
