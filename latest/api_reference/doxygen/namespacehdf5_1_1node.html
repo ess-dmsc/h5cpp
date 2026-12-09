@@ -108,6 +108,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1ChunkedDataset.html">ChunkedDataset</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">dataset with chunked layout  <a href="classhdf5_1_1node_1_1ChunkedDataset.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhdf5_1_1node_1_1ChunkInfo.html">ChunkInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">storage information of a chunk of a dataset  <a href="structhdf5_1_1node_1_1ChunkInfo.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Dataset.html">Dataset</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a></td></tr>
@@ -150,6 +153,12 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
+<tr class="memitem:ab34f20dd175432a60f2734997b4f66dd" id="r_ab34f20dd175432a60f2734997b4f66dd"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dd">SpaceStatus</a> : std::underlying_type&lt; H5D_space_status_t &gt;::type { <a class="el" href="namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dda816afd9f2c48b88720890140559eb3fe">NotAllocated</a> = H5D_SPACE_STATUS_NOT_ALLOCATED
+, <a class="el" href="namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dda07653f8b45ea5e69e8f1f169768cfa4d">PartAllocated</a> = H5D_SPACE_STATUS_PART_ALLOCATED
+, <a class="el" href="namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dda030218254584bb915dbaa23473bf1be7">Allocated</a> = H5D_SPACE_STATUS_ALLOCATED
+ }</td></tr>
+<tr class="memdesc:ab34f20dd175432a60f2734997b4f66dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">allocation status of the storage of a dataset  <a href="namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dd">More...</a><br /></td></tr>
+<tr class="separator:ab34f20dd175432a60f2734997b4f66dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8c9eab5788591df18cacf72403d7fa67" id="r_a8c9eab5788591df18cacf72403d7fa67"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1node.html#a8c9eab5788591df18cacf72403d7fa67">NodeType</a> : std::underlying_type&lt; H5O_type_t &gt;::type { <a class="el" href="namespacehdf5_1_1node.html#a8c9eab5788591df18cacf72403d7fa67a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = H5O_TYPE_UNKNOWN
 , <a class="el" href="namespacehdf5_1_1node.html#a8c9eab5788591df18cacf72403d7fa67a03937134cedab9078be39a77ee3a48a0">Group</a> = H5O_TYPE_GROUP
 , <a class="el" href="namespacehdf5_1_1node.html#a8c9eab5788591df18cacf72403d7fa67a239658e016e3d5d06ae719d280a79fec">Dataset</a> = H5O_TYPE_DATASET
@@ -167,6 +176,8 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a7cf0ad98a87c997b1dbb86a1fd6240f8" id="r_a7cf0ad98a87c997b1dbb86a1fd6240f8"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1node.html#a7cf0ad98a87c997b1dbb86a1fd6240f8">operator&lt;&lt;</a> (std::ostream &amp;stream, const <a class="el" href="namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dd">SpaceStatus</a> &amp;status)</td></tr>
+<tr class="separator:a7cf0ad98a87c997b1dbb86a1fd6240f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19d748e13b28d1f32ea174d002ec6b3d" id="r_a19d748e13b28d1f32ea174d002ec6b3d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1node.html#a19d748e13b28d1f32ea174d002ec6b3d">resize_by</a> (const <a class="el" href="classhdf5_1_1node_1_1Dataset.html">Dataset</a> &amp;dataset, size_t dimension_index, ssize_t delta)</td></tr>
 <tr class="memdesc:a19d748e13b28d1f32ea174d002ec6b3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">resize a dataset by a particular offset  <br /></td></tr>
 <tr class="separator:a19d748e13b28d1f32ea174d002ec6b3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -300,6 +311,36 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a8c9eab5788591df18cacf72403d7fa67a03937134cedab9078be39a77ee3a48a0" name="a8c9eab5788591df18cacf72403d7fa67a03937134cedab9078be39a77ee3a48a0"></a>Group&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a8c9eab5788591df18cacf72403d7fa67a239658e016e3d5d06ae719d280a79fec" name="a8c9eab5788591df18cacf72403d7fa67a239658e016e3d5d06ae719d280a79fec"></a>Dataset&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a8c9eab5788591df18cacf72403d7fa67a2a2e2590e2424e6a81cf9a78911f1462" name="a8c9eab5788591df18cacf72403d7fa67a2a2e2590e2424e6a81cf9a78911f1462"></a>Datatype&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ab34f20dd175432a60f2734997b4f66dd" name="ab34f20dd175432a60f2734997b4f66dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab34f20dd175432a60f2734997b4f66dd">&#9670;&#160;</a></span>SpaceStatus</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dd">hdf5::node::SpaceStatus</a> : std::underlying_type&lt; H5D_space_status_t &gt;::type</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab34f20dd175432a60f2734997b4f66dda816afd9f2c48b88720890140559eb3fe" name="ab34f20dd175432a60f2734997b4f66dda816afd9f2c48b88720890140559eb3fe"></a>NotAllocated&#160;</td><td class="fielddoc"><p>no storage allocated </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ab34f20dd175432a60f2734997b4f66dda07653f8b45ea5e69e8f1f169768cfa4d" name="ab34f20dd175432a60f2734997b4f66dda07653f8b45ea5e69e8f1f169768cfa4d"></a>PartAllocated&#160;</td><td class="fielddoc"><p>some chunks allocated </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ab34f20dd175432a60f2734997b4f66dda030218254584bb915dbaa23473bf1be7" name="ab34f20dd175432a60f2734997b4f66dda030218254584bb915dbaa23473bf1be7"></a>Allocated&#160;</td><td class="fielddoc"><p>storage allocated </p>
+</td></tr>
 </table>
 
 </div>
@@ -1100,7 +1141,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a96a77a20a32db892ec89260af2940892" name="a96a77a20a32db892ec89260af2940892"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a96a77a20a32db892ec89260af2940892">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a96a77a20a32db892ec89260af2940892">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1128,7 +1169,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a9fb7dbcf89f2136ab5f46875c05514a8" name="a9fb7dbcf89f2136ab5f46875c05514a8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9fb7dbcf89f2136ab5f46875c05514a8">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fb7dbcf89f2136ab5f46875c05514a8">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1165,7 +1206,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="aa4b867a67eb2d0dbc6b694e5b54c65d5" name="aa4b867a67eb2d0dbc6b694e5b54c65d5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa4b867a67eb2d0dbc6b694e5b54c65d5">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4b867a67eb2d0dbc6b694e5b54c65d5">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1198,6 +1239,34 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>modified output stream </dd></dl>
+
+</div>
+</div>
+<a id="a7cf0ad98a87c997b1dbb86a1fd6240f8" name="a7cf0ad98a87c997b1dbb86a1fd6240f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cf0ad98a87c997b1dbb86a1fd6240f8">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; hdf5::node::operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>stream</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dd">SpaceStatus</a> &amp;&#160;</td>
+          <td class="paramname"><em>status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1382,7 +1451,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1node.html">node</a></li>
-    <li class="footer">Generated on Wed Dec 9 2026 05:33:11 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 9 2026 13:41:53 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

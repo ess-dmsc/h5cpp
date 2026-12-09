@@ -62,6 +62,7 @@ var annotated_dup =
       ] ],
       [ "node", "namespacehdf5_1_1node.html", [
         [ "ChunkedDataset", "classhdf5_1_1node_1_1ChunkedDataset.html", "classhdf5_1_1node_1_1ChunkedDataset" ],
+        [ "ChunkInfo", "structhdf5_1_1node_1_1ChunkInfo.html", "structhdf5_1_1node_1_1ChunkInfo" ],
         [ "Dataset", "classhdf5_1_1node_1_1Dataset.html", "classhdf5_1_1node_1_1Dataset" ],
         [ "Group", "classhdf5_1_1node_1_1Group.html", "classhdf5_1_1node_1_1Group" ],
         [ "GroupView", "classhdf5_1_1node_1_1GroupView.html", "classhdf5_1_1node_1_1GroupView" ],

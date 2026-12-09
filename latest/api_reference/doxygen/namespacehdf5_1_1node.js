@@ -1,6 +1,7 @@
 var namespacehdf5_1_1node =
 [
     [ "ChunkedDataset", "classhdf5_1_1node_1_1ChunkedDataset.html", "classhdf5_1_1node_1_1ChunkedDataset" ],
+    [ "ChunkInfo", "structhdf5_1_1node_1_1ChunkInfo.html", "structhdf5_1_1node_1_1ChunkInfo" ],
     [ "Dataset", "classhdf5_1_1node_1_1Dataset.html", "classhdf5_1_1node_1_1Dataset" ],
     [ "Group", "classhdf5_1_1node_1_1Group.html", "classhdf5_1_1node_1_1Group" ],
     [ "GroupView", "classhdf5_1_1node_1_1GroupView.html", "classhdf5_1_1node_1_1GroupView" ],
@@ -27,6 +28,11 @@ var namespacehdf5_1_1node =
       [ "Dataset", "namespacehdf5_1_1node.html#a8c9eab5788591df18cacf72403d7fa67a239658e016e3d5d06ae719d280a79fec", null ],
       [ "Datatype", "namespacehdf5_1_1node.html#a8c9eab5788591df18cacf72403d7fa67a2a2e2590e2424e6a81cf9a78911f1462", null ]
     ] ],
+    [ "SpaceStatus", "namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dd", [
+      [ "NotAllocated", "namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dda816afd9f2c48b88720890140559eb3fe", null ],
+      [ "PartAllocated", "namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dda07653f8b45ea5e69e8f1f169768cfa4d", null ],
+      [ "Allocated", "namespacehdf5_1_1node.html#ab34f20dd175432a60f2734997b4f66dda030218254584bb915dbaa23473bf1be7", null ]
+    ] ],
     [ "copy", "namespacehdf5_1_1node.html#a0123859016585a8ab1b8da5f5f3086d7", null ],
     [ "copy", "namespacehdf5_1_1node.html#a06450bd1d46b3723bffd5b2066083472", null ],
     [ "get_dataset", "namespacehdf5_1_1node.html#a6f632646f9466dcd09f1a8b137ef58d2", null ],
@@ -45,6 +51,7 @@ var namespacehdf5_1_1node =
     [ "operator<<", "namespacehdf5_1_1node.html#a96a77a20a32db892ec89260af2940892", null ],
     [ "operator<<", "namespacehdf5_1_1node.html#a9fb7dbcf89f2136ab5f46875c05514a8", null ],
     [ "operator<<", "namespacehdf5_1_1node.html#aa4b867a67eb2d0dbc6b694e5b54c65d5", null ],
+    [ "operator<<", "namespacehdf5_1_1node.html#a7cf0ad98a87c997b1dbb86a1fd6240f8", null ],
     [ "operator==", "namespacehdf5_1_1node.html#a0aa7aa98cc117ccd75028ee2007ae87b", null ],
     [ "remove", "namespacehdf5_1_1node.html#a99a142ad79b9e346add8f9108b62dd73", null ],
     [ "remove", "namespacehdf5_1_1node.html#a213f405844561691041de6300871bd48", null ],

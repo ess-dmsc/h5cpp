@@ -4,6 +4,7 @@ var hierarchy =
     [ "hdf5::attribute::Attribute", "classhdf5_1_1attribute_1_1Attribute.html", null ],
     [ "hdf5::attribute::AttributeManager", "classhdf5_1_1attribute_1_1AttributeManager.html", null ],
     [ "hdf5::property::ChunkCacheParameters", "classhdf5_1_1property_1_1ChunkCacheParameters.html", null ],
+    [ "hdf5::node::ChunkInfo", "structhdf5_1_1node_1_1ChunkInfo.html", null ],
     [ "hdf5::property::Class", "classhdf5_1_1property_1_1Class.html", null ],
     [ "hdf5::Context", "classhdf5_1_1Context.html", null ],
     [ "hdf5::property::CopyFlags", "classhdf5_1_1property_1_1CopyFlags.html", null ],

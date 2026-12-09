@@ -1650,6 +1650,89 @@
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset12storage_sizeEv">
+<span id="_CPPv3NK4hdf54node7Dataset12storage_sizeEv"></span><span id="_CPPv2NK4hdf54node7Dataset12storage_sizeEv"></span><span id="hdf5::node::Dataset::storage_sizeC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a153adbb1490230817eb410e82e36a72a"></span><span class="n"><span class="pre">hsize_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">storage_size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset12storage_sizeEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the storage size of the dataset in the file </p>
+<p>The size in bytes of the stored data, e.g. of the compressed chunks, without metadata.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset12space_statusEv">
+<span id="_CPPv3NK4hdf54node7Dataset12space_statusEv"></span><span id="_CPPv2NK4hdf54node7Dataset12space_statusEv"></span><span id="hdf5::node::Dataset::space_statusC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a18d82e7f448105e16ed12602a180def2"></span><span class="n"><span class="pre">SpaceStatus</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">space_status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset12space_statusEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the allocation status of the dataset storage </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset6offsetEv">
+<span id="_CPPv3NK4hdf54node7Dataset6offsetEv"></span><span id="_CPPv2NK4hdf54node7Dataset6offsetEv"></span><span id="hdf5::node::Dataset::offsetC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a4454ed1a7f9df0e3449c910e63450326"></span><span class="n"><span class="pre">haddr_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">offset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset6offsetEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the file address of the raw data </p>
+<p>Only contiguous datasets with allocated storage have an address, otherwise HADDR_UNDEF is returned. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset11chunk_countEv">
+<span id="_CPPv3NK4hdf54node7Dataset11chunk_countEv"></span><span id="_CPPv2NK4hdf54node7Dataset11chunk_countEv"></span><span id="hdf5::node::Dataset::chunk_countC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1ab586e178999a56f409ed5b9fe8b90ca4"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chunk_count</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset11chunk_countEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the number of written chunks (<em>since hdf5 1.10.5</em>) </p>
+<p>The number is 0 if the dataset is not chunked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset10chunk_infoE6size_t">
+<span id="_CPPv3NK4hdf54node7Dataset10chunk_infoE6size_t"></span><span id="_CPPv2NK4hdf54node7Dataset10chunk_infoE6size_t"></span><span id="hdf5::node::Dataset::chunk_info__sC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a899c3388ed36ad29dd4ed9cc01a2892b"></span><span class="n"><span class="pre">ChunkInfo</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chunk_info</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset10chunk_infoE6size_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get a written chunk by its index (<em>since hdf5 1.10.5</em>) </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>index</strong> – chunk index, smaller than <a class="reference internal" href="#classhdf5_1_1node_1_1Dataset_1ab586e178999a56f409ed5b9fe8b90ca4"><span class="std std-ref">chunk_count()</span></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset10chunk_infoERK10Dimensions">
+<span id="_CPPv3NK4hdf54node7Dataset10chunk_infoERK10Dimensions"></span><span id="_CPPv2NK4hdf54node7Dataset10chunk_infoERK10Dimensions"></span><span id="hdf5::node::Dataset::chunk_info__DimensionsCRC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a8e401afc6c8c234fd3ef1e0062218843"></span><span class="n"><span class="pre">ChunkInfo</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chunk_info</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Dimensions</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">offset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset10chunk_infoERK10Dimensions" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get a chunk by its offset (<em>since hdf5 1.10.5</em>) </p>
+<p>A chunk which is not written isn’t allocated, see ChunkInfo::allocated().</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>offset</strong> – logical position of the first element of the chunk </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset6chunksEv">
+<span id="_CPPv3NK4hdf54node7Dataset6chunksEv"></span><span id="_CPPv2NK4hdf54node7Dataset6chunksEv"></span><span id="hdf5::node::Dataset::chunksC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a9660bb2f374ad4d77e7d580994d6724a"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">ChunkInfo</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chunks</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset6chunksEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get all written chunks (<em>since hdf5 1.10.5</em>) </p>
+<p>The chunks are iterated with H5Dchunk_iter for hdf5 &gt;= 1.14.0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I0EN4hdf54node7Dataset4readEvR1TRKN8property19DatasetTransferListE">
 <span id="_CPPv3I0EN4hdf54node7Dataset4readER1TRKN8property19DatasetTransferListE"></span><span id="_CPPv2I0EN4hdf54node7Dataset4readER1TRKN8property19DatasetTransferListE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhdf5_1_1node_1_1Dataset_1afd44d8d9c373500959e789455d57f7ed"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN4hdf54node7Dataset4readEvR1TRKN8property19DatasetTransferListE" title="hdf5::node::Dataset::read::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_property.html#_CPPv4N4hdf58property19DatasetTransferListE" title="hdf5::property::DatasetTransferList"><span class="n"><span class="pre">DatasetTransferList</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dtpl</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_property.html#_CPPv4N4hdf58property19DatasetTransferListE" title="hdf5::property::DatasetTransferList"><span class="n"><span class="pre">DatasetTransferList</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_property.html#_CPPv4N4hdf58property19DatasetTransferList3getEv" title="hdf5::property::DatasetTransferList::get"><span class="n"><span class="pre">get</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN4hdf54node7Dataset4readEvR1TRKN8property19DatasetTransferListE" title="Link to this definition">¶</a><br /></dt>
 <dd><p>read entire dataset </p>
@@ -2582,6 +2665,13 @@ The user provided dataset creation property list will not be changed.</p>
 <li><a class="reference internal" href="#_CPPv4I0ENK4hdf54node7Dataset10read_chunkENSt8uint32_tER1T6size_tNSt6vectorI7hsize_tEERKN8property19DatasetTransferListE"><code class="docutils literal notranslate"><span class="pre">Dataset::read_chunk()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I0ENK4hdf54node7Dataset10read_chunkENSt8uint32_tER1T6size_tRKN8datatype8DatatypeERNSt6vectorI7hsize_tEERKN8property19DatasetTransferListE"><code class="docutils literal notranslate"><span class="pre">Dataset::read_chunk()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset18chunk_storage_sizeENSt6vectorI7hsize_tEE"><code class="docutils literal notranslate"><span class="pre">Dataset::chunk_storage_size()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset12storage_sizeEv"><code class="docutils literal notranslate"><span class="pre">Dataset::storage_size()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset12space_statusEv"><code class="docutils literal notranslate"><span class="pre">Dataset::space_status()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset6offsetEv"><code class="docutils literal notranslate"><span class="pre">Dataset::offset()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset11chunk_countEv"><code class="docutils literal notranslate"><span class="pre">Dataset::chunk_count()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset10chunk_infoE6size_t"><code class="docutils literal notranslate"><span class="pre">Dataset::chunk_info()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset10chunk_infoERK10Dimensions"><code class="docutils literal notranslate"><span class="pre">Dataset::chunk_info()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset6chunksEv"><code class="docutils literal notranslate"><span class="pre">Dataset::chunks()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I0EN4hdf54node7Dataset4readEvR1TRKN8property19DatasetTransferListE"><code class="docutils literal notranslate"><span class="pre">Dataset::read()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I0EN4hdf54node7Dataset5writeEvRK1TRKN9dataspace9SelectionERKN8property19DatasetTransferListE"><code class="docutils literal notranslate"><span class="pre">Dataset::write()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I0ENK4hdf54node7Dataset13write_reshapeEvRK1TRKN8datatype8DatatypeERKN9dataspace9DataspaceERKN9dataspace9SelectionERKN8property19DatasetTransferListE"><code class="docutils literal notranslate"><span class="pre">Dataset::write_reshape()</span></code></a></li>
@@ -2755,10 +2845,10 @@ The user provided dataset creation property list will not be changed.</p>
         <li class="nav-item nav-item-this"><a href="">Namespace <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hdf5::node</span></code></a></li> 
       </ul>
     </div>
-<li>generated on 2026-12-09 05:30:09 from master (ff643fe)</li>
+<li>generated on 2026-12-09 13:38:38 from master (58a5132)</li>
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-09 05:30:09 from master (ff643fe).
+    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-09 13:38:38 from master (58a5132).
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
 
