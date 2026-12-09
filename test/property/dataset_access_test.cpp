@@ -58,6 +58,13 @@ SCENARIO("instantiating a DatasetAccessList") {
                           std::runtime_error);
         REQUIRE_THROWS_AS(dapl.efile_prefix(), std::runtime_error);
         REQUIRE_THROWS_AS(dapl.efile_prefix("${ORIGIN}"), std::runtime_error);
+        REQUIRE_THROWS_AS(dapl.virtual_printf_gap(), std::runtime_error);
+        REQUIRE_THROWS_AS(dapl.virtual_printf_gap(2), std::runtime_error);
+#endif
+#if H5_VERSION_GE(1, 10, 2)
+        REQUIRE_THROWS_AS(dapl.virtual_prefix(), std::runtime_error);
+        REQUIRE_THROWS_AS(dapl.virtual_prefix("${ORIGIN}"),
+                          std::runtime_error);
 #endif
       }
     }
@@ -87,6 +94,35 @@ SCENARIO("setting the external file prefix on a DatasetAccessList") {
     dapl.efile_prefix("${ORIGIN}");
     THEN("we can read it back") {
       REQUIRE(dapl.efile_prefix() == fs::path("${ORIGIN}"));
+    }
+  }
+}
+
+SCENARIO("setting the printf gap of virtual datasets on a DatasetAccessList") {
+  pl::DatasetAccessList dapl;
+  THEN("there is no gap by default") {
+    REQUIRE(dapl.virtual_printf_gap() == 0);
+  }
+  WHEN("setting the gap") {
+    dapl.virtual_printf_gap(3);
+    THEN("we can read it back") {
+      REQUIRE(dapl.virtual_printf_gap() == 3);
+    }
+  }
+}
+#endif
+
+#if H5_VERSION_GE(1, 10, 2)
+SCENARIO("setting the prefix of virtual dataset sources on a "
+         "DatasetAccessList") {
+  pl::DatasetAccessList dapl;
+  THEN("there is no prefix by default") {
+    REQUIRE(dapl.virtual_prefix() == fs::path(""));
+  }
+  WHEN("setting the prefix to the directory of the HDF5 file") {
+    dapl.virtual_prefix("${ORIGIN}");
+    THEN("we can read it back") {
+      REQUIRE(dapl.virtual_prefix() == fs::path("${ORIGIN}"));
     }
   }
 }
