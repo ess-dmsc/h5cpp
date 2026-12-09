@@ -338,7 +338,9 @@ added on the right side, e.g.
     Hyperslab c{{2}, {3}};   // elements 2..4
 
     auto selections = (a | b) - c;            // elements 0, 1 and 5..9
-    auto points = Points({{1}, {3}}) + Points({{7}});   // elements 1, 3, 7
+    using Coordinates = std::vector<std::vector<hsize_t>>;
+    auto points = Points(Coordinates{{1}, {3}}) +
+                  Points(Coordinates{{7}});           // elements 1, 3, 7
 
 As C++ evaluates ``a | b - c`` as ``a | (b - c)``, which cannot be expressed
 by operations applied from left to right, such expressions do not compile and

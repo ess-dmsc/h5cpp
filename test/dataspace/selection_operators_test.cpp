@@ -36,6 +36,9 @@
 using namespace hdf5;
 using namespace hdf5::dataspace;
 using Ints = std::vector<int>;
+// a single point, e.g. {{7}}, is ambiguous with the Points copy constructor
+// for some compilers, e.g. gcc 11, so the coordinate type is given
+using Coordinates = std::vector<std::vector<hsize_t>>;
 
 namespace {
 
@@ -230,8 +233,8 @@ SCENARIO("combining point selections with operators") {
                         file::AccessFlags::Truncate);
   auto dataset = index_dataset(f, "data", {12});
   auto space = dataset.dataspace();
-  Points p1({{1}, {3}});
-  Points p2({{7}});
+  Points p1(Coordinates{{1}, {3}});
+  Points p2(Coordinates{{7}});
 
   THEN("a point selection replaces the selection of a dataspace") {
     REQUIRE(selected(dataset, space || p1) == Ints({1, 3}));
@@ -243,7 +246,7 @@ SCENARIO("combining point selections with operators") {
     REQUIRE(selected(dataset, space || selections) == Ints({1, 3, 7}));
   }
   THEN("point selections can be chained") {
-    auto selections = p1 + p2 + Points({{0}});
+    auto selections = p1 + p2 + Points(Coordinates{{0}});
     REQUIRE(selected(dataset, space || selections) == Ints({1, 3, 7, 0}));
   }
   THEN("+= appends points to a list") {
@@ -257,9 +260,9 @@ SCENARIO("combining point selections with operators") {
 
 SCENARIO("hyperslabs and point selections are not mixed in a list") {
   Hyperslab a{{0}, {6}};
-  Points p({{1}});
+  Points p(Coordinates{{1}});
   GIVEN("a list of point selections") {
-    auto selections = p + Points({{2}});
+    auto selections = p + Points(Coordinates{{2}});
     THEN("a hyperslab cannot be added") {
       REQUIRE_THROWS_AS(selections | a, std::runtime_error);
       REQUIRE(selections.size() == 2lu);
