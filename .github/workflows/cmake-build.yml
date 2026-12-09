@@ -97,13 +97,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          "windows-2022",
           "windows-2025"
         ]
         include:
-          # MSVC 19.4 (Visual Studio 2022) and MSVC 19.5 (#711)
-          - os: "windows-2022"
-            profile: "vs2025"
+          # MSVC 19.5 (#711)
           - os: "windows-2025"
             profile: "vs2026"
         shared: [
