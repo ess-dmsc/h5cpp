@@ -20,5 +20,9 @@ var classhdf5_1_1property_1_1DatasetCreationList =
     [ "fill_value_status", "classhdf5_1_1property_1_1DatasetCreationList.html#a73da7556744fe7bcdfba00f364dc485d", null ],
     [ "layout", "classhdf5_1_1property_1_1DatasetCreationList.html#ab2cf2a61e9626b74267f56e04af5120b", null ],
     [ "layout", "classhdf5_1_1property_1_1DatasetCreationList.html#a2aa00fedf1f114eab4cc040483aec68d", null ],
-    [ "nfilters", "classhdf5_1_1property_1_1DatasetCreationList.html#ae3328d7d40f72f3a44737eda62232a19", null ]
+    [ "nfilters", "classhdf5_1_1property_1_1DatasetCreationList.html#ae3328d7d40f72f3a44737eda62232a19", null ],
+    [ "virtual_count", "classhdf5_1_1property_1_1DatasetCreationList.html#aec2a70dddee4c4eca978b6b1973e22dd", null ],
+    [ "virtual_map", "classhdf5_1_1property_1_1DatasetCreationList.html#aa0671dd9f5fd7c4a85317fdc62a5ede2", null ],
+    [ "virtual_maps", "classhdf5_1_1property_1_1DatasetCreationList.html#a4634c81f6228b4148a4c9c23f633a341", null ],
+    [ "virtual_source_space", "classhdf5_1_1property_1_1DatasetCreationList.html#ac96e5eff98fb273e6a331662108f5373", null ]
 ];

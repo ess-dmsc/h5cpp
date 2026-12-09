@@ -143,6 +143,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:acdc43d955ff810ab0dd19ea41b3c5372" id="r_acdc43d955ff810ab0dd19ea41b3c5372"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhdf5_1_1property_1_1DatasetCreationList.html">property::DatasetCreationList</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Dataset.html#acdc43d955ff810ab0dd19ea41b3c5372">creation_list</a> () const</td></tr>
 <tr class="memdesc:acdc43d955ff810ab0dd19ea41b3c5372"><td class="mdescLeft">&#160;</td><td class="mdescRight">get the dataset creation property list used for creation  <br /></td></tr>
 <tr class="separator:acdc43d955ff810ab0dd19ea41b3c5372"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a029e61036c28b452aa6701eeadc45d56" id="r_a029e61036c28b452aa6701eeadc45d56"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhdf5_1_1property_1_1VirtualDataMaps.html">property::VirtualDataMaps</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Dataset.html#a029e61036c28b452aa6701eeadc45d56">virtual_maps</a> () const</td></tr>
+<tr class="memdesc:a029e61036c28b452aa6701eeadc45d56"><td class="mdescLeft">&#160;</td><td class="mdescRight">get the mappings of a virtual dataset (<em>since <a class="el" href="namespacehdf5.html" title="top-level namespace of the entire library">hdf5</a> 1.10.0</em>)  <br /></td></tr>
+<tr class="separator:a029e61036c28b452aa6701eeadc45d56"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3a5d5950b37b0f041959a26cb6ad3839" id="r_a3a5d5950b37b0f041959a26cb6ad3839"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhdf5_1_1property_1_1DatasetAccessList.html">property::DatasetAccessList</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Dataset.html#a3a5d5950b37b0f041959a26cb6ad3839">access_list</a> () const</td></tr>
 <tr class="memdesc:a3a5d5950b37b0f041959a26cb6ad3839"><td class="mdescLeft">&#160;</td><td class="mdescRight">get the dataset access property list for the instance  <br /></td></tr>
 <tr class="separator:a3a5d5950b37b0f041959a26cb6ad3839"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -509,6 +512,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Returns an instance of a dataset creation property list with the values used for the creation of the dataset.</p>
+<p>For a virtual dataset HDF5 does not store the extent of a source dataset which is mapped as a whole. This extent is looked up in the accessible source datasets and set with <a class="el" href="classhdf5_1_1property_1_1DatasetCreationList.html#ac96e5eff98fb273e6a331662108f5373" title="set the extent of the source dataset of a mapping (since hdf5 1.10.0)">property::DatasetCreationList::virtual_source_space()</a>, so the mappings of the list get the real source extents.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">std::runtime_error</td><td>in case of a failure </td></tr>
@@ -1431,6 +1435,32 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a029e61036c28b452aa6701eeadc45d56" name="a029e61036c28b452aa6701eeadc45d56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a029e61036c28b452aa6701eeadc45d56">&#9670;&#160;</a></span>virtual_maps()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhdf5_1_1property_1_1VirtualDataMaps.html">property::VirtualDataMaps</a> hdf5::node::Dataset::virtual_maps </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Source datasets mapped as a whole get the extent of the source dataset if it can be opened. The source files are searched like in HDF5: with the prefixes of the HDF5_VDS_PREFIX environment variable and of the dataset access property list, in the directory of the virtual dataset file and with the source file path itself. The list is empty if the dataset is not virtual.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>in case of a failure </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>mappings of the virtual dataset </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classhdf5_1_1node_1_1Dataset.html#acdc43d955ff810ab0dd19ea41b3c5372" title="get the dataset creation property list used for creation">creation_list()</a> </dd></dl>
+
+</div>
+</div>
 <a id="aa4f8bacca7a83715bae2feed389dfc96" name="aa4f8bacca7a83715bae2feed389dfc96"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa4f8bacca7a83715bae2feed389dfc96">&#9670;&#160;</a></span>write() <span class="overload">[1/8]</span></h2>
 
@@ -2116,7 +2146,7 @@ template&lt;typename T &gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1node.html">node</a></li><li class="navelem"><a class="el" href="classhdf5_1_1node_1_1Dataset.html">Dataset</a></li>
-    <li class="footer">Generated on Thu Dec 3 2026 09:59:23 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 9 2026 05:12:46 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

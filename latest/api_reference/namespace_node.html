@@ -1224,12 +1224,33 @@
 <span id="_CPPv3NK4hdf54node7Dataset13creation_listEv"></span><span id="_CPPv2NK4hdf54node7Dataset13creation_listEv"></span><span id="hdf5::node::Dataset::creation_listC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1acdc43d955ff810ab0dd19ea41b3c5372"></span><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_property.html#_CPPv4N4hdf58property19DatasetCreationListE" title="hdf5::property::DatasetCreationList"><span class="n"><span class="pre">DatasetCreationList</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">creation_list</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset13creation_listEv" title="Link to this definition">¶</a><br /></dt>
 <dd><p>get the dataset creation property list used for creation </p>
 <p>Returns an instance of a dataset creation property list with the values used for the creation of the dataset.</p>
+<p>For a virtual dataset HDF5 does not store the extent of a source dataset which is mapped as a whole. This extent is looked up in the accessible source datasets and set with <a class="reference internal" href="namespace_property.html#classhdf5_1_1property_1_1DatasetCreationList_1ac96e5eff98fb273e6a331662108f5373"><span class="std std-ref">property::DatasetCreationList::virtual_source_space()</span></a>, so the mappings of the list get the real source extents.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Throws<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>instance of DatasetCreationList </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset12virtual_mapsEv">
+<span id="_CPPv3NK4hdf54node7Dataset12virtual_mapsEv"></span><span id="_CPPv2NK4hdf54node7Dataset12virtual_mapsEv"></span><span id="hdf5::node::Dataset::virtual_mapsC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a029e61036c28b452aa6701eeadc45d56"></span><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_property.html#_CPPv4N4hdf58property15VirtualDataMapsE" title="hdf5::property::VirtualDataMaps"><span class="n"><span class="pre">VirtualDataMaps</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_maps</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset12virtual_mapsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the mappings of a virtual dataset (<em>since hdf5 1.10.0</em>) </p>
+<p>Source datasets mapped as a whole get the extent of the source dataset if it can be opened. The source files are searched like in HDF5: with the prefixes of the HDF5_VDS_PREFIX environment variable and of the dataset access property list, in the directory of the virtual dataset file and with the source file path itself. The list is empty if the dataset is not virtual.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#classhdf5_1_1node_1_1Dataset_1acdc43d955ff810ab0dd19ea41b3c5372"><span class="std std-ref">creation_list()</span></a></p>
+</div>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>mappings of the virtual dataset </p>
 </dd>
 </dl>
 </dd></dl>
@@ -2511,6 +2532,7 @@ The user provided dataset creation property list will not be changed.</p>
 <li><a class="reference internal" href="#_CPPv4N4hdf54node7Dataset7DatasetERK5GroupRK4PathRKN8datatype8DatatypeERKN9dataspace9DataspaceERKN8property16LinkCreationListERKN8property19DatasetCreationListERKN8property17DatasetAccessListE"><code class="docutils literal notranslate"><span class="pre">Dataset::Dataset()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset9dataspaceEv"><code class="docutils literal notranslate"><span class="pre">Dataset::dataspace()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset13creation_listEv"><code class="docutils literal notranslate"><span class="pre">Dataset::creation_list()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset12virtual_mapsEv"><code class="docutils literal notranslate"><span class="pre">Dataset::virtual_maps()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset11access_listEv"><code class="docutils literal notranslate"><span class="pre">Dataset::access_list()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset8datatypeEv"><code class="docutils literal notranslate"><span class="pre">Dataset::datatype()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset6extentERK10Dimensions"><code class="docutils literal notranslate"><span class="pre">Dataset::extent()</span></code></a></li>
@@ -2702,10 +2724,10 @@ The user provided dataset creation property list will not be changed.</p>
         <li class="nav-item nav-item-this"><a href="">Namespace <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hdf5::node</span></code></a></li> 
       </ul>
     </div>
-<li>generated on 2026-12-03 09:57:18 from master (bdcf40f)</li>
+<li>generated on 2026-12-09 05:10:45 from master (6945ad0)</li>
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-03 09:57:18 from master (bdcf40f).
+    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-09 05:10:45 from master (6945ad0).
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
 

@@ -26,6 +26,7 @@ var classhdf5_1_1node_1_1Dataset =
     [ "read_reshape", "classhdf5_1_1node_1_1Dataset.html#a157974a7c1a7251a32d3598094101bb4", null ],
     [ "refresh", "classhdf5_1_1node_1_1Dataset.html#a30da18c5c4d5d1f12072ce6efb613f89", null ],
     [ "resize", "classhdf5_1_1node_1_1Dataset.html#a6af4515999ad1b21864d5402e15ed213", null ],
+    [ "virtual_maps", "classhdf5_1_1node_1_1Dataset.html#a029e61036c28b452aa6701eeadc45d56", null ],
     [ "write", "classhdf5_1_1node_1_1Dataset.html#aa4f8bacca7a83715bae2feed389dfc96", null ],
     [ "write", "classhdf5_1_1node_1_1Dataset.html#a1fdba162fec97eacf64d841e0f73286c", null ],
     [ "write", "classhdf5_1_1node_1_1Dataset.html#a13029210bdb408caee5f6a30a6422938", null ],

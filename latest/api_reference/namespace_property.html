@@ -514,6 +514,58 @@
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property17DatasetAccessList18virtual_printf_gapE7hsize_t">
+<span id="_CPPv3NK4hdf58property17DatasetAccessList18virtual_printf_gapE7hsize_t"></span><span id="_CPPv2NK4hdf58property17DatasetAccessList18virtual_printf_gapE7hsize_t"></span><span id="hdf5::property::DatasetAccessList::virtual_printf_gap__hsize_tC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetAccessList_1ab177d7e3a767b1de60ac7ce4a34c3dc9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_printf_gap</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hsize_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">gap</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property17DatasetAccessList18virtual_printf_gapE7hsize_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>set the gap for printf-style mappings of virtual datasets (<em>since hdf5 1.10.0</em>) </p>
+<p>The number of missing source files, e.g. <code class="docutils literal notranslate"><span class="pre">datab.h5</span></code>, which are skipped when the extent of a virtual dataset with unlimited printf-style mappings is determined.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>gap</strong> – number of missing source files </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property17DatasetAccessList18virtual_printf_gapEv">
+<span id="_CPPv3NK4hdf58property17DatasetAccessList18virtual_printf_gapEv"></span><span id="_CPPv2NK4hdf58property17DatasetAccessList18virtual_printf_gapEv"></span><span id="hdf5::property::DatasetAccessList::virtual_printf_gapC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetAccessList_1a4ca06aef8329cb60a7473cafde681716"></span><span class="n"><span class="pre">hsize_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_printf_gap</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property17DatasetAccessList18virtual_printf_gapEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the gap for printf-style mappings of virtual datasets (<em>since hdf5 1.10.0</em>) </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property17DatasetAccessList14virtual_prefixERKN2fs4pathE">
+<span id="_CPPv3NK4hdf58property17DatasetAccessList14virtual_prefixERKN2fs4pathE"></span><span id="_CPPv2NK4hdf58property17DatasetAccessList14virtual_prefixERKN2fs4pathE"></span><span id="hdf5::property::DatasetAccessList::virtual_prefix__fs::pathCRC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetAccessList_1a6ec6ae9847a990dce98afec00243218b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_prefix</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">prefix</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property17DatasetAccessList14virtual_prefixERKN2fs4pathE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>set the prefix of source files of virtual datasets (<em>since hdf5 1.10.2</em>) </p>
+<p>The prefix is prepended to relative names of the source files of a virtual dataset, see <a class="reference internal" href="#classhdf5_1_1property_1_1VirtualDataMap"><span class="std std-ref">VirtualDataMap</span></a>. The special prefix <code class="docutils literal notranslate"><span class="pre">${ORIGIN}</span></code> stands for the directory of the HDF5 file. The HDF5_VDS_PREFIX environment variable overrides the prefix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>prefix</strong> – prefix of the source files </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property17DatasetAccessList14virtual_prefixEv">
+<span id="_CPPv3NK4hdf58property17DatasetAccessList14virtual_prefixEv"></span><span id="_CPPv2NK4hdf58property17DatasetAccessList14virtual_prefixEv"></span><span id="hdf5::property::DatasetAccessList::virtual_prefixC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetAccessList_1a9c89d6276861190749aaf224a513d712"></span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_prefix</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property17DatasetAccessList14virtual_prefixEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the prefix of source files of virtual datasets (<em>since hdf5 1.10.2</em>) </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -787,6 +839,78 @@
 <dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList9externalsEv">
 <span id="_CPPv3NK4hdf58property19DatasetCreationList9externalsEv"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList9externalsEv"></span><span id="hdf5::property::DatasetCreationList::externalsC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1aa3203a8c73ea49d0071af6c7fc161fba"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4hdf58property12ExternalFileE" title="hdf5::property::ExternalFile"><span class="n"><span class="pre">ExternalFile</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">externals</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList9externalsEv" title="Link to this definition">¶</a><br /></dt>
 <dd><p>get all external files </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList13virtual_countEv">
+<span id="_CPPv3NK4hdf58property19DatasetCreationList13virtual_countEv"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList13virtual_countEv"></span><span id="hdf5::property::DatasetCreationList::virtual_countC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1aec2a70dddee4c4eca978b6b1973e22dd"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_count</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList13virtual_countEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the number of mappings of a virtual dataset (<em>since hdf5 1.10.0</em>) </p>
+<p>The number is 0 if the dataset is not virtual.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#classhdf5_1_1property_1_1DatasetCreationList_1a4634c81f6228b4148a4c9c23f633a341"><span class="std std-ref">virtual_maps()</span></a></p>
+</div>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList11virtual_mapE6size_t">
+<span id="_CPPv3NK4hdf58property19DatasetCreationList11virtual_mapE6size_t"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList11virtual_mapE6size_t"></span><span id="hdf5::property::DatasetCreationList::virtual_map__sC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1aa0671dd9f5fd7c4a85317fdc62a5ede2"></span><a class="reference internal" href="#_CPPv4N4hdf58property14VirtualDataMapE" title="hdf5::property::VirtualDataMap"><span class="n"><span class="pre">VirtualDataMap</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_map</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList11virtual_mapE6size_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get a mapping of a virtual dataset (<em>since hdf5 1.10.0</em>) </p>
+<p>The mapping can be applied to another dataset creation list, see VirtualDataMap::operator().</p>
+<p>HDF5 does not store the extent of a source dataset which is mapped as a whole, i.e. with all its elements selected. For such a mapping the source view gets</p>
+<p><ul class="simple">
+<li><p>the source extent set with <a class="reference internal" href="#classhdf5_1_1property_1_1DatasetCreationList_1ac96e5eff98fb273e6a331662108f5373"><span class="std std-ref">virtual_source_space()</span></a>, e.g. by <a class="reference internal" href="namespace_node.html#classhdf5_1_1node_1_1Dataset_1acdc43d955ff810ab0dd19ea41b3c5372"><span class="std std-ref">node::Dataset::creation_list()</span></a>, which looks it up in the source dataset, </p></li>
+<li><p>otherwise a one dimensional dataspace with the number of elements of the virtual view (of one block of an unlimited virtual view), which maps the source elements in the same order. A mapping of a single element keeps its scalar source dataspace.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>index</strong> – index of the mapping </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4hdf58property19DatasetCreationList20virtual_source_spaceE6size_tRKN9dataspace9DataspaceE">
+<span id="_CPPv3N4hdf58property19DatasetCreationList20virtual_source_spaceE6size_tRKN9dataspace9DataspaceE"></span><span id="_CPPv2N4hdf58property19DatasetCreationList20virtual_source_spaceE6size_tRKN9dataspace9DataspaceE"></span><span id="hdf5::property::DatasetCreationList::virtual_source_space__s.dataspace::DataspaceCR"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1ac96e5eff98fb273e6a331662108f5373"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_source_space</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">dataspace</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_dataspace.html#_CPPv4N4hdf59dataspace9DataspaceE" title="hdf5::dataspace::Dataspace"><span class="n"><span class="pre">Dataspace</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">space</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4hdf58property19DatasetCreationList20virtual_source_spaceE6size_tRKN9dataspace9DataspaceE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>set the extent of the source dataset of a mapping (<em>since hdf5 1.10.0</em>) </p>
+<p>HDF5 does not store the extent of a source dataset which is mapped as a whole. The dataspace set here is used by <a class="reference internal" href="#classhdf5_1_1property_1_1DatasetCreationList_1aa0671dd9f5fd7c4a85317fdc62a5ede2"><span class="std std-ref">virtual_map()</span></a> as the source view of such a mapping. It does not change the HDF5 property list.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="namespace_node.html#classhdf5_1_1node_1_1Dataset_1acdc43d955ff810ab0dd19ea41b3c5372"><span class="std std-ref">node::Dataset::creation_list()</span></a></p>
+</div>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if the index is out of range </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>index</strong> – index of the mapping </p></li>
+<li><p><strong>space</strong> – dataspace of the source dataset </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property19DatasetCreationList12virtual_mapsEv">
+<span id="_CPPv3NK4hdf58property19DatasetCreationList12virtual_mapsEv"></span><span id="_CPPv2NK4hdf58property19DatasetCreationList12virtual_mapsEv"></span><span id="hdf5::property::DatasetCreationList::virtual_mapsC"></span><span class="target" id="classhdf5_1_1property_1_1DatasetCreationList_1a4634c81f6228b4148a4c9c23f633a341"></span><a class="reference internal" href="#_CPPv4N4hdf58property15VirtualDataMapsE" title="hdf5::property::VirtualDataMaps"><span class="n"><span class="pre">VirtualDataMaps</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_maps</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property19DatasetCreationList12virtual_mapsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get all mappings of a virtual dataset (<em>since hdf5 1.10.0</em>) </p>
 <dl class="field-list simple">
 <dt class="field-odd">Throws<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
@@ -1691,6 +1815,33 @@
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property14VirtualDataMap11target_viewEv">
+<span id="_CPPv3NK4hdf58property14VirtualDataMap11target_viewEv"></span><span id="_CPPv2NK4hdf58property14VirtualDataMap11target_viewEv"></span><span id="hdf5::property::VirtualDataMap::target_viewC"></span><span class="target" id="classhdf5_1_1property_1_1VirtualDataMap_1ade36ff58ab7ca7f8c239538497c9515d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">dataspace</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_dataspace.html#_CPPv4N4hdf59dataspace4ViewE" title="hdf5::dataspace::View"><span class="n"><span class="pre">View</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">target_view</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property14VirtualDataMap11target_viewEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the view of the virtual dataset </p>
+<p>The view contains the selection of the elements of the virtual dataset which are mapped from the source dataset. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property14VirtualDataMap11source_fileEv">
+<span id="_CPPv3NK4hdf58property14VirtualDataMap11source_fileEv"></span><span id="_CPPv2NK4hdf58property14VirtualDataMap11source_fileEv"></span><span id="hdf5::property::VirtualDataMap::source_fileC"></span><span class="target" id="classhdf5_1_1property_1_1VirtualDataMap_1a2cd00df15ed4b175c5168088ffd76040"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">source_file</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property14VirtualDataMap11source_fileEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the path to the source file </p>
+<p><code class="docutils literal notranslate"><span class="pre">.</span></code> stands for the file of the virtual dataset. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property14VirtualDataMap14source_datasetEv">
+<span id="_CPPv3NK4hdf58property14VirtualDataMap14source_datasetEv"></span><span id="_CPPv2NK4hdf58property14VirtualDataMap14source_datasetEv"></span><span id="hdf5::property::VirtualDataMap::source_datasetC"></span><span class="target" id="classhdf5_1_1property_1_1VirtualDataMap_1aca4720a16a5e652deda2d5481e6f3a33"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">hdf5</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_hdf5.html#_CPPv4N4hdf54PathE" title="hdf5::Path"><span class="n"><span class="pre">Path</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">source_dataset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property14VirtualDataMap14source_datasetEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the path to the source dataset </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf58property14VirtualDataMap11source_viewEv">
+<span id="_CPPv3NK4hdf58property14VirtualDataMap11source_viewEv"></span><span id="_CPPv2NK4hdf58property14VirtualDataMap11source_viewEv"></span><span id="hdf5::property::VirtualDataMap::source_viewC"></span><span class="target" id="classhdf5_1_1property_1_1VirtualDataMap_1a7fda77b47594a45d89e0fc81c1f94a84"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">dataspace</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="namespace_dataspace.html#_CPPv4N4hdf59dataspace4ViewE" title="hdf5::dataspace::View"><span class="n"><span class="pre">View</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">source_view</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK4hdf58property14VirtualDataMap11source_viewEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>get the view of the source dataset </p>
+<p>The view contains the selection of the elements of the source dataset which are mapped to the virtual dataset. </p>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -2229,6 +2380,10 @@
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList12virtual_viewEv"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::virtual_view()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList12efile_prefixERKN2fs4pathE"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::efile_prefix()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList12efile_prefixEv"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::efile_prefix()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList18virtual_printf_gapE7hsize_t"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::virtual_printf_gap()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList18virtual_printf_gapEv"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::virtual_printf_gap()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList14virtual_prefixERKN2fs4pathE"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::virtual_prefix()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property17DatasetAccessList14virtual_prefixEv"><code class="docutils literal notranslate"><span class="pre">DatasetAccessList::virtual_prefix()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -2254,6 +2409,10 @@
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList14external_countEv"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::external_count()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList8externalE6size_t"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::external()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList9externalsEv"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::externals()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList13virtual_countEv"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::virtual_count()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList11virtual_mapE6size_t"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::virtual_map()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N4hdf58property19DatasetCreationList20virtual_source_spaceE6size_tRKN9dataspace9DataspaceE"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::virtual_source_space()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property19DatasetCreationList12virtual_mapsEv"><code class="docutils literal notranslate"><span class="pre">DatasetCreationList::virtual_maps()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -2419,6 +2578,10 @@
 <li><a class="reference internal" href="#_CPPv4N4hdf58property14VirtualDataMap14VirtualDataMapERK14VirtualDataMap"><code class="docutils literal notranslate"><span class="pre">VirtualDataMap::VirtualDataMap()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N4hdf58property14VirtualDataMap14VirtualDataMapERKN9dataspace4ViewERKN2fs4pathERKN4hdf54PathERKN9dataspace4ViewE"><code class="docutils literal notranslate"><span class="pre">VirtualDataMap::VirtualDataMap()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf58property14VirtualDataMapclERKN8property19DatasetCreationListE"><code class="docutils literal notranslate"><span class="pre">VirtualDataMap::operator()()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property14VirtualDataMap11target_viewEv"><code class="docutils literal notranslate"><span class="pre">VirtualDataMap::target_view()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property14VirtualDataMap11source_fileEv"><code class="docutils literal notranslate"><span class="pre">VirtualDataMap::source_file()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property14VirtualDataMap14source_datasetEv"><code class="docutils literal notranslate"><span class="pre">VirtualDataMap::source_dataset()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf58property14VirtualDataMap11source_viewEv"><code class="docutils literal notranslate"><span class="pre">VirtualDataMap::source_view()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#_CPPv4N4hdf58property15VirtualDataMapsE"><code class="docutils literal notranslate"><span class="pre">VirtualDataMaps</span></code></a></li>
@@ -2621,10 +2784,10 @@
         <li class="nav-item nav-item-this"><a href="">Namespace <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hdf5::property</span></code></a></li> 
       </ul>
     </div>
-<li>generated on 2026-12-03 09:57:18 from master (bdcf40f)</li>
+<li>generated on 2026-12-09 05:10:45 from master (6945ad0)</li>
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-03 09:57:18 from master (bdcf40f).
+    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-09 05:10:45 from master (6945ad0).
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
 
