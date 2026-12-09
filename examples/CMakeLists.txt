@@ -39,6 +39,9 @@ target_link_libraries(write_single_vector PRIVATE h5cpp::h5cpp)
 add_executable(read_dataset read_dataset.cpp)
 target_link_libraries(read_dataset PRIVATE h5cpp::h5cpp)
 
+add_executable(point_selection point_selection.cpp)
+target_link_libraries(point_selection PRIVATE h5cpp::h5cpp)
+
 add_executable(append_scalar_data append_scalar_data.cpp)
 target_link_libraries(append_scalar_data PRIVATE h5cpp::h5cpp)
 
