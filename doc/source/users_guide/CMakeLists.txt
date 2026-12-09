@@ -8,6 +8,7 @@ set(SOURCES index.rst
             dataspace_custom_types.rst
             dataspace_selections.rst
             attributes.rst
+            datatype_enum.rst
 	    datasets.rst
 	    links_and_paths.rst
 	    classes.rst
