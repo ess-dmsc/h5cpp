@@ -30,6 +30,7 @@
 #include <catch2/catch_all.hpp>
 #endif
 #include <h5cpp/hdf5.hpp>
+#include <string>
 
 using namespace hdf5;
 
@@ -81,3 +82,103 @@ SCENARIO("dataset construction") {
     }
   }
 }
+
+#if H5_VERSION_GE(1, 10, 0)
+SCENARIO("writing a dataset in SWMR mode") {
+  const std::string filename = "dataset_swmr_test.h5";
+  property::FileAccessList fapl;
+  fapl.library_version_bounds(property::LibVersion::Latest,
+                              property::LibVersion::Latest);
+  property::DatasetCreationList dcpl;
+  dcpl.layout(property::DatasetLayout::Chunked);
+  dcpl.chunk({4});
+  const std::vector<int> data{1, 2, 3, 4};
+
+  GIVEN("a file with the latest file format and an extendible dataset") {
+    {
+      auto f = file::create(filename, file::AccessFlags::Truncate,
+                            property::FileCreationList(), fapl);
+      dataspace::Simple space{{0}, {dataspace::Simple::unlimited}};
+      node::Dataset dset(f.root(), "data", datatype::create<int>(), space,
+                         property::LinkCreationList(), dcpl);
+      node::Group(f.root(), "entry");
+
+      THEN("we can switch to SWMR writing and flush the appended data") {
+        REQUIRE((static_cast<file::AccessFlagsBase>(f.intent()) &
+                 H5F_ACC_SWMR_WRITE) == 0);
+        REQUIRE_NOTHROW(f.start_swmr_write());
+        REQUIRE((static_cast<file::AccessFlagsBase>(f.intent()) &
+                 H5F_ACC_SWMR_WRITE) != 0);
+        dset.extent({4});
+        dset.write(data);
+        REQUIRE_NOTHROW(dset.flush());
+        AND_THEN("any object can be flushed as a node") {
+          const node::Node &node = dset;
+          REQUIRE_NOTHROW(node.flush());
+          node::Node group = f.root()["entry"];
+          REQUIRE_NOTHROW(group.flush());
+        }
+      }
+      THEN("flushing a closed dataset fails") {
+        node::Dataset closed = dset;
+        closed.close();
+        REQUIRE_THROWS_AS(closed.flush(), std::runtime_error);
+        node::Node &node = closed;
+        REQUIRE_THROWS_AS(node.flush(), std::runtime_error);
+        AND_THEN("the dataset flush is used for a dataset as a node") {
+          std::string message;
+          try {
+            node.flush();
+          } catch (const std::runtime_error &error) {
+            message = error.what();
+          }
+          REQUIRE(message.find("Failure to flush dataset") !=
+                  std::string::npos);
+        }
+      }
+    }
+  }
+
+  GIVEN("data written and flushed in SWMR writing mode") {
+    {
+      auto f = file::create(filename, file::AccessFlags::Truncate,
+                            property::FileCreationList(), fapl);
+      dataspace::Simple space{{0}, {dataspace::Simple::unlimited}};
+      node::Dataset dset(f.root(), "data", datatype::create<int>(), space,
+                         property::LinkCreationList(), dcpl);
+      f.start_swmr_write();
+      dset.extent({4});
+      dset.write(data);
+      dset.flush();
+    }
+    THEN("a reader in SWMR reading mode can read it") {
+      auto f = file::open(filename, file::AccessFlags::SWMRRead, fapl);
+      REQUIRE(f.intent() == file::AccessFlags::SWMRRead);
+      node::Dataset dset = f.root()["data"];
+      REQUIRE_NOTHROW(dset.refresh());
+      REQUIRE(dset.dataspace().size() == data.size());
+      std::vector<int> read(data.size());
+      dset.read(read);
+      REQUIRE(read == data);
+    }
+  }
+
+  GIVEN("a file opened read-only") {
+    {
+      auto f = file::create(filename, file::AccessFlags::Truncate,
+                            property::FileCreationList(), fapl);
+    }
+    auto f = file::open(filename, file::AccessFlags::ReadOnly, fapl);
+    THEN("SWMR writing can't be started") {
+      REQUIRE_THROWS_AS(f.start_swmr_write(), std::runtime_error);
+    }
+  }
+
+  GIVEN("a file without the latest file format") {
+    auto f = file::create(filename, file::AccessFlags::Truncate);
+    THEN("SWMR writing can't be started") {
+      REQUIRE_THROWS_AS(f.start_swmr_write(), std::runtime_error);
+    }
+  }
+}
+#endif

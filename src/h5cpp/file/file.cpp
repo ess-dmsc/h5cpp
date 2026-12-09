@@ -82,6 +82,17 @@ void File::flush(Scope scope) const
 }
 
 
+#if H5_VERSION_GE(1, 10, 0)
+void File::start_swmr_write() const
+{
+  if (H5Fstart_swmr_write(static_cast<hid_t>(*this)) < 0)
+  {
+    error::Singleton::instance().throw_with_stack(
+        "Failure to start SWMR writing!");
+  }
+}
+#endif
+
 void File::close()
 {
   property::FileAccessList fapl = property::FileAccessList(ObjectHandle(H5Fget_access_plist(static_cast<hid_t>(*this))));

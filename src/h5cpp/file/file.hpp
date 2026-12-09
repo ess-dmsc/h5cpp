@@ -117,6 +117,24 @@ class DLL_EXPORT File
   //!
   void flush(Scope scope) const;
 
+#if (defined(_DOXYGEN_) || H5_VERSION_GE(1,10,0))
+  //!
+  //! \brief switch the file to SWMR writing (*since hdf5 1.10.0*)
+  //!
+  //! Creating groups, datasets and attributes isn't supported by HDF5 in
+  //! SWMR writing mode.  A writer usually creates them first and then
+  //! switches the open file to SWMR writing, so that readers can open it
+  //! with AccessFlags::SWMRRead while new data is written.  The file has to be
+  //! open for writing and use the latest file format, see
+  //! property::FileAccessList::library_version_bounds.  Afterwards
+  //! intent() includes AccessFlags::SWMRWrite.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \sa node::Dataset::flush(), node::Dataset::refresh()
+  //!
+  void start_swmr_write() const;
+#endif
+
   //!
   //! \brief close the file
   //!

@@ -102,7 +102,7 @@ class DLL_EXPORT Group : public Node
     //!
     //! \throws std::runtime_error in case of a failure)
     //!
-    void flush() const;
+    void flush() const override;
 #endif
 
     //!

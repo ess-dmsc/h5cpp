@@ -24,6 +24,7 @@
 // Created on: Sep 11, 2017
 //
 #include <stdexcept>
+#include <sstream>
 #include <h5cpp/node/node.hpp>
 #include <h5cpp/error/error.hpp>
 
@@ -107,6 +108,18 @@ const Link &Node::link() const
 {
   return link_;
 }
+
+#if H5_VERSION_GE(1, 10, 0)
+void Node::flush() const
+{
+  if (H5Oflush(static_cast<hid_t>(*this)) < 0)
+  {
+    std::stringstream ss;
+    ss << "Failure to flush object [" << link().path() << "]!";
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+}
+#endif
 
 } // namespace node
 } // namespace hdf5
