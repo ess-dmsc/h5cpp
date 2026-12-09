@@ -6,6 +6,7 @@ var node_2functions_8hpp =
     [ "get_group", "node_2functions_8hpp.html#a50ef15ff5e27e2f750404c8add17c248", null ],
     [ "get_node", "node_2functions_8hpp.html#a736c0eb0387c7891439a29b75db177b8", null ],
     [ "get_real_base", "node_2functions_8hpp.html#a76333a27330c1627dc114cd6abb4a56f", null ],
+    [ "hard_link", "node_2functions_8hpp.html#a61428cefab0da27d8607d50c6c5f8f83", null ],
     [ "is_dataset", "node_2functions_8hpp.html#aa828834df48905d5c10de6749ee03c19", null ],
     [ "is_group", "node_2functions_8hpp.html#a159ba2479d424380babfdb2770e56fcd", null ],
     [ "link", "node_2functions_8hpp.html#aa662ce26aff76ac6f6680783b8fe48cd", null ],

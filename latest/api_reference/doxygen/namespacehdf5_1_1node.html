@@ -202,6 +202,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a5b832aeb06dd52714d925cf42c0a37ed" id="r_a5b832aeb06dd52714d925cf42c0a37ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1node.html#a5b832aeb06dd52714d925cf42c0a37ed">link</a> (const <a class="el" href="classhdf5_1_1node_1_1Node.html">Node</a> &amp;target, const <a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a> &amp;link_base, const <a class="el" href="classhdf5_1_1Path.html">Path</a> &amp;link_path, const <a class="el" href="classhdf5_1_1property_1_1LinkCreationList.html">property::LinkCreationList</a> &amp;lcpl=<a class="el" href="classhdf5_1_1property_1_1LinkCreationList.html">property::LinkCreationList</a>(), const <a class="el" href="classhdf5_1_1property_1_1LinkAccessList.html">property::LinkAccessList</a> &amp;lapl=<a class="el" href="classhdf5_1_1property_1_1LinkAccessList.html">property::LinkAccessList</a>())</td></tr>
 <tr class="memdesc:a5b832aeb06dd52714d925cf42c0a37ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a soft or external link.  <br /></td></tr>
 <tr class="separator:a5b832aeb06dd52714d925cf42c0a37ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61428cefab0da27d8607d50c6c5f8f83" id="r_a61428cefab0da27d8607d50c6c5f8f83"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1node.html#a61428cefab0da27d8607d50c6c5f8f83">hard_link</a> (const <a class="el" href="classhdf5_1_1node_1_1Node.html">Node</a> &amp;target, const <a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a> &amp;link_base, const <a class="el" href="classhdf5_1_1Path.html">Path</a> &amp;link_path, const <a class="el" href="classhdf5_1_1property_1_1LinkCreationList.html">property::LinkCreationList</a> &amp;lcpl=<a class="el" href="classhdf5_1_1property_1_1LinkCreationList.html">property::LinkCreationList</a>(), const <a class="el" href="classhdf5_1_1property_1_1LinkAccessList.html">property::LinkAccessList</a> &amp;lapl=<a class="el" href="classhdf5_1_1property_1_1LinkAccessList.html">property::LinkAccessList</a>())</td></tr>
+<tr class="memdesc:a61428cefab0da27d8607d50c6c5f8f83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a hard link.  <br /></td></tr>
+<tr class="separator:a61428cefab0da27d8607d50c6c5f8f83"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a31655f6d96ac3ab5e02d903422413a82" id="r_a31655f6d96ac3ab5e02d903422413a82"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1node.html#a31655f6d96ac3ab5e02d903422413a82">link</a> (const <a class="el" href="classhdf5_1_1Path.html">Path</a> &amp;target_path, const <a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a> &amp;link_base, const <a class="el" href="classhdf5_1_1Path.html">Path</a> &amp;link_path, const <a class="el" href="classhdf5_1_1property_1_1LinkCreationList.html">property::LinkCreationList</a> &amp;lcpl=<a class="el" href="classhdf5_1_1property_1_1LinkCreationList.html">property::LinkCreationList</a>(), const <a class="el" href="classhdf5_1_1property_1_1LinkAccessList.html">property::LinkAccessList</a> &amp;lapl=<a class="el" href="classhdf5_1_1property_1_1LinkAccessList.html">property::LinkAccessList</a>())</td></tr>
 <tr class="memdesc:a31655f6d96ac3ab5e02d903422413a82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a soft link.  <br /></td></tr>
 <tr class="separator:a31655f6d96ac3ab5e02d903422413a82"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -692,6 +695,69 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>most recent parent <a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a> of path </dd></dl>
+
+</div>
+</div>
+<a id="a61428cefab0da27d8607d50c6c5f8f83" name="a61428cefab0da27d8607d50c6c5f8f83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61428cefab0da27d8607d50c6c5f8f83">&#9670;&#160;</a></span>hard_link()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hdf5::node::hard_link </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhdf5_1_1node_1_1Node.html">Node</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a> &amp;&#160;</td>
+          <td class="paramname"><em>link_base</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhdf5_1_1Path.html">Path</a> &amp;&#160;</td>
+          <td class="paramname"><em>link_path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhdf5_1_1property_1_1LinkCreationList.html">property::LinkCreationList</a> &amp;&#160;</td>
+          <td class="paramname"><em>lcpl</em> = <code><a class="el" href="classhdf5_1_1property_1_1LinkCreationList.html">property::LinkCreationList</a>()</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhdf5_1_1property_1_1LinkAccessList.html">property::LinkAccessList</a> &amp;&#160;</td>
+          <td class="paramname"><em>lapl</em> = <code><a class="el" href="classhdf5_1_1property_1_1LinkAccessList.html">property::LinkAccessList</a>()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Create a hard link at <code>link_path</code> under <code>link_base</code> to the <code>target</code> object. The new link refers to the object itself, i.e. the object can be accessed through it also when its other links are moved or removed. If <code>link_path</code> is a relative path the new link is relative to <code>link_base</code>, otherwise <code>link_base</code> is only used to determine the file. Intermediate groups are created if the link creation property list allows it.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>in case of a failure, e.g. if <code>target</code> and <code>link_base</code> are in different files or <code>link_path</code> already exists</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>the target object </td></tr>
+    <tr><td class="paramname">link_base</td><td>the base group for the link location </td></tr>
+    <tr><td class="paramname">link_path</td><td>path to the new link (either relative or absolute) </td></tr>
+    <tr><td class="paramname">lcpl</td><td>optional link creation property list </td></tr>
+    <tr><td class="paramname">lapl</td><td>optional link access property list </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -1451,7 +1517,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1node.html">node</a></li>
-    <li class="footer">Generated on Wed Dec 9 2026 13:41:53 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 9 2026 13:43:42 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
