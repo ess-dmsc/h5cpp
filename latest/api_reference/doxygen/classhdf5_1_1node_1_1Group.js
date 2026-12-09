@@ -13,7 +13,7 @@ var classhdf5_1_1node_1_1Group =
     [ "create_link", "classhdf5_1_1node_1_1Group.html#ae0d1472bad34c1e36cf0b66eea61a5d2", null ],
     [ "create_link", "classhdf5_1_1node_1_1Group.html#a46b80b152c3c37b6e13b22120259931a", null ],
     [ "exists", "classhdf5_1_1node_1_1Group.html#a927fe71626e1bd436824d84306844b1a", null ],
-    [ "flush", "classhdf5_1_1node_1_1Group.html#ad3d2e4493fd771fba05a9c8157b6967d", null ],
+    [ "flush", "classhdf5_1_1node_1_1Group.html#a1e0741577676331851f9d552299f06f8", null ],
     [ "get_dataset", "classhdf5_1_1node_1_1Group.html#a872a56342b190360247437ceeeedf7aa", null ],
     [ "get_group", "classhdf5_1_1node_1_1Group.html#a81535613b1eb640cb5947a584ea633fe", null ],
     [ "has_dataset", "classhdf5_1_1node_1_1Group.html#a756c13143b552b9d689de90a40064548", null ],

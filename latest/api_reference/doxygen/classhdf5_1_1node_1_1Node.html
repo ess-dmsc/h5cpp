@@ -161,6 +161,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac567b561470c3dd18e9cae0dede5adfa" id="r_ac567b561470c3dd18e9cae0dede5adfa"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classhdf5_1_1node_1_1Link.html">Link</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Node.html#ac567b561470c3dd18e9cae0dede5adfa">link</a> () const</td></tr>
 <tr class="memdesc:ac567b561470c3dd18e9cae0dede5adfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">return link to object  <br /></td></tr>
 <tr class="separator:ac567b561470c3dd18e9cae0dede5adfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a714d9a878df966e3a02ff53fc6368061" id="r_a714d9a878df966e3a02ff53fc6368061"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Node.html#a714d9a878df966e3a02ff53fc6368061">flush</a> () const</td></tr>
+<tr class="memdesc:a714d9a878df966e3a02ff53fc6368061"><td class="mdescLeft">&#160;</td><td class="mdescRight">flush the object (<em>since <a class="el" href="namespacehdf5.html" title="top-level namespace of the entire library">hdf5</a> 1.10.0</em>)  <br /></td></tr>
+<tr class="separator:a714d9a878df966e3a02ff53fc6368061"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -284,6 +287,40 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Closes the node object and renders the node instance as invalid. </p>
+
+</div>
+</div>
+<a id="a714d9a878df966e3a02ff53fc6368061" name="a714d9a878df966e3a02ff53fc6368061"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a714d9a878df966e3a02ff53fc6368061">&#9670;&#160;</a></span>flush()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void hdf5::node::Node::flush </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Writes the buffers of the object to the file, e.g. for readers of a file in SWMR writing mode. Derived classes flush with their own HDF5 function, e.g. <a class="el" href="classhdf5_1_1node_1_1Dataset.html#a1e4e8e034bed9a8e21ff1128560e2049" title="flush the dataset (since hdf5 1.10.0)">Dataset::flush()</a> with H5Dflush.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>in case of a failure </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented in <a class="el" href="classhdf5_1_1node_1_1Dataset.html#a1e4e8e034bed9a8e21ff1128560e2049">hdf5::node::Dataset</a>, and <a class="el" href="classhdf5_1_1node_1_1Group.html#a1e0741577676331851f9d552299f06f8">hdf5::node::Group</a>.</p>
 
 </div>
 </div>
@@ -426,7 +463,7 @@ Public Attributes</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1node.html">node</a></li><li class="navelem"><a class="el" href="classhdf5_1_1node_1_1Node.html">Node</a></li>
-    <li class="footer">Generated on Wed Dec 9 2026 05:12:46 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 9 2026 05:33:11 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

@@ -149,9 +149,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a498db549b3fabbdc4708828cf9b1a10c" id="r_a498db549b3fabbdc4708828cf9b1a10c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Group.html#a498db549b3fabbdc4708828cf9b1a10c">operator=</a> (const <a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a> &amp;group)</td></tr>
 <tr class="memdesc:a498db549b3fabbdc4708828cf9b1a10c"><td class="mdescLeft">&#160;</td><td class="mdescRight">copy assignment operator  <br /></td></tr>
 <tr class="separator:a498db549b3fabbdc4708828cf9b1a10c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3d2e4493fd771fba05a9c8157b6967d" id="r_ad3d2e4493fd771fba05a9c8157b6967d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Group.html#ad3d2e4493fd771fba05a9c8157b6967d">flush</a> () const</td></tr>
-<tr class="memdesc:ad3d2e4493fd771fba05a9c8157b6967d"><td class="mdescLeft">&#160;</td><td class="mdescRight">flush the group (<em>since <a class="el" href="namespacehdf5.html" title="top-level namespace of the entire library">hdf5</a> 1.10.0</em>)  <br /></td></tr>
-<tr class="separator:ad3d2e4493fd771fba05a9c8157b6967d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e0741577676331851f9d552299f06f8" id="r_a1e0741577676331851f9d552299f06f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Group.html#a1e0741577676331851f9d552299f06f8">flush</a> () const override</td></tr>
+<tr class="memdesc:a1e0741577676331851f9d552299f06f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">flush the group (<em>since <a class="el" href="namespacehdf5.html" title="top-level namespace of the entire library">hdf5</a> 1.10.0</em>)  <br /></td></tr>
+<tr class="separator:a1e0741577676331851f9d552299f06f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac28aa78065e5976986e4a326e5e775ad" id="r_ac28aa78065e5976986e4a326e5e775ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhdf5_1_1IteratorConfig.html">IteratorConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1node_1_1Group.html#ac28aa78065e5976986e4a326e5e775ad">iterator_config</a> () noexcept</td></tr>
 <tr class="memdesc:ac28aa78065e5976986e4a326e5e775ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">get reference to the iterator configuration  <br /></td></tr>
 <tr class="separator:ac28aa78065e5976986e4a326e5e775ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -795,11 +795,14 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ad3d2e4493fd771fba05a9c8157b6967d" name="ad3d2e4493fd771fba05a9c8157b6967d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad3d2e4493fd771fba05a9c8157b6967d">&#9670;&#160;</a></span>flush()</h2>
+<a id="a1e0741577676331851f9d552299f06f8" name="a1e0741577676331851f9d552299f06f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e0741577676331851f9d552299f06f8">&#9670;&#160;</a></span>flush()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void hdf5::node::Group::flush </td>
@@ -808,6 +811,11 @@ Public Attributes</h2></td></tr>
           <td> const</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -815,6 +823,8 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+<p>Reimplemented from <a class="el" href="classhdf5_1_1node_1_1Node.html#a714d9a878df966e3a02ff53fc6368061">hdf5::node::Node</a>.</p>
 
 </div>
 </div>
@@ -1301,7 +1311,7 @@ Public Attributes</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1node.html">node</a></li><li class="navelem"><a class="el" href="classhdf5_1_1node_1_1Group.html">Group</a></li>
-    <li class="footer">Generated on Wed Dec 9 2026 05:12:46 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 9 2026 05:33:11 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

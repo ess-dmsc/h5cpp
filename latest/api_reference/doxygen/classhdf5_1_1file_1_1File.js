@@ -17,6 +17,7 @@ var classhdf5_1_1file_1_1File =
     [ "path", "classhdf5_1_1file_1_1File.html#ae89688a2c5fa38fdce01a8021abd96be", null ],
     [ "root", "classhdf5_1_1file_1_1File.html#a8e5ab559734e02414a55f66e84d097ee", null ],
     [ "size", "classhdf5_1_1file_1_1File.html#a79d58cc40a4d20c2daec946c52d89b88", null ],
+    [ "start_swmr_write", "classhdf5_1_1file_1_1File.html#a5e90ad89af3a26c62a9708b51ce41fe9", null ],
     [ "to_buffer", "classhdf5_1_1file_1_1File.html#a319fb2f1d846e510dbe0a9acc4e313d7", null ],
     [ "to_buffer_reshape", "classhdf5_1_1file_1_1File.html#a73cb0ac705803e04a632e5005c5a7c67", null ]
 ];

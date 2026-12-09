@@ -147,6 +147,18 @@
 <p>This returns the link which was used to access the node. </p>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node4Node5flushEv">
+<span id="_CPPv3NK4hdf54node4Node5flushEv"></span><span id="_CPPv2NK4hdf54node4Node5flushEv"></span><span id="hdf5::node::Node::flushC"></span><span class="target" id="classhdf5_1_1node_1_1Node_1a714d9a878df966e3a02ff53fc6368061"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flush</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node4Node5flushEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>flush the object (<em>since hdf5 1.10.0</em>) </p>
+<p>Writes the buffers of the object to the file, e.g. for readers of a file in SWMR writing mode. Derived classes flush with their own HDF5 function, e.g. <a class="reference internal" href="#classhdf5_1_1node_1_1Dataset_1a1e4e8e034bed9a8e21ff1128560e2049"><span class="std std-ref">Dataset::flush()</span></a> with H5Dflush.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -415,7 +427,7 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node5Group5flushEv">
-<span id="_CPPv3NK4hdf54node5Group5flushEv"></span><span id="_CPPv2NK4hdf54node5Group5flushEv"></span><span id="hdf5::node::Group::flushC"></span><span class="target" id="classhdf5_1_1node_1_1Group_1ad3d2e4493fd771fba05a9c8157b6967d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flush</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node5Group5flushEv" title="Link to this definition">¶</a><br /></dt>
+<span id="_CPPv3NK4hdf54node5Group5flushEv"></span><span id="_CPPv2NK4hdf54node5Group5flushEv"></span><span id="hdf5::node::Group::flushC"></span><span class="target" id="classhdf5_1_1node_1_1Group_1a1e0741577676331851f9d552299f06f8"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flush</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node5Group5flushEv" title="Link to this definition">¶</a><br /></dt>
 <dd><p>flush the group (<em>since hdf5 1.10.0</em>) </p>
 <dl class="field-list simple">
 <dt class="field-odd">Throws<span class="colon">:</span></dt>
@@ -1326,6 +1338,23 @@
 <dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset7refreshEv">
 <span id="_CPPv3NK4hdf54node7Dataset7refreshEv"></span><span id="_CPPv2NK4hdf54node7Dataset7refreshEv"></span><span id="hdf5::node::Dataset::refreshC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a30da18c5c4d5d1f12072ce6efb613f89"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">refresh</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset7refreshEv" title="Link to this definition">¶</a><br /></dt>
 <dd><p>refresh the dataset (<em>since hdf5 1.10.0</em>) </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4hdf54node7Dataset5flushEv">
+<span id="_CPPv3NK4hdf54node7Dataset5flushEv"></span><span id="_CPPv2NK4hdf54node7Dataset5flushEv"></span><span id="hdf5::node::Dataset::flushC"></span><span class="target" id="classhdf5_1_1node_1_1Dataset_1a1e4e8e034bed9a8e21ff1128560e2049"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flush</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK4hdf54node7Dataset5flushEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>flush the dataset (<em>since hdf5 1.10.0</em>) </p>
+<p>Writes the buffers of the dataset to the file, e.g. after new data is appended in SWMR writing mode, so that readers can see it after <a class="reference internal" href="#classhdf5_1_1node_1_1Dataset_1a30da18c5c4d5d1f12072ce6efb613f89"><span class="std std-ref">Dataset::refresh()</span></a>.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference external" href="file::File::start_swmr_write()">file::File::start_swmr_write()</a></p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Throws<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – in case of a failure </p>
@@ -2411,6 +2440,7 @@ The user provided dataset creation property list will not be changed.</p>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node4Node8is_validEv"><code class="docutils literal notranslate"><span class="pre">Node::is_valid()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N4hdf54node4Node5closeEv"><code class="docutils literal notranslate"><span class="pre">Node::close()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node4Node4linkEv"><code class="docutils literal notranslate"><span class="pre">Node::link()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node4Node5flushEv"><code class="docutils literal notranslate"><span class="pre">Node::flush()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N4hdf54node4Node10attributesE"><code class="docutils literal notranslate"><span class="pre">Node::attributes</span></code></a></li>
 </ul>
 </li>
@@ -2538,6 +2568,7 @@ The user provided dataset creation property list will not be changed.</p>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset6extentERK10Dimensions"><code class="docutils literal notranslate"><span class="pre">Dataset::extent()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset6resizeERK10Dimensions"><code class="docutils literal notranslate"><span class="pre">Dataset::resize()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset7refreshEv"><code class="docutils literal notranslate"><span class="pre">Dataset::refresh()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK4hdf54node7Dataset5flushEv"><code class="docutils literal notranslate"><span class="pre">Dataset::flush()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I0ENK4hdf54node7Dataset5writeEvRK1TRKN8datatype8DatatypeERKN9dataspace9DataspaceERKN9dataspace9DataspaceERKN8property19DatasetTransferListE"><code class="docutils literal notranslate"><span class="pre">Dataset::write()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I0ENK4hdf54node7Dataset5writeEvRK1TRKN8datatype8DatatypeERKN9dataspace9DataspaceERKN8property19DatasetTransferListE"><code class="docutils literal notranslate"><span class="pre">Dataset::write()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I0ENK4hdf54node7Dataset4readEvR1TRKN8datatype8DatatypeERKN9dataspace9DataspaceERKN9dataspace9DataspaceERKN8property19DatasetTransferListE"><code class="docutils literal notranslate"><span class="pre">Dataset::read()</span></code></a></li>
@@ -2724,10 +2755,10 @@ The user provided dataset creation property list will not be changed.</p>
         <li class="nav-item nav-item-this"><a href="">Namespace <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hdf5::node</span></code></a></li> 
       </ul>
     </div>
-<li>generated on 2026-12-09 05:10:45 from master (6945ad0)</li>
+<li>generated on 2026-12-09 05:30:09 from master (ff643fe)</li>
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-09 05:10:45 from master (6945ad0).
+    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-09 05:30:09 from master (ff643fe).
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
 

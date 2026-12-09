@@ -11,6 +11,7 @@ var classhdf5_1_1node_1_1Dataset =
     [ "extent", "classhdf5_1_1node_1_1Dataset.html#a2c8551542d819fe4dd256e75a2a8c315", null ],
     [ "extent", "classhdf5_1_1node_1_1Dataset.html#a9232430942c830172bbb47f3a34df5b4", null ],
     [ "filters", "classhdf5_1_1node_1_1Dataset.html#aded2ac7109e7f001003993e17c71d17a", null ],
+    [ "flush", "classhdf5_1_1node_1_1Dataset.html#a1e4e8e034bed9a8e21ff1128560e2049", null ],
     [ "read", "classhdf5_1_1node_1_1Dataset.html#a0bf749a7226d855e2e375170bd3a534d", null ],
     [ "read", "classhdf5_1_1node_1_1Dataset.html#a934d25b30b344c78416827bdc4649944", null ],
     [ "read", "classhdf5_1_1node_1_1Dataset.html#ad1aa06a5378ce6cef96a1c894e1ca54a", null ],

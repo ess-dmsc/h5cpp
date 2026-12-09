@@ -128,6 +128,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac178e79b133bda2cbe62bc0118a01209" id="r_ac178e79b133bda2cbe62bc0118a01209"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1file_1_1File.html#ac178e79b133bda2cbe62bc0118a01209">flush</a> (<a class="el" href="namespacehdf5_1_1file.html#a0e82dd3ce93b6485e39fbca309c57959">Scope</a> scope) const</td></tr>
 <tr class="memdesc:ac178e79b133bda2cbe62bc0118a01209"><td class="mdescLeft">&#160;</td><td class="mdescRight">flush the file  <br /></td></tr>
 <tr class="separator:ac178e79b133bda2cbe62bc0118a01209"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e90ad89af3a26c62a9708b51ce41fe9" id="r_a5e90ad89af3a26c62a9708b51ce41fe9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1file_1_1File.html#a5e90ad89af3a26c62a9708b51ce41fe9">start_swmr_write</a> () const</td></tr>
+<tr class="memdesc:a5e90ad89af3a26c62a9708b51ce41fe9"><td class="mdescLeft">&#160;</td><td class="mdescRight">switch the file to SWMR writing (<em>since <a class="el" href="namespacehdf5.html" title="top-level namespace of the entire library">hdf5</a> 1.10.0</em>)  <br /></td></tr>
+<tr class="separator:a5e90ad89af3a26c62a9708b51ce41fe9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a53fae13cbe861f0651dbdb1b69ad9457" id="r_a53fae13cbe861f0651dbdb1b69ad9457"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1file_1_1File.html#a53fae13cbe861f0651dbdb1b69ad9457">close</a> ()</td></tr>
 <tr class="memdesc:a53fae13cbe861f0651dbdb1b69ad9457"><td class="mdescLeft">&#160;</td><td class="mdescRight">close the file  <br /></td></tr>
 <tr class="separator:a53fae13cbe861f0651dbdb1b69ad9457"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -578,6 +581,31 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a5e90ad89af3a26c62a9708b51ce41fe9" name="a5e90ad89af3a26c62a9708b51ce41fe9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e90ad89af3a26c62a9708b51ce41fe9">&#9670;&#160;</a></span>start_swmr_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hdf5::file::File::start_swmr_write </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Creating groups, datasets and attributes isn't supported by HDF5 in SWMR writing mode. A writer usually creates them first and then switches the open file to SWMR writing, so that readers can open it with <a class="el" href="namespacehdf5_1_1file.html#a6985d28775d7cdd13325794921278bc0a3d07ef00515f9d3a68af1b1d03754152" title="(since hdf5 1.10.0)">AccessFlags::SWMRRead</a> while new data is written. The file has to be open for writing and use the latest file format, see <a class="el" href="classhdf5_1_1property_1_1FileAccessList.html#ac6552b9e2116e66cd5e7f16642f8c4f4" title="setting library version boundaries">property::FileAccessList::library_version_bounds</a>. Afterwards <a class="el" href="classhdf5_1_1file_1_1File.html#a3f09fc02e3dafdfa962c052d816946ec" title="get access flags for the file">intent()</a> includes <a class="el" href="namespacehdf5_1_1file.html#a6985d28775d7cdd13325794921278bc0a006bed0629f62292a542ac86d7e72a5f" title="(since hdf5 1.10.0)">AccessFlags::SWMRWrite</a>.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>in case of a failure </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classhdf5_1_1node_1_1Dataset.html#a1e4e8e034bed9a8e21ff1128560e2049" title="flush the dataset (since hdf5 1.10.0)">node::Dataset::flush()</a>, <a class="el" href="classhdf5_1_1node_1_1Dataset.html#a30da18c5c4d5d1f12072ce6efb613f89" title="refresh the dataset (since hdf5 1.10.0)">node::Dataset::refresh()</a> </dd></dl>
+
+</div>
+</div>
 <a id="a319fb2f1d846e510dbe0a9acc4e313d7" name="a319fb2f1d846e510dbe0a9acc4e313d7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a319fb2f1d846e510dbe0a9acc4e313d7">&#9670;&#160;</a></span>to_buffer()</h2>
 
@@ -686,7 +714,7 @@ template&lt;typename T &gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1file.html">file</a></li><li class="navelem"><a class="el" href="classhdf5_1_1file_1_1File.html">File</a></li>
-    <li class="footer">Generated on Wed Dec 9 2026 05:12:46 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 9 2026 05:33:11 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
