@@ -27,6 +27,9 @@
 //
 #include <h5cpp/property/property_class.hpp>
 #include <h5cpp/property/dataset_creation.hpp>
+#include <h5cpp/property/virtual_data_map.hpp>
+#include <h5cpp/core/object_handle.hpp>
+#include <h5cpp/dataspace/simple.hpp>
 #include <h5cpp/core/utilities.hpp>
 #include <algorithm>
 #include <sstream>
@@ -285,6 +288,157 @@ std::vector<ExternalFile> DatasetCreationList::externals() const {
     files.push_back(external(index));
   return files;
 }
+
+#if H5_VERSION_GE(1, 10, 0)
+
+namespace {
+
+//!
+//! \brief reads a name of a virtual dataset mapping
+//!
+//! \param function H5Pget_virtual_filename or H5Pget_virtual_dsetname
+//! \param dcpl dataset creation property list
+//! \param index index of the mapping
+//! \param what name kind in error messages
+//!
+std::string virtual_name(ssize_t (*function)(hid_t, size_t, char *, size_t),
+                         hid_t dcpl, size_t index, const std::string &what) {
+  ssize_t size = function(dcpl, index, nullptr, 0);
+  if (size < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the size of the " + what +
+        " of a virtual dataset mapping!");
+  }
+  std::vector<char> buffer(static_cast<size_t>(size) + 1, '\0');
+  if (function(dcpl, index, buffer.data(), buffer.size()) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the " + what +
+        " of a virtual dataset mapping!");
+  }
+  return std::string(buffer.data());
+}
+
+//!
+//! \brief reads a view of a virtual dataset mapping
+//!
+//! \param function H5Pget_virtual_vspace or H5Pget_virtual_srcspace
+//! \param dcpl dataset creation property list
+//! \param index index of the mapping
+//! \param what view kind in error messages
+//!
+dataspace::View virtual_view(hid_t (*function)(hid_t, size_t), hid_t dcpl,
+                             size_t index, const std::string &what) {
+  hid_t space = function(dcpl, index);
+  if (space < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the " + what +
+        " of a virtual dataset mapping!");
+  }
+  // the dataspace keeps its selection
+  return dataspace::View(dataspace::Dataspace(ObjectHandle(space)));
+}
+
+//!
+//! \brief number of source elements of a virtual view
+//!
+//! For an unlimited (printf-style) virtual view, one source dataset is
+//! mapped to the blocks with one index of the unlimited dimension.
+//!
+//! \param target virtual view of a mapping
+//! \return number of elements or a negative value if it is unknown
+//!
+hssize_t virtual_block_size(const dataspace::View &target) {
+  hid_t space = static_cast<hid_t>(target);
+  hssize_t size = H5Sget_select_npoints(space);
+  if (H5Sget_select_type(space) != H5S_SEL_HYPERSLABS ||
+      H5Sis_regular_hyperslab(space) <= 0)
+    return size;
+  int rank = H5Sget_simple_extent_ndims(space);
+  if (rank <= 0)
+    return size;
+  std::vector<hsize_t> start(static_cast<size_t>(rank));
+  std::vector<hsize_t> stride(start), count(start), block(start);
+  if (H5Sget_regular_hyperslab(space, start.data(), stride.data(),
+                               count.data(), block.data()) < 0)
+    return size;
+  if (std::find(count.begin(), count.end(), H5S_UNLIMITED) == count.end())
+    return size;
+  hssize_t unlimited_size = 1;
+  for (size_t dim = 0; dim < count.size(); ++dim)
+    unlimited_size *= static_cast<hssize_t>(
+        block[dim] * (count[dim] == H5S_UNLIMITED ? 1 : count[dim]));
+  return unlimited_size;
+}
+
+} // namespace
+
+void DatasetCreationList::virtual_source_space(
+    size_t index, const dataspace::Dataspace &space) {
+  if (index >= virtual_count()) {
+    std::stringstream ss;
+    ss << "Virtual dataset mapping index " << index << " is out of range!";
+    throw std::runtime_error(ss.str());
+  }
+  virtual_source_spaces_[index] = space;
+}
+
+size_t DatasetCreationList::virtual_count() const {
+  if (layout() != DatasetLayout::Virtual)
+    return 0;
+  size_t count = 0;
+  if (H5Pget_virtual_count(static_cast<hid_t>(*this), &count) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the number of virtual dataset mappings!");
+  }
+  return count;
+}
+
+VirtualDataMap DatasetCreationList::virtual_map(size_t index) const {
+  if (index >= virtual_count()) {
+    std::stringstream ss;
+    ss << "Virtual dataset mapping index " << index << " is out of range!";
+    throw std::runtime_error(ss.str());
+  }
+  hid_t dcpl = static_cast<hid_t>(*this);
+  dataspace::View target =
+      virtual_view(H5Pget_virtual_vspace, dcpl, index, "virtual view");
+  dataspace::View source =
+      virtual_view(H5Pget_virtual_srcspace, dcpl, index, "source view");
+  hid_t space = static_cast<hid_t>(source);
+  if (H5Sget_select_type(space) == H5S_SEL_ALL &&
+      H5Sget_simple_extent_type(space) != H5S_SIMPLE) {
+    // HDF5 does not store the extent of a source dataset which is mapped
+    // as a whole, i.e. it provides a scalar dataspace.
+    auto known = virtual_source_spaces_.find(index);
+    if (known != virtual_source_spaces_.end()) {
+      source = dataspace::View(known->second);
+    } else {
+      // The source elements are mapped in the order of a one dimensional
+      // source dataspace.  A single element keeps the scalar dataspace.
+      hssize_t size = virtual_block_size(target);
+      if (size > 1)
+        source = dataspace::View(
+            dataspace::Simple(Dimensions{static_cast<hsize_t>(size)}));
+    }
+  }
+  return VirtualDataMap(
+      target,
+      fs::path(virtual_name(H5Pget_virtual_filename, dcpl, index,
+                            "source file")),
+      hdf5::Path(virtual_name(H5Pget_virtual_dsetname, dcpl, index,
+                              "source dataset")),
+      source);
+}
+
+VirtualDataMaps DatasetCreationList::virtual_maps() const {
+  VirtualDataMaps maps;
+  size_t count = virtual_count();
+  for (size_t index = 0; index < count; ++index)
+    maps.push_back(virtual_map(index));
+  return maps;
+}
+
+#endif
 
 } // namespace property
 } // namespace hdf5

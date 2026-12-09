@@ -149,6 +149,51 @@ class DLL_EXPORT DatasetAccessList : public LinkAccessList {
   //!
   fs::path efile_prefix() const;
 
+  //!
+  //! \brief set the gap for printf-style mappings of virtual datasets
+  //! (*since hdf5 1.10.0*)
+  //!
+  //! The number of missing source files, e.g. ``data%b.h5``, which are
+  //! skipped when the extent of a virtual dataset with unlimited
+  //! printf-style mappings is determined.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \param gap number of missing source files
+  //!
+  void virtual_printf_gap(hsize_t gap) const;
+
+  //!
+  //! \brief get the gap for printf-style mappings of virtual datasets
+  //! (*since hdf5 1.10.0*)
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //!
+  hsize_t virtual_printf_gap() const;
+
+#endif
+
+#if (defined(_DOXYGEN_) || H5_VERSION_GE(1,10,2))
+  //!
+  //! \brief set the prefix of source files of virtual datasets
+  //! (*since hdf5 1.10.2*)
+  //!
+  //! The prefix is prepended to relative names of the source files of
+  //! a virtual dataset, see VirtualDataMap.  The special prefix
+  //! ``${ORIGIN}`` stands for the directory of the HDF5 file.
+  //! The HDF5_VDS_PREFIX environment variable overrides the prefix.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \param prefix prefix of the source files
+  //!
+  void virtual_prefix(const fs::path &prefix) const;
+
+  //!
+  //! \brief get the prefix of source files of virtual datasets
+  //! (*since hdf5 1.10.2*)
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //!
+  fs::path virtual_prefix() const;
 #endif
 };
 

@@ -159,6 +159,49 @@ fs::path DatasetAccessList::efile_prefix() const {
   return fs::path(std::string(buffer.data()));
 }
 
+void DatasetAccessList::virtual_printf_gap(hsize_t gap) const {
+  if (H5Pset_virtual_printf_gap(static_cast<hid_t>(*this), gap) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure setting the printf gap of virtual datasets!");
+  }
+}
+
+hsize_t DatasetAccessList::virtual_printf_gap() const {
+  hsize_t gap = 0;
+  if (H5Pget_virtual_printf_gap(static_cast<hid_t>(*this), &gap) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the printf gap of virtual datasets!");
+  }
+  return gap;
+}
+
+#endif
+
+#if H5_VERSION_GE(1, 10, 2)
+
+void DatasetAccessList::virtual_prefix(const fs::path &prefix) const {
+  if (H5Pset_virtual_prefix(static_cast<hid_t>(*this),
+                            prefix.string().c_str()) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure setting the prefix of virtual dataset source files!");
+  }
+}
+
+fs::path DatasetAccessList::virtual_prefix() const {
+  ssize_t size = H5Pget_virtual_prefix(static_cast<hid_t>(*this), nullptr, 0);
+  if (size < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the size of the virtual dataset prefix!");
+  }
+  std::vector<char> buffer(static_cast<size_t>(size) + 1, '\0');
+  if (H5Pget_virtual_prefix(static_cast<hid_t>(*this), buffer.data(),
+                            buffer.size()) < 0) {
+    error::Singleton::instance().throw_with_stack(
+        "Failure retrieving the virtual dataset prefix!");
+  }
+  return fs::path(std::string(buffer.data()));
+}
+
 #endif
 
 }

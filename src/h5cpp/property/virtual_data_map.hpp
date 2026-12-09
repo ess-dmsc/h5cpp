@@ -85,6 +85,42 @@ class DLL_EXPORT VirtualDataMap {
   //!
   void operator()(const property::DatasetCreationList &dcpl) const;
 
+  //!
+  //! \brief get the view of the virtual dataset
+  //!
+  //! The view contains the selection of the elements of the virtual
+  //! dataset which are mapped from the source dataset.
+  //!
+  const dataspace::View &target_view() const noexcept {
+    return target_view_;
+  }
+
+  //!
+  //! \brief get the path to the source file
+  //!
+  //! ``.`` stands for the file of the virtual dataset.
+  //!
+  const fs::path &source_file() const noexcept {
+    return source_file_;
+  }
+
+  //!
+  //! \brief get the path to the source dataset
+  //!
+  const hdf5::Path &source_dataset() const noexcept {
+    return source_dataset_;
+  }
+
+  //!
+  //! \brief get the view of the source dataset
+  //!
+  //! The view contains the selection of the elements of the source dataset
+  //! which are mapped to the virtual dataset.
+  //!
+  const dataspace::View &source_view() const noexcept {
+    return source_view_;
+  }
+
  private:
   dataspace::View target_view_;
 #ifdef _MSC_VER

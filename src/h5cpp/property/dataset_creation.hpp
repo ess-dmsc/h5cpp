@@ -27,12 +27,14 @@
 #pragma once
 
 #include <iostream>
+#include <map>
 #include <vector>
 #include <h5cpp/property/object_creation.hpp>
 #include <h5cpp/core/filesystem.hpp>
 #include <h5cpp/core/types.hpp>
 #include <h5cpp/datatype/datatype.hpp>
 #include <h5cpp/datatype/type_trait.hpp>
+#include <h5cpp/dataspace/dataspace.hpp>
 #include <h5cpp/core/windows.hpp>
 #include <h5cpp/error/error.hpp>
 
@@ -164,6 +166,9 @@ class DLL_EXPORT ExternalFile {
   off_t offset_ = 0;
   hsize_t size_ = H5F_UNLIMITED;
 };
+
+class VirtualDataMap;
+class VirtualDataMaps;
 
 //!
 //! \brief dataset creation property list
@@ -343,6 +348,75 @@ class DLL_EXPORT DatasetCreationList : public ObjectCreationList {
   //! \throws std::runtime_error in case of a failure
   //!
   std::vector<ExternalFile> externals() const;
+
+#if (defined(_DOXYGEN_) || H5_VERSION_GE(1,10,0))
+  //!
+  //! \brief get the number of mappings of a virtual dataset
+  //! (*since hdf5 1.10.0*)
+  //!
+  //! The number is 0 if the dataset is not virtual.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \sa virtual_maps()
+  //!
+  size_t virtual_count() const;
+
+  //!
+  //! \brief get a mapping of a virtual dataset (*since hdf5 1.10.0*)
+  //!
+  //! The mapping can be applied to another dataset creation list,
+  //! see VirtualDataMap::operator().
+  //!
+  //! HDF5 does not store the extent of a source dataset which is mapped
+  //! as a whole, i.e. with all its elements selected.  For such a mapping
+  //! the source view gets
+  //!
+  //! \li the source extent set with virtual_source_space(), e.g. by
+  //!     node::Dataset::creation_list(), which looks it up in the source
+  //!     dataset,
+  //! \li otherwise a one dimensional dataspace with the number of elements
+  //!     of the virtual view (of one block of an unlimited virtual view),
+  //!     which maps the source elements in the same order.  A mapping of a
+  //!     single element keeps its scalar source dataspace.
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //! \param index index of the mapping
+  //!
+  VirtualDataMap virtual_map(size_t index) const;
+
+  //!
+  //! \brief set the extent of the source dataset of a mapping
+  //! (*since hdf5 1.10.0*)
+  //!
+  //! HDF5 does not store the extent of a source dataset which is mapped as
+  //! a whole.  The dataspace set here is used by virtual_map() as the source
+  //! view of such a mapping.  It does not change the HDF5 property list.
+  //!
+  //! \throws std::runtime_error if the index is out of range
+  //! \param index index of the mapping
+  //! \param space dataspace of the source dataset
+  //! \sa node::Dataset::creation_list()
+  //!
+  void virtual_source_space(size_t index, const dataspace::Dataspace &space);
+
+  //!
+  //! \brief get all mappings of a virtual dataset (*since hdf5 1.10.0*)
+  //!
+  //! \throws std::runtime_error in case of a failure
+  //!
+  VirtualDataMaps virtual_maps() const;
+
+ private:
+  //! known extents of source datasets mapped as a whole
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4251)
+#endif
+  std::map<size_t, dataspace::Dataspace> virtual_source_spaces_;
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
+#endif
 };
 
 template<typename T>

@@ -30,6 +30,7 @@ Welcome the users guide of the *h5cpp* HDF5 C++ wrapper.
    dataspace
    groups
    attributes
+   datatype_enum
 
 .. toctree::
    :maxdepth: 1
