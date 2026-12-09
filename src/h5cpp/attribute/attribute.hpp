@@ -199,6 +199,25 @@ class DLL_EXPORT Attribute
     template<typename T>
     void read(T &data) const;
 
+    //!
+    //! \brief read the attribute into a new instance of T
+    //!
+    //! The instance is created for the size of the attribute by
+    //! dataspace::allocate(), e.g. a std::vector with the number of
+    //! elements of the attribute, and returned
+    //!
+    //! \code
+    //! auto version = attribute.read<std::string>();
+    //! auto values = attribute.read<std::vector<double>>();
+    //! \endcode
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \tparam T type of the destination object
+    //! \return instance of T with the data
+    //!
+    template<typename T>
+    T read() const;
+
     template<typename T>
     void read(T &data,const datatype::Datatype &mem_type) const;
 
@@ -391,6 +410,14 @@ void Attribute::write(const T &data) const
     hdf5::datatype::DatatypeHolder mem_type_holder;
     write(data,mem_type_holder.get<T>());
   }
+}
+
+template<typename T>
+T Attribute::read() const
+{
+  T data = dataspace::allocate<T>(dataspace());
+  read(data);
+  return data;
 }
 
 template<typename T>

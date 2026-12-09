@@ -75,11 +75,38 @@ To read and write an entire dataset use the :cpp:func:`read` and
 
     dataset_t dset = group["temperatures"];
 
-    std::vector<double> temperatures;
+    // the buffer has to provide memory for all elements of the dataset
+    std::vector<double> temperatures(dset.dataspace().size());
     dset.read(temperatures);
 
     //or for writing
     dset.write(temperatures)
+
+The data can also be read into a new instance, which is created for the size
+of the dataset and returned. This is convenient for occasional reading, while
+reading into an existing buffer avoids the allocation, e.g. for repeated
+reading of data of the same size
+
+.. code-block:: cpp
+
+    auto temperatures = dset.read<std::vector<double>>();
+    auto first_values = dset.read<std::vector<double>>(
+                            hdf5::dataspace::Hyperslab{{0}, {10}});
+    dataset_t count = group["count"];
+    int number = count.read<int>();           // a scalar dataset
+
+New instances are created by the :cpp:func:`allocate` function of the
+dataspace trait of the type, e.g. a ``std::vector`` gets the number of
+selected elements. Types without it, e.g. scalar types, are default
+constructed. A user defined type which has to be sized for the data can
+provide this function in its dataspace trait
+
+.. code-block:: cpp
+
+    static MyType allocate(const hdf5::dataspace::Dataspace &space)
+    {
+      return MyType(space.selection.size());
+    }
 
 
 
