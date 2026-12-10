@@ -1,5 +1,6 @@
 var namespacehdf5_1_1datatype =
 [
+    [ "detail", "namespacehdf5_1_1datatype_1_1detail.html", "namespacehdf5_1_1datatype_1_1detail" ],
     [ "Array", "classhdf5_1_1datatype_1_1Array.html", "classhdf5_1_1datatype_1_1Array" ],
     [ "Compound", "classhdf5_1_1datatype_1_1Compound.html", "classhdf5_1_1datatype_1_1Compound" ],
     [ "Datatype", "classhdf5_1_1datatype_1_1Datatype.html", "classhdf5_1_1datatype_1_1Datatype" ],
@@ -75,5 +76,6 @@ var namespacehdf5_1_1datatype =
     [ "operator<<", "namespacehdf5_1_1datatype.html#a53634c42187453717618fb50feb67ac3", null ],
     [ "operator<<", "namespacehdf5_1_1datatype.html#a99805e897b4468d58dd5c5abe97481aa", null ],
     [ "operator==", "namespacehdf5_1_1datatype.html#a27d43941f30d005005836d9d1291c665", null ],
+    [ "size", "namespacehdf5_1_1datatype.html#a1c56429c947b86d5507a0b6634648ada", null ],
     [ "kVariable", "namespacehdf5_1_1datatype.html#a8d98ac233c5b2bb4a51151208df1cd90", null ]
 ];

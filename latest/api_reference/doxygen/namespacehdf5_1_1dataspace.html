@@ -92,6 +92,7 @@ $(document).ready(function(){initNavTree('namespacehdf5_1_1dataspace.html',''); 
 
 <div class="header">
   <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
@@ -100,6 +101,11 @@ $(document).ready(function(){initNavTree('namespacehdf5_1_1dataspace.html',''); 
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespacehdf5_1_1dataspace_1_1detail" id="r_namespacehdf5_1_1dataspace_1_1detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1dataspace_1_1detail.html">detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1dataspace_1_1Dataspace.html">Dataspace</a></td></tr>
@@ -211,6 +217,10 @@ Functions</h2></td></tr>
 <tr class="memitem:ad46e58683ccdf655b75edcd2f7ffbdf6" id="r_ad46e58683ccdf655b75edcd2f7ffbdf6"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:ad46e58683ccdf655b75edcd2f7ffbdf6"><td class="memTemplItemLeft" align="right" valign="top">const void *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1dataspace.html#ad46e58683ccdf655b75edcd2f7ffbdf6">cptr</a> (const T &amp;value)</td></tr>
 <tr class="separator:ad46e58683ccdf655b75edcd2f7ffbdf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a8b6cbaab521333a16186155d39f90f" id="r_a0a8b6cbaab521333a16186155d39f90f"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a0a8b6cbaab521333a16186155d39f90f"><td class="memTemplItemLeft" align="right" valign="top">size_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1dataspace.html#a0a8b6cbaab521333a16186155d39f90f">size</a> (const T &amp;value)</td></tr>
+<tr class="memdesc:a0a8b6cbaab521333a16186155d39f90f"><td class="mdescLeft">&#160;</td><td class="mdescRight">number of elements of an instance of T  <br /></td></tr>
+<tr class="separator:a0a8b6cbaab521333a16186155d39f90f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Typedef Documentation</h2>
 <a id="a342c8cab63f884e78dc97f56999f64dd" name="a342c8cab63f884e78dc97f56999f64dd"></a>
@@ -664,13 +674,47 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a0a8b6cbaab521333a16186155d39f90f" name="a0a8b6cbaab521333a16186155d39f90f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a8b6cbaab521333a16186155d39f90f">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t hdf5::dataspace::size </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The <a class="el" href="namespacehdf5_1_1dataspace.html#a0a8b6cbaab521333a16186155d39f90f" title="number of elements of an instance of T">size()</a> function of the dataspace trait of T is used if the trait provides it, otherwise the size of the dataspace created for the instance, e.g. for user defined traits without <a class="el" href="namespacehdf5_1_1dataspace.html#a0a8b6cbaab521333a16186155d39f90f" title="number of elements of an instance of T">size()</a>.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>type of the instance </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>instance of T </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>number of elements </dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1dataspace.html">dataspace</a></li>
-    <li class="footer">Generated on Thu Dec 10 2026 11:14:23 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Thu Dec 10 2026 11:20:58 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

@@ -1,5 +1,6 @@
 var namespacehdf5_1_1dataspace =
 [
+    [ "detail", "namespacehdf5_1_1dataspace_1_1detail.html", "namespacehdf5_1_1dataspace_1_1detail" ],
     [ "Dataspace", "classhdf5_1_1dataspace_1_1Dataspace.html", "classhdf5_1_1dataspace_1_1Dataspace" ],
     [ "DataspaceHolder", "classhdf5_1_1dataspace_1_1DataspaceHolder.html", "classhdf5_1_1dataspace_1_1DataspaceHolder" ],
     [ "DataspacePool", "classhdf5_1_1dataspace_1_1DataspacePool.html", "classhdf5_1_1dataspace_1_1DataspacePool" ],
@@ -48,5 +49,6 @@ var namespacehdf5_1_1dataspace =
     [ "operator|", "namespacehdf5_1_1dataspace.html#a88c4e4e090e7e777d24c95030b5ef0a5", null ],
     [ "operator||", "namespacehdf5_1_1dataspace.html#a20fb3487bf4c980d57323d191c0daa12", null ],
     [ "operator||", "namespacehdf5_1_1dataspace.html#aca79ce7fda5310b8a131598deb077501", null ],
-    [ "ptr", "namespacehdf5_1_1dataspace.html#a2b9d3df352a67acddf95f6e61568a53f", null ]
+    [ "ptr", "namespacehdf5_1_1dataspace.html#a2b9d3df352a67acddf95f6e61568a53f", null ],
+    [ "size", "namespacehdf5_1_1dataspace.html#a0a8b6cbaab521333a16186155d39f90f", null ]
 ];

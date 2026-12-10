@@ -33,6 +33,10 @@ var hierarchy =
       [ "hdf5::file::PosixDriver", "classhdf5_1_1file_1_1PosixDriver.html", null ]
     ] ],
     [ "hdf5::property::ExternalFile", "classhdf5_1_1property_1_1ExternalFile.html", null ],
+    [ "std::false_type", null, [
+      [ "hdf5::dataspace::detail::HasTraitSize< T, typename >", "structhdf5_1_1dataspace_1_1detail_1_1HasTraitSize.html", null ],
+      [ "hdf5::datatype::detail::HasTraitSize< T, typename >", "structhdf5_1_1datatype_1_1detail_1_1HasTraitSize.html", null ]
+    ] ],
     [ "hdf5::file::File", "classhdf5_1_1file_1_1File.html", null ],
     [ "hdf5::filter::Filter", "classhdf5_1_1filter_1_1Filter.html", [
       [ "hdf5::filter::Deflate", "classhdf5_1_1filter_1_1Deflate.html", null ],
@@ -105,6 +109,10 @@ var hierarchy =
     ] ],
     [ "hdf5::dataspace::SelectionManager", "classhdf5_1_1dataspace_1_1SelectionManager.html", null ],
     [ "hdf5::error::Singleton", "classhdf5_1_1error_1_1Singleton.html", null ],
+    [ "std::true_type", null, [
+      [ "hdf5::dataspace::detail::HasTraitSize< T, std::void_t< decltype(TypeTrait< T >::size(std::declval< const T & >()))> >", "structhdf5_1_1dataspace_1_1detail_1_1HasTraitSize_3_01T_00_01std_1_1void__t_3_01decltype_07TypeT394ac5365b0dcca55482f45f92f5c357.html", null ],
+      [ "hdf5::datatype::detail::HasTraitSize< T, std::void_t< decltype(TypeTrait< typename std::remove_const< T >::type >::size(std::declval< const T & >()))> >", "structhdf5_1_1datatype_1_1detail_1_1HasTraitSize_3_01T_00_01std_1_1void__t_3_01decltype_07TypeTr5e58d0ccef4fc569b971c3a4dd8e3160.html", null ]
+    ] ],
     [ "hdf5::dataspace::TypeTrait< T >", "classhdf5_1_1dataspace_1_1TypeTrait.html", null ],
     [ "hdf5::datatype::TypeTrait< T >", "classhdf5_1_1datatype_1_1TypeTrait.html", null ],
     [ "hdf5::dataspace::TypeTrait< ArrayAdapter< T > >", "classhdf5_1_1dataspace_1_1TypeTrait_3_01ArrayAdapter_3_01T_01_4_01_4.html", null ],

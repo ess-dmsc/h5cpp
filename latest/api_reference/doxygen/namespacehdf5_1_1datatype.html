@@ -92,6 +92,7 @@ $(document).ready(function(){initNavTree('namespacehdf5_1_1datatype.html',''); i
 
 <div class="header">
   <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a> &#124;
@@ -100,6 +101,11 @@ $(document).ready(function(){initNavTree('namespacehdf5_1_1datatype.html',''); i
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespacehdf5_1_1datatype_1_1detail" id="r_namespacehdf5_1_1datatype_1_1detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1datatype_1_1detail.html">detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhdf5_1_1datatype_1_1Array.html">Array</a></td></tr>
@@ -265,6 +271,10 @@ Functions</h2></td></tr>
 <tr class="memitem:a3eacfefa06fdb7e4cb52a355dd46b186"><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classhdf5_1_1datatype_1_1Datatype.html">Datatype</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1datatype.html#a3eacfefa06fdb7e4cb52a355dd46b186">get</a> (const T &amp;v=T{})</td></tr>
 <tr class="memdesc:a3eacfefa06fdb7e4cb52a355dd46b186"><td class="mdescLeft">&#160;</td><td class="mdescRight">factory function for getting reference of data types  <br /></td></tr>
 <tr class="separator:a3eacfefa06fdb7e4cb52a355dd46b186"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c56429c947b86d5507a0b6634648ada" id="r_a1c56429c947b86d5507a0b6634648ada"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a1c56429c947b86d5507a0b6634648ada"><td class="memTemplItemLeft" align="right" valign="top">size_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1datatype.html#a1c56429c947b86d5507a0b6634648ada">size</a> (const T &amp;v=T{})</td></tr>
+<tr class="memdesc:a1c56429c947b86d5507a0b6634648ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">size of one element of an instance of T in memory in bytes  <br /></td></tr>
+<tr class="separator:a1c56429c947b86d5507a0b6634648ada"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d250dfa9eeb38c09cb9ba35c77517b3" id="r_a8d250dfa9eeb38c09cb9ba35c77517b3"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1datatype.html#a8d250dfa9eeb38c09cb9ba35c77517b3">operator&lt;&lt;</a> (std::ostream &amp;stream, const <a class="el" href="namespacehdf5_1_1datatype.html#a4c74b0548acbc22905a58f45e733fda7">Class</a> &amp;c)</td></tr>
 <tr class="memdesc:a8d250dfa9eeb38c09cb9ba35c77517b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">stream output operator for the Class enumeration  <br /></td></tr>
 <tr class="separator:a8d250dfa9eeb38c09cb9ba35c77517b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -991,6 +1001,40 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a1c56429c947b86d5507a0b6634648ada" name="a1c56429c947b86d5507a0b6634648ada"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c56429c947b86d5507a0b6634648ada">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t hdf5::datatype::size </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>v</em> = <code>T{}</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The <a class="el" href="namespacehdf5_1_1datatype.html#a1c56429c947b86d5507a0b6634648ada" title="size of one element of an instance of T in memory in bytes">size()</a> function of the data type trait of T is used if the trait provides it, otherwise the size of the data type created for the instance. Together with <a class="el" href="namespacehdf5_1_1dataspace.html#a0a8b6cbaab521333a16186155d39f90f" title="number of elements of an instance of T">dataspace::size()</a> it gives the size of the memory buffer of the instance, e.g. for Dataset::read_chunk().</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>type of the instance </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>instance of T </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>element size in bytes </dd></dl>
+
+</div>
+</div>
 <h2 class="groupheader">Variable Documentation</h2>
 <a id="a8d98ac233c5b2bb4a51151208df1cd90" name="a8d98ac233c5b2bb4a51151208df1cd90"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8d98ac233c5b2bb4a51151208df1cd90">&#9670;&#160;</a></span>kVariable</h2>
@@ -1012,7 +1056,7 @@ template&lt;typename T &gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1datatype.html">datatype</a></li>
-    <li class="footer">Generated on Thu Dec 10 2026 11:14:23 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Thu Dec 10 2026 11:20:58 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

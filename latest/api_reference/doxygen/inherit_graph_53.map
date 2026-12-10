@@ -1,5 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,144,31"/>
-<area shape="rect" id="Node000001" href="$classhdf5_1_1error_1_1H5CError.html" title="runtime exception containing an HDF5 error H5CError" alt="" coords="192,5,348,31"/>
-<area shape="poly" id="edge48_Node000000_Node000001" title=" " alt="" coords="158,15,192,15,192,21,158,21"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,45,124,70"/>
+<area shape="rect" id="Node000001" href="$structhdf5_1_1dataspace_1_1detail_1_1HasTraitSize.html" title="true if the dataspace trait of T provides size()" alt="" coords="172,5,395,45"/>
+<area shape="poly" id="edge48_Node000000_Node000001" title=" " alt="" coords="138,44,172,39,172,44,138,49"/>
+<area shape="rect" id="Node000002" href="$structhdf5_1_1datatype_1_1detail_1_1HasTraitSize.html" title="true if the data type trait of T provides size()" alt="" coords="172,69,395,109"/>
+<area shape="poly" id="edge49_Node000000_Node000002" title=" " alt="" coords="138,65,172,70,172,76,138,71"/>
 </map>

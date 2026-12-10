@@ -1,0 +1,5 @@
+<map id="hdf5::datatype::detail::HasTraitSize&lt; T, std::void_t&lt; decltype(TypeTrait&lt; typename std::remove_const&lt; T &gt;::type &gt;::size(std::declval&lt; const T &amp; &gt;()))&gt; &gt;" name="hdf5::datatype::detail::HasTraitSize&lt; T, std::void_t&lt; decltype(TypeTrait&lt; typename std::remove_const&lt; T &gt;::type &gt;::size(std::declval&lt; const T &amp; &gt;()))&gt; &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,79,232,177"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="63,5,175,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,44,121,78,116,78,116,44"/>
+</map>

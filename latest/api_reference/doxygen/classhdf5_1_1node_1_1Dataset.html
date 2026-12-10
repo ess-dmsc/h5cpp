@@ -1429,10 +1429,10 @@ template&lt;typename T &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Read a chunk from a dataset to an instance of T.</p>
+<p>Read a chunk from a dataset to an instance of T. The size of the memory buffer of the instance, see <a class="el" href="namespacehdf5_1_1dataspace.html#a0a8b6cbaab521333a16186155d39f90f" title="number of elements of an instance of T">dataspace::size()</a> and <a class="el" href="namespacehdf5_1_1datatype.html#a1c56429c947b86d5507a0b6634648ada" title="size of one element of an instance of T in memory in bytes">datatype::size()</a>, is checked against the stored size of the chunk, i.e. a chunk which doesn't fit into the buffer is not read.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::runtime_error</td><td>in case of a failure </td></tr>
+    <tr><td class="paramname">std::runtime_error</td><td>in case of a failure, e.g. if the chunk doesn't fit into the buffer </td></tr>
   </table>
   </dd>
 </dl>
@@ -2379,7 +2379,7 @@ template&lt;typename T &gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1node.html">node</a></li><li class="navelem"><a class="el" href="classhdf5_1_1node_1_1Dataset.html">Dataset</a></li>
-    <li class="footer">Generated on Thu Dec 10 2026 11:14:23 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Thu Dec 10 2026 11:20:58 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
