@@ -1,4 +1,29 @@
 var points_8hpp =
 [
-    [ "hdf5::dataspace::Points", "classhdf5_1_1dataspace_1_1Points.html", "classhdf5_1_1dataspace_1_1Points" ]
+    [ "hdf5::dataspace::Points", "classhdf5_1_1dataspace_1_1Points.html", "classhdf5_1_1dataspace_1_1Points" ],
+    [ "operator&", "points_8hpp.html#acdf3d3b512dede34017b020ae7518b95", null ],
+    [ "operator&", "points_8hpp.html#af72b9168df881165ef36428223f5e3c8", null ],
+    [ "operator&", "points_8hpp.html#ac2271b5c36d342ccfe56e680a5973860", null ],
+    [ "operator&", "points_8hpp.html#ab7c546e8a28c1a72e0797254c1a29d97", null ],
+    [ "operator+", "points_8hpp.html#a117cf7124d4f943d48bd496cfdedfc4f", null ],
+    [ "operator+", "points_8hpp.html#ad890350661a5e1fc0037d973473e3dff", null ],
+    [ "operator+", "points_8hpp.html#af50861ec37161b987085e5de5287ec23", null ],
+    [ "operator+", "points_8hpp.html#ae09fdbb56aff0a53d11d108919f6147f", null ],
+    [ "operator+", "points_8hpp.html#a2a0cdd59df3cc1e3ca5039e2797fa27b", null ],
+    [ "operator+", "points_8hpp.html#a0781f1d2630c82ed44002cf0929b522a", null ],
+    [ "operator+", "points_8hpp.html#a596639e0d1d939ba4832eec659beb456", null ],
+    [ "operator+=", "points_8hpp.html#a4f07f1289c072a969b5a9fe1e249f2e1", null ],
+    [ "operator-", "points_8hpp.html#a251c64aa077885b593d557e6ce43ef88", null ],
+    [ "operator-", "points_8hpp.html#aa015686fc26d939bea80b28245fbf2db", null ],
+    [ "operator-", "points_8hpp.html#a474379ee06c480b176165fefacf69a15", null ],
+    [ "operator-", "points_8hpp.html#afe018fe602ea48d83643db7611343ccb", null ],
+    [ "operator^", "points_8hpp.html#a73afbde3d82578c39fec8ed0ff57fc91", null ],
+    [ "operator^", "points_8hpp.html#a8c12c1bdf10216d79d6fc01567509bff", null ],
+    [ "operator^", "points_8hpp.html#a81fbaa41f70e8787b71bbf9e87196299", null ],
+    [ "operator^", "points_8hpp.html#afe5c564e2063284515511661d1e48134", null ],
+    [ "operator|", "points_8hpp.html#a72b41ed761ab41081745200a64d317b4", null ],
+    [ "operator|", "points_8hpp.html#afff71d117c4f1f5f035a7798ebd8f175", null ],
+    [ "operator|", "points_8hpp.html#a6ec6fb3e9aa2e6c03149710a177300fa", null ],
+    [ "operator|", "points_8hpp.html#ab353eae480538cd5da5e546204d9f6ad", null ],
+    [ "operator||", "points_8hpp.html#a109bba3d2caabc6de8a78ab3ed59f28c", null ]
 ];

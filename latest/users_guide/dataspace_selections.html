@@ -67,10 +67,6 @@ individual elements from a dataset.</p></li>
 </ul>
 <p>All selections derive from <a class="reference internal" href="../api_reference/namespace_dataspace.html#_CPPv4N4hdf59dataspace9SelectionE" title="hdf5::dataspace::Selection"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">hdf5::dataspace::Selection</span></code></a>. This
 class basically provides a single method to apply a selection on a dataspace.</p>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
-<p>Currently only hyperslabs are implemented in <em>h5cpp</em>.</p>
-</div>
 <p>Furthermore, selections can be combined by means of operators. This allows
 the assembly of rather complex selections from simple ones. It is important to
 note here that it is currently not possible to mix <code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Points</span></code> and
@@ -230,18 +226,18 @@ both.</p></td>
 </tr>
 <tr class="row-even"><td><p><em>notB</em></p></td>
 <td><p><code class="xref cpp cpp-enumerator docutils literal notranslate"><span class="pre">SelectionOperation::NotB</span></code></p></td>
-<td><p>select elements whcih
-are in the current
+<td><p>select elements which
+are in the previous
 but not in the
-previous selection.</p></td>
+current selection.</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><em>notA</em></p></td>
 <td><p><code class="xref cpp cpp-enumerator docutils literal notranslate"><span class="pre">SelectionOperation::NotA</span></code></p></td>
 <td><p>select elements which
-are in the previous
+are in the current
 but not in the
-current one.</p></td>
+previous one.</p></td>
 <td></td>
 </tr>
 </tbody>
@@ -280,7 +276,12 @@ troubles with resouce leaks.</p>
 <span class="n">dataspace</span><span class="o">::</span><span class="n">Simple</span><span class="w"> </span><span class="n">space</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span>
 
 <span class="k">for</span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">selection</span><span class="o">:</span><span class="w"> </span><span class="n">selections</span><span class="p">)</span>
-<span class="w">    </span><span class="n">selection</span><span class="p">.</span><span class="n">second</span><span class="o">-&gt;</span><span class="n">apply</span><span class="p">(</span><span class="n">space</span><span class="p">,</span><span class="n">selection</span><span class="p">.</span><span class="n">first</span><span class="p">);</span>
+<span class="w">    </span><span class="n">selection</span><span class="p">.</span><span class="n">selection</span><span class="o">-&gt;</span><span class="n">apply</span><span class="p">(</span><span class="n">space</span><span class="p">,</span><span class="n">selection</span><span class="p">.</span><span class="n">operation</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The same list can be created with operators, see <a class="reference internal" href="#selection-operators"><span class="std std-ref">Operators</span></a></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">selections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataspace</span><span class="o">::</span><span class="n">Hyperslab</span><span class="p">({</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},{</span><span class="mi">100</span><span class="p">,</span><span class="mi">100</span><span class="p">})</span><span class="w"> </span><span class="o">|</span>
+<span class="w">                  </span><span class="n">dataspace</span><span class="o">::</span><span class="n">Hyperslab</span><span class="p">({</span><span class="mi">200</span><span class="p">,</span><span class="mi">129</span><span class="p">},{</span><span class="mi">100</span><span class="p">,</span><span class="mi">100</span><span class="p">});</span>
 </pre></div>
 </div>
 </section>
@@ -339,18 +340,75 @@ selected elements can be controlled by <em>selection operations</em> which
 are determined by the <code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">SelectionOperation</span></code> enumerations.</p>
 </section>
 <section id="operators">
-<h3>Operators<a class="headerlink" href="#operators" title="Link to this heading">¶</a></h3>
-<p>Selections can be applied directly to a dataspace using operators. In this
-case we have to distinguish two cases</p>
-<ul class="simple">
-<li><p><em>modifying</em> operations where an existing dataspace is modified</p></li>
-<li><p>and <em>constructing</em> operations which create a new dataspace.</p></li>
-</ul>
-<p>Copying usage of operators</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Dataspace</span><span class="o">::</span><span class="n">Simple</span><span class="w"> </span><span class="n">orig_space</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span>
+<span id="selection-operators"></span><h3>Operators<a class="headerlink" href="#operators" title="Link to this heading">¶</a></h3>
+<p>Hyperslabs and point selections can be combined by operators into a
+<code class="xref cpp cpp-type docutils literal notranslate"><span class="pre">SelectionList</span></code>, and selections can be applied to a copy of a
+dataspace with the <code class="docutils literal notranslate"><span class="pre">||</span></code> operator.</p>
+<p>Hyperslabs are combined with</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>operator</p></th>
+<th class="head"><p>operation</p></th>
+<th class="head"><p>selected elements</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">|</span> <span class="pre">b</span></code></p></td>
+<td><p><code class="xref cpp cpp-enumerator docutils literal notranslate"><span class="pre">SelectionOperation::Or</span></code></p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">a</span></code> or in <code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&amp;</span> <span class="pre">b</span></code></p></td>
+<td><p><code class="xref cpp cpp-enumerator docutils literal notranslate"><span class="pre">SelectionOperation::And</span></code></p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">a</span></code> and in <code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">^</span> <span class="pre">b</span></code></p></td>
+<td><p><code class="xref cpp cpp-enumerator docutils literal notranslate"><span class="pre">SelectionOperation::XOr</span></code></p></td>
+<td><p>in either <code class="docutils literal notranslate"><span class="pre">a</span></code> or <code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">-</span> <span class="pre">b</span></code></p></td>
+<td><p><code class="xref cpp cpp-enumerator docutils literal notranslate"><span class="pre">SelectionOperation::NotB</span></code></p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">a</span></code> but not in <code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>and point selections with <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">b</span></code>, which appends the points of <code class="docutils literal notranslate"><span class="pre">b</span></code> to the
+points of <code class="docutils literal notranslate"><span class="pre">a</span></code> (<code class="xref cpp cpp-enumerator docutils literal notranslate"><span class="pre">SelectionOperation::Append</span></code>). Hyperslabs
+and point selections cannot be combined: the operators mixing them are
+deleted, and adding a selection of the other kind to a list throws a
+<code class="docutils literal notranslate"><span class="pre">std::runtime_error</span></code>.</p>
+<p>The first selection of a list replaces the selection of the dataspace
+(<code class="xref cpp cpp-enumerator docutils literal notranslate"><span class="pre">SelectionOperation::Set</span></code>), the further selections are
+combined with the result <em>from left to right</em>. Further selections are thus
+added on the right side, e.g.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">hdf5</span><span class="o">::</span><span class="nn">dataspace</span><span class="p">;</span>
 
-<span class="n">function</span><span class="p">(</span><span class="n">orig_space</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Hyperslab</span><span class="p">{{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},{</span><span class="mi">100</span><span class="p">,</span><span class="mi">23</span><span class="p">}}</span>
-<span class="w">                    </span><span class="o">|</span><span class="w"> </span><span class="n">Hyperslab</span><span class="p">{{</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">},{</span><span class="mi">300</span><span class="p">,</span><span class="mi">342</span><span class="p">}});</span>
+<span class="n">Hyperslab</span><span class="w"> </span><span class="n">a</span><span class="p">{{</span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">6</span><span class="p">}};</span><span class="w">   </span><span class="c1">// elements 0..5</span>
+<span class="n">Hyperslab</span><span class="w"> </span><span class="n">b</span><span class="p">{{</span><span class="mi">4</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">6</span><span class="p">}};</span><span class="w">   </span><span class="c1">// elements 4..9</span>
+<span class="n">Hyperslab</span><span class="w"> </span><span class="n">c</span><span class="p">{{</span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">}};</span><span class="w">   </span><span class="c1">// elements 2..4</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">selections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w">            </span><span class="c1">// elements 0, 1 and 5..9</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Coordinates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hsize_t</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Points</span><span class="p">(</span><span class="n">Coordinates</span><span class="p">{{</span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">}})</span><span class="w"> </span><span class="o">+</span>
+<span class="w">              </span><span class="n">Points</span><span class="p">(</span><span class="n">Coordinates</span><span class="p">{{</span><span class="mi">7</span><span class="p">}});</span><span class="w">           </span><span class="c1">// elements 1, 3, 7</span>
+</pre></div>
+</div>
+<p>As C++ evaluates <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">|</span> <span class="pre">b</span> <span class="pre">-</span> <span class="pre">c</span></code> as <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">|</span> <span class="pre">(b</span> <span class="pre">-</span> <span class="pre">c)</span></code>, which cannot be expressed
+by operations applied from left to right, such expressions do not compile and
+parentheses are required.</p>
+<p>The operators return a new selection list and don’t change a selection list
+on their left side. The compound assignment operators <code class="docutils literal notranslate"><span class="pre">|=</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;=</span></code>, <code class="docutils literal notranslate"><span class="pre">^=</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-=</span></code> and <code class="docutils literal notranslate"><span class="pre">+=</span></code> add a selection to a list.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SelectionList</span><span class="w"> </span><span class="n">selections</span><span class="p">;</span>
+<span class="n">selections</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">          </span><span class="c1">// the first selection: Set</span>
+<span class="n">selections</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w">          </span><span class="c1">// elements 0, 1 and 5</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">||</span></code> operator creates a copy of a dataspace with a hyperslab, a point
+selection or a selection list applied, which can be used for reading or
+writing</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">file_space</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataset</span><span class="p">.</span><span class="n">dataspace</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="n">dataset</span><span class="p">.</span><span class="n">read</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">datatype</span><span class="o">::</span><span class="n">create</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(),</span>
+<span class="w">             </span><span class="n">Simple</span><span class="p">({</span><span class="n">file_space</span><span class="p">.</span><span class="n">selection</span><span class="p">.</span><span class="n">size</span><span class="p">()}),</span><span class="w"> </span><span class="n">file_space</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
@@ -443,10 +501,10 @@ case we have to distinguish two cases</p>
         <li class="nav-item nav-item-this"><a href="">Working with selections</a></li> 
       </ul>
     </div>
-<li>generated on 2026-12-10 11:18:29 from master (569b21e)</li>
+<li>generated on 2026-12-10 13:45:37 from master (0a6f5ed)</li>
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-10 11:18:29 from master (569b21e).
+    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-10 13:45:37 from master (0a6f5ed).
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
 
