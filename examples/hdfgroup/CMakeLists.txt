@@ -30,6 +30,23 @@ set(H5EX_EXAMPLES
   h5ex_g_phase
   h5ex_g_traverse
   h5ex_g_visit
+  # datatypes (H5T)
+  h5ex_t_array
+  h5ex_t_arrayatt
+  h5ex_t_cmpd
+  h5ex_t_cmpdatt
+  h5ex_t_enum
+  h5ex_t_enumatt
+  h5ex_t_float
+  h5ex_t_floatatt
+  h5ex_t_int
+  h5ex_t_intatt
+  h5ex_t_string
+  h5ex_t_stringatt
+  h5ex_t_vlen
+  h5ex_t_vlenatt
+  h5ex_t_vlstring
+  h5ex_t_vlstringatt
   )
 
 foreach(example ${H5EX_EXAMPLES})

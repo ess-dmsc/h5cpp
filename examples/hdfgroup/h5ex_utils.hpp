@@ -152,4 +152,38 @@ inline std::string type_name(hdf5::node::NodeType type) {
   return "Unknown";
 }
 
+//! a null dataspace, i.e. a dataspace without elements, as the C examples
+//! use for the datasets which only hold attributes.  h5cpp has no class for
+//! null dataspaces yet, so the dataspace is created with the C function.
+inline hdf5::dataspace::Dataspace null_dataspace() {
+  return hdf5::dataspace::Dataspace(hdf5::ObjectHandle(H5Screate(H5S_NULL)));
+}
+
+//! print a matrix of floating point numbers, e.g. " [ 0.0000 1.0000]"
+inline void print_fixed(const Matrix<double> &data, size_t dim1,
+                        int precision = 4) {
+  std::ios::fmtflags flags = std::cout.flags();
+  std::streamsize old = std::cout.precision();
+  std::cout << std::fixed << std::setprecision(precision);
+  print(data, dim1, precision + 2);
+  std::cout.flags(flags);
+  std::cout.precision(old);
+}
+
+//! reclaim the memory which the HDF5 library allocated for variable-length
+//! data when reading, e.g. the strings of the fields of compound types.
+//! h5cpp reclaims the memory of variable-length strings and arrays itself,
+//! but not for user defined compound types, so the C function is called.
+template <typename T>
+void reclaim(const hdf5::datatype::Datatype &type,
+             const hdf5::dataspace::Dataspace &space, std::vector<T> &data) {
+#if H5_VERSION_GE(1, 12, 0)
+  H5Treclaim(static_cast<hid_t>(type), static_cast<hid_t>(space),
+             H5P_DEFAULT, data.data());
+#else
+  H5Dvlen_reclaim(static_cast<hid_t>(type), static_cast<hid_t>(space),
+                  H5P_DEFAULT, data.data());
+#endif
+}
+
 }  // namespace h5ex
