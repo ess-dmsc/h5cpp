@@ -126,7 +126,7 @@ const Class kStringCreate = Class(ObjectHandle(H5P_STRING_CREATE,
 #endif
 
 std::ostream &operator<<(std::ostream &stream, const Class &c) {
-  return stream << "AttributeClass(" << c.name() << ")";
+  return stream << "PropertyClass(" << c.name() << ")";
 }
 
 } // namespace property_list

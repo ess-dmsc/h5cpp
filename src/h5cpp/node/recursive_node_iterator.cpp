@@ -77,7 +77,7 @@ RecursiveNodeIterator &RecursiveNodeIterator::operator++()
   if(current_iterator_->type()==Type::Group)
   {
     Group new_top(*current_iterator_);
-    if(new_top.nodes.size())
+    if(new_top.nodes.size() && !is_ancestor(new_top))
     {
       *this =  RecursiveNodeIterator(new_top,*this);
       return *this;
@@ -92,6 +92,14 @@ RecursiveNodeIterator &RecursiveNodeIterator::operator++()
   }
 
   return *this;
+}
+
+bool RecursiveNodeIterator::is_ancestor(const Group &group) const
+{
+  ObjectId id = group.id();
+  if(current_group_.id() == id)
+    return true;
+  return parent_iterator_ ? parent_iterator_->is_ancestor(group) : false;
 }
 
 RecursiveNodeIterator RecursiveNodeIterator::operator++(int)

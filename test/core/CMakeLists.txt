@@ -17,6 +17,7 @@ set(test_sources
     object_id_test.cpp
     iterator_test.cpp
     path_test.cpp
+    utilities_test.cpp
     version_test.cpp)
 
 add_executable(core_test ${test_sources})

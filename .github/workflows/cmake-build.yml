@@ -92,9 +92,17 @@ jobs:
         run: |
           cd build
           ctest --extra-verbose --no-tests=error
-  windows-2022:
+  windows:
     strategy:
+      fail-fast: false
       matrix:
+        os: [
+          "windows-2025"
+        ]
+        include:
+          # MSVC 19.5 (#711)
+          - os: "windows-2025"
+            profile: "vs2026"
         shared: [
           "shared",
           "static"
@@ -103,7 +111,7 @@ jobs:
           "boost",
           "stdfs"
         ]
-    runs-on: windows-2022
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Add MSVC to PATH
@@ -117,7 +125,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --upgrade conan
-          CONAN_ARGS="--profile .github/workflows/conan/profiles/vs2025 \
+          CONAN_ARGS="--profile .github/workflows/conan/profiles/${{ matrix.profile }} \
             -o with_boost=${H5CPP_WITH_BOOST} \
             -o shared=${H5CPP_SHARED} \
             -o *:shared=${H5CPP_SHARED}"
@@ -129,13 +137,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.conan/data
-          key: conan-vs2025-${{ hashfiles('base.lock') }}-${{ hashFiles('conan.lock') }}
+          key: conan-${{ matrix.profile }}-${{ hashfiles('base.lock') }}-${{ hashFiles('conan.lock') }}
           restore-keys: |
-            conan-vs-2025-${{ hashfiles('base.lock') }}
-            conan-vs-2025
+            conan-${{ matrix.profile }}-${{ hashfiles('base.lock') }}
+            conan-${{ matrix.profile }}
       - name: Install conan dependencies
         run: |
-          CONAN_ARGS="--profile .github/workflows/conan/profiles/vs2025 \
+          CONAN_ARGS="--profile .github/workflows/conan/profiles/${{ matrix.profile }} \
             -o with_boost=${H5CPP_WITH_BOOST} \
             -o shared=${H5CPP_SHARED} \
             -o *:shared=${H5CPP_SHARED}"
@@ -148,7 +156,7 @@ jobs:
             --generator VirtualRunEnv
       - name: Build with cmake
         run: |
-          CONAN_ARGS="--profile .github/workflows/conan/profiles/vs2025 \
+          CONAN_ARGS="--profile .github/workflows/conan/profiles/${{ matrix.profile }} \
             -o with_boost=${H5CPP_WITH_BOOST} \
             -o shared=${H5CPP_SHARED} \
             -o *:shared=${H5CPP_SHARED}"

@@ -25,6 +25,7 @@
 //
 #pragma once
 
+#include <cstdint>
 #include <limits>
 #include <type_traits>
 #include <utility>
@@ -82,10 +83,10 @@ TType signed2unsigned(SType &&source_value) {
   // provide compile time errors if types are not appropriate
   static_assert(std::is_integral<stripped_source_t>::value &&
                 std::is_signed<stripped_source_t>::value,
-                "source type must be an unsigned integral type");
+                "source type must be a signed integral type");
   static_assert(std::is_integral<stripped_target_t>::value && 
                 std::is_unsigned<stripped_target_t>::value, 
-                "target type must be a signed integral type");
+                "target type must be an unsigned integral type");
 
   using target_limits = std::numeric_limits<stripped_target_t>;
   if(source_value < 0) { 
@@ -96,7 +97,10 @@ TType signed2unsigned(SType &&source_value) {
 #pragma clang diagnostic ignored "-Wsign-compare"
 #pragma clang diagnostic ignored "-Wsign-conversion"
 #endif
-  if(static_cast<stripped_target_t>(source_value) <= (target_limits::max)()) {
+  // the source value is not negative, i.e. it can be compared in the widest
+  // unsigned type without being truncated to the target type
+  if(static_cast<std::uintmax_t>(source_value) <=
+     static_cast<std::uintmax_t>((target_limits::max)())) {
 	  return static_cast<stripped_target_t>(std::forward<SType>(source_value));
 #ifdef __clang__
 #pragma clang diagnostic pop

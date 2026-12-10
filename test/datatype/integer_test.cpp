@@ -265,3 +265,9 @@ TEMPLATE_TEST_CASE("unsigned integer properties with cref",
     }
   }
 }
+
+TEST_CASE("integer order errors") {
+  REQUIRE_NOTHROW(datatype::Integer(datatype::create<int>()).order());
+  datatype::Integer t;
+  REQUIRE_THROWS_AS(t.order(), std::runtime_error);
+}

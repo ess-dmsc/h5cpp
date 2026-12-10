@@ -96,8 +96,8 @@ void Integer::offset(size_t offset) const {
 }
 
 Order Integer::order() const {
-  htri_t ret = H5Tget_order(static_cast<hid_t>(*this));
-  if (ret > 4) {
+  H5T_order_t ret = H5Tget_order(static_cast<hid_t>(*this));
+  if (ret < 0) {
     error::Singleton::instance().throw_with_stack("Could not retrieve datatype order");
   }
   return static_cast<Order>(ret);

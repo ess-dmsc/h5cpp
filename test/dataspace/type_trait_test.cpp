@@ -33,6 +33,11 @@
 #endif
 #include <h5cpp/dataspace/type_trait.hpp>
 #include <h5cpp/contrib/stl/vector.hpp>
+#include <h5cpp/contrib/stl/array.hpp>
+#include <h5cpp/contrib/stl/string.hpp>
+#include <h5cpp/dataspace/simple.hpp>
+#include <array>
+#include <string>
 
 using namespace hdf5;
 
@@ -54,4 +59,41 @@ SCENARIO("testing the type trait for dataspaces") {
     REQUIRE(space.type() == dataspace::Type::Scalar);
     REQUIRE(space.size() == 1l);
   }
+}
+
+namespace {
+
+//! a type with a dataspace trait without size(), like older user traits
+struct Pair {
+  int first;
+  int second;
+};
+
+} // namespace
+
+namespace hdf5 {
+namespace dataspace {
+
+template<>
+class TypeTrait<Pair> {
+ public:
+  using DataspaceType = Simple;
+  static DataspaceType create(const Pair &) {
+    return Simple(hdf5::Dimensions{2});
+  }
+  static void *ptr(Pair &value) { return &value.first; }
+  static const void *cptr(const Pair &value) { return &value.first; }
+};
+
+} // namespace dataspace
+} // namespace hdf5
+
+SCENARIO("number of elements of the dataspace type traits") {
+  REQUIRE(dataspace::size(10) == 1ul);
+  REQUIRE(dataspace::size(std::string("text")) == 1ul);
+  REQUIRE(dataspace::size(std::vector<double>(20)) == 20ul);
+  REQUIRE(dataspace::size(std::vector<int>()) == 0ul);
+  REQUIRE(dataspace::size(std::array<short, 7>()) == 7ul);
+  // traits without size() use the size of the created dataspace
+  REQUIRE(dataspace::size(Pair{1, 2}) == 2ul);
 }

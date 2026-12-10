@@ -4,3 +4,6 @@ h5cpp = dependency('h5cpp')
 
 executable('basic_files', 'basic_files.cpp',
             dependencies: [h5cpp])
+
+executable('enum_io', 'enum_io.cpp',
+            dependencies: [h5cpp])
