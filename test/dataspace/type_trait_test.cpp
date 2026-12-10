@@ -95,5 +95,8 @@ SCENARIO("number of elements of the dataspace type traits") {
   REQUIRE(dataspace::size(std::vector<int>()) == 0ul);
   REQUIRE(dataspace::size(std::array<short, 7>()) == 7ul);
   // traits without size() use the size of the created dataspace
-  REQUIRE(dataspace::size(Pair{1, 2}) == 2ul);
+  Pair pair{1, 2};
+  REQUIRE(dataspace::size(pair) == 2ul);
+  REQUIRE(dataspace::ptr(pair) == static_cast<void *>(&pair.first));
+  REQUIRE(dataspace::cptr(pair) == static_cast<const void *>(&pair.first));
 }
