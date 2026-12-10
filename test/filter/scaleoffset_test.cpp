@@ -91,3 +91,40 @@ SCENARIO("ScalaOffset filter tests") {
     }
   }
 }
+
+SCENARIO("reading the scale-offset filter of a dataset") {
+  auto f = file::create("scaleoffset_dataset_test.h5",
+                        file::AccessFlags::Truncate);
+  property::DatasetCreationList dcpl;
+  dcpl.layout(property::DatasetLayout::Chunked);
+  dcpl.chunk({16});
+  filter::ScaleOffset scaleoffset(filter::ScaleOffset::ScaleType::Int, 2);
+  scaleoffset(dcpl);
+
+  GIVEN("a dataset with the scale-offset filter") {
+    node::Dataset dataset(f.root(), "data", datatype::create<int>(),
+                          dataspace::Simple{{64}},
+                          property::LinkCreationList(), dcpl);
+    THEN("the filter of the dataset is read with all its parameters") {
+      // HDF5 stores 20 parameters for the filter of a dataset, i.e. more
+      // than the default buffer for the parameters
+      filter::ExternalFilters filters;
+      REQUIRE_NOTHROW(filters = dataset.filters());
+      REQUIRE(filters.size() == 1lu);
+      REQUIRE(filters[0].id() == static_cast<int>(H5Z_FILTER_SCALEOFFSET));
+      auto cd_values = filters[0].cd_values();
+      REQUIRE(cd_values.size() == 20lu);
+      REQUIRE(cd_values[0] == static_cast<unsigned int>(H5Z_SO_INT));
+      REQUIRE(cd_values[1] == 2u);
+    }
+    THEN("the parameters do not depend on the size of the buffer") {
+      filter::ExternalFilters small, large;
+      small.fill(dataset.creation_list(), 2);
+      large.fill(dataset.creation_list(), 32);
+      REQUIRE(small.size() == 1lu);
+      REQUIRE_THAT(small[0].cd_values(),
+                   Catch::Matchers::Equals(large[0].cd_values()));
+      REQUIRE(small[0].name() == "scaleoffset");
+    }
+  }
+}

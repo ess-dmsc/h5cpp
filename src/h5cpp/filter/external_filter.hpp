@@ -135,7 +135,9 @@ class DLL_EXPORT ExternalFilters : public std::vector<ExternalFilter> {
   //!
   //! \throws std::runtime_error in case of a failure
   //! \param dcpl reference to the dataset creation property list
-  //! \param max_cd_number maximal numer of cd_values
+  //! \param max_cd_number initial size of the buffer for cd_values, filters
+  //!                      with more cd_values, e.g. the scale-offset filter
+  //!                      of a dataset, are read again into a larger buffer
   //! \param max_name_size maximal fileter name size
   //! \return filter flags
   //!

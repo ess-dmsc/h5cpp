@@ -86,10 +86,7 @@ int main() {
   // Retrieve the dataset creation property list, and retrieve and print
   // the filter type.  Here we only retrieve the first filter because we
   // know that we only added one filter.
-  // The Scale-Offset filter stores 20 parameters, more than the 16
-  // parameters which Dataset::filters() reads for a filter.
-  filter::ExternalFilters filters;
-  filters.fill(dset.creation_list(), 32);
+  filter::ExternalFilters filters = dset.filters();
   std::cout << "Filter type is: " << h5ex::filter_name(filters[0].id())
             << std::endl;
 

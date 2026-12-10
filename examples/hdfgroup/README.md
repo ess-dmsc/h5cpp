@@ -62,8 +62,5 @@ directory where the programs are run.
   the identifier of the *h5cpp* object: data transform expressions
   (`H5Pset_data_transform` in `h5ex_d_transform`) and the storage type of a
   group (`H5Gget_info` in `h5ex_g_compact` and `h5ex_g_phase`).
-* `h5ex_d_sofloat` and `h5ex_d_soint` read the filters with
-  `ExternalFilters::fill()`, because `Dataset::filters()` reads at most 16
-  parameters of a filter and the Scale-Offset filter stores 20.
 
 The datatype (H5T) examples of the HDF Group are not covered yet.
