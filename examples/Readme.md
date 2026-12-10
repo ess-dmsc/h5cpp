@@ -18,6 +18,3 @@ $ make
 
 | Examples         | source files
 
-
-The h5cpp versions of the examples of the HDF Group are in the
-[hdfgroup](hdfgroup/README.md) directory.
