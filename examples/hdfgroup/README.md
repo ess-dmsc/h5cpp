@@ -79,6 +79,80 @@ datatype conversion (`h5ex_t_convert`), object and region references
 (`h5ex_t_objref`, `h5ex_t_regref`) and the compound datatype with references
 (`h5ex_t_cpxcmpd`).
 
+## Virtual datasets (H5VDS)
+
+| h5cpp | C API | topic |
+|---|---|---|
+| [h5ex_vds.cpp](h5ex_vds.cpp) | [h5ex_vds.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5VDS/h5ex_vds.c) | mapping rows of a virtual dataset to source datasets |
+| [h5ex_vds-eiger.cpp](h5ex_vds-eiger.cpp) | [h5ex_vds-eiger.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5VDS/h5ex_vds-eiger.c) | unlimited mapping to files with printf-style names (Eiger) |
+| [h5ex_vds-exc.cpp](h5ex_vds-exc.cpp) | [h5ex_vds-exc.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5VDS/h5ex_vds-exc.c) | unlimited mappings of alternating source datasets (Excalibur) |
+| [h5ex_vds-exclim.cpp](h5ex_vds-exclim.cpp) | [h5ex_vds-exclim.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5VDS/h5ex_vds-exclim.c) | fixed-size mappings of alternating source datasets (Excalibur) |
+| [h5ex_vds-percival.cpp](h5ex_vds-percival.cpp) | [h5ex_vds-percival.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5VDS/h5ex_vds-percival.c) | interleaved planes of source datasets (Percival) |
+| [h5ex_vds-percival-unlim.cpp](h5ex_vds-percival-unlim.cpp) | [h5ex_vds-percival-unlim.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5VDS/h5ex_vds-percival-unlim.c) | interleaved planes of growing source datasets |
+| [h5ex_vds-percival-unlim-maxmin.cpp](h5ex_vds-percival-unlim-maxmin.cpp) | [h5ex_vds-percival-unlim-maxmin.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5VDS/h5ex_vds-percival-unlim-maxmin.c) | first missing and last available virtual views |
+| [h5ex_vds-simpleIO.cpp](h5ex_vds-simpleIO.cpp) | [h5ex_vds-simpleIO.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5VDS/h5ex_vds-simpleIO.c) | virtual dataset I/O |
+
+`h5ex_vds-exclim.c` prints the selection in the virtual dataset as the
+selection in the source dataset (it calls `H5Sget_regular_hyperslab` with
+`vspace` instead of `src_space`) and prints its data beyond the end of its
+buffer, so the outputs of the two programs differ in these lines.
+
+## Filter plugins (H5FLT)
+
+| h5cpp | C API | topic |
+|---|---|---|
+| [h5ex_d_bitgroom.cpp](h5ex_d_bitgroom.cpp) | [h5ex_d_bitgroom.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_bitgroom.c) | BitGroom quantization |
+| [h5ex_d_blosc.cpp](h5ex_d_blosc.cpp) | [h5ex_d_blosc.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_blosc.c) | blosc compression |
+| [h5ex_d_blosc2.cpp](h5ex_d_blosc2.cpp) | [h5ex_d_blosc2.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_blosc2.c) | blosc2 compression |
+| [h5ex_d_bshuf.cpp](h5ex_d_bshuf.cpp) | [h5ex_d_bshuf.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_bshuf.c) | bitshuffle filter |
+| [h5ex_d_bzip2.cpp](h5ex_d_bzip2.cpp) | [h5ex_d_bzip2.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_bzip2.c) | bzip2 compression |
+| [h5ex_d_granularbr.cpp](h5ex_d_granularbr.cpp) | [h5ex_d_granularbr.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_granularbr.c) | Granular BitRound quantization |
+| [h5ex_d_jpeg.cpp](h5ex_d_jpeg.cpp) | [h5ex_d_jpeg.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_jpeg.c) | jpeg compression |
+| [h5ex_d_lz4.cpp](h5ex_d_lz4.cpp) | [h5ex_d_lz4.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_lz4.c) | lz4 compression |
+| [h5ex_d_lzf.cpp](h5ex_d_lzf.cpp) | [h5ex_d_lzf.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_lzf.c) | lzf compression |
+| [h5ex_d_zfp.cpp](h5ex_d_zfp.cpp) | [h5ex_d_zfp.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_zfp.c) | zfp compression |
+| [h5ex_d_zstd.cpp](h5ex_d_zstd.cpp) | [h5ex_d_zstd.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5FLT/h5ex_d_zstd.c) | zstd compression |
+
+The filters are applied with `filter::ExternalFilter`.  The plugins are
+loaded by the HDF5 library at run time, see `HDF5_PLUGIN_PATH`.  Without the
+plugin, a program prints `H5Zfilter_avail - not found.` and exits with 1, as
+the C example does.  The C examples close the library with `H5close()`
+before reading the data, to show that the plugin is loaded again; *h5cpp*
+keeps datatype identifiers in static variables, so this is not done.
+
+## Tutorial (TUTR)
+
+| h5cpp | C API | topic |
+|---|---|---|
+| [h5_attribute.cpp](h5_attribute.cpp) | [h5_attribute.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_attribute.c) | attributes: by name, by index and by iteration |
+| [h5_chunk_read.cpp](h5_chunk_read.cpp) | [h5_chunk_read.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_chunk_read.c) | reading parts of a chunked dataset (run after h5_extend_write) |
+| [h5_cmprss.cpp](h5_cmprss.cpp) | [h5_cmprss.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_cmprss.c) | a compressed dataset |
+| [h5_compound.cpp](h5_compound.cpp) | [h5_compound.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_compound.c) | compound datatypes and reading subsets of fields |
+| [h5_crtatt.cpp](h5_crtatt.cpp) | [h5_crtatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_crtatt.c) | an attribute of a dataset (run after h5_crtdat) |
+| [h5_crtdat.cpp](h5_crtdat.cpp) | [h5_crtdat.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_crtdat.c) | creating a dataset |
+| [h5_crtgrp.cpp](h5_crtgrp.cpp) | [h5_crtgrp.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_crtgrp.c) | creating a group |
+| [h5_crtgrpar.cpp](h5_crtgrpar.cpp) | [h5_crtgrpar.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_crtgrpar.c) | groups with absolute and relative names |
+| [h5_crtgrpd.cpp](h5_crtgrpd.cpp) | [h5_crtgrpd.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_crtgrpd.c) | datasets in groups (run after h5_crtgrpar) |
+| [h5_extend.cpp](h5_extend.cpp) | [h5_extend.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_extend.c) | an extendible dataset |
+| [h5_extend_write.cpp](h5_extend_write.cpp) | [h5_extend_write.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_extend_write.c) | extending a dataset in two dimensions |
+| [h5_group.cpp](h5_group.cpp) | [h5_group.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_group.c) | hard links and iteration over groups |
+| [h5_interm_group.cpp](h5_interm_group.cpp) | [h5_interm_group.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_interm_group.c) | intermediate groups |
+| [h5_rdwt.cpp](h5_rdwt.cpp) | [h5_rdwt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_rdwt.c) | writing and reading a dataset (run after h5_crtdat) |
+| [h5_read.cpp](h5_read.cpp) | [h5_read.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_read.c) | reading a hyperslab into a 3D buffer (run after h5_write) |
+| [h5_select.cpp](h5_select.cpp) | [h5_select.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_select.c) | hyperslab, point and union selections |
+| [h5_subset.cpp](h5_subset.cpp) | [h5_subset.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_subset.c) | writing and reading a subset |
+| [h5_write.cpp](h5_write.cpp) | [h5_write.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_write.c) | writing a dataset |
+
+The other tutorial examples need features which *h5cpp* does not wrap yet:
+references (`h5_ref2reg_deprec`, `h5_ref_compat`, `h5_reference_deprec`,
+`h5_ref_extern`), file mounting (`h5_mount`), user-defined and external link
+classes (`h5_extlink`, `h5_elink_unix2win`), debug tracing
+(`h5_debug_trace`), the split driver (`h5_drivers`) and shared object header
+messages (`h5_shared_mesg`).  `h5_dtransform.c` does not build with HDF5
+1.14.
+
+The parallel examples (H5PAR) need HDF5 with MPI and are not covered yet.
+
 ## Differences to the C examples
 
 * Objects are closed by their destructors, i.e. at the end of their scope,
@@ -90,6 +164,9 @@ datatype conversion (`h5ex_t_convert`), object and region references
   array and variable-length types, are defined by datatype traits.
 * Some features are not wrapped by *h5cpp* yet and use the C function with
   the identifier of the *h5cpp* object:
+  * the blocks and the regular hyperslab of a selection
+    (`H5Sget_select_hyper_blocklist`, `H5Sget_regular_hyperslab` in the
+    virtual dataset examples),
   * data transform expressions (`H5Pset_data_transform` in
     `h5ex_d_transform`),
   * the storage type of a group (`H5Gget_info` in `h5ex_g_compact` and

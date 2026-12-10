@@ -47,9 +47,48 @@ set(H5EX_EXAMPLES
   h5ex_t_vlenatt
   h5ex_t_vlstring
   h5ex_t_vlstringatt
+  # filter plugins (H5FLT), the plugins have to be installed
+  h5ex_d_bitgroom
+  h5ex_d_blosc
+  h5ex_d_blosc2
+  h5ex_d_bshuf
+  h5ex_d_bzip2
+  h5ex_d_granularbr
+  h5ex_d_jpeg
+  h5ex_d_lz4
+  h5ex_d_lzf
+  h5ex_d_zfp
+  h5ex_d_zstd
+  # tutorial (TUTR)
+  h5_attribute
+  h5_chunk_read
+  h5_cmprss
+  h5_compound
+  h5_crtatt
+  h5_crtdat
+  h5_crtgrp
+  h5_crtgrpar
+  h5_crtgrpd
+  h5_extend
+  h5_extend_write
+  h5_group
+  h5_interm_group
+  h5_rdwt
+  h5_read
+  h5_select
+  h5_subset
+  h5_write
   )
 
 foreach(example ${H5EX_EXAMPLES})
   add_executable(${example} ${example}.cpp)
   target_link_libraries(${example} PRIVATE h5cpp::h5cpp)
 endforeach()
+
+# virtual datasets (H5VDS) need HDF5 >= 1.10
+if (NOT HDF5_VERSION OR HDF5_VERSION VERSION_GREATER_EQUAL "1.10.0")
+  foreach(example h5ex_vds h5ex_vds-eiger h5ex_vds-exc h5ex_vds-exclim h5ex_vds-percival h5ex_vds-percival-unlim h5ex_vds-percival-unlim-maxmin h5ex_vds-simpleIO)
+    add_executable(${example} ${example}.cpp)
+    target_link_libraries(${example} PRIVATE h5cpp::h5cpp)
+  endforeach()
+endif()

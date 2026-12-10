@@ -74,9 +74,11 @@ int main() {
     // source datasets, as blocks along the first dimension.  The hyperslab
     // arguments are: start, block, count, stride.
     dataspace::Hyperslab lsrc_slab({0, 0, 0}, {1, l, VDSDIM2},
-                                   {dataspace::Simple::unlimited, 1, 1}, {1, 1, 1});
+                                   {dataspace::Simple::unlimited, 1, 1},
+                                   {1, 1, 1});
     dataspace::Hyperslab nsrc_slab({0, 0, 0}, {1, n, VDSDIM2},
-                                   {dataspace::Simple::unlimited, 1, 1}, {1, 1, 1});
+                                   {dataspace::Simple::unlimited, 1, 1},
+                                   {1, 1, 1});
 
     // Build the mappings: first of the source datasets "A", "C" and "E",
     // then of "B", "D" and "F".  The blocks of the virtual dataset start at
@@ -84,14 +86,16 @@ int main() {
     property::VirtualDataMaps maps;
     for (size_t i = 0; i < NPAIRS; i++) {
       dataspace::Hyperslab slab({0, (l + n) * i, 0}, {1, l, VDSDIM2},
-                                {dataspace::Simple::unlimited, 1, 1}, {1, 1, 1});
+                                {dataspace::Simple::unlimited, 1, 1},
+                                {1, 1, 1});
       maps.push_back(property::VirtualDataMap(
           dataspace::View(space, slab), SRC_FILE[2 * i], SRC_DATASET[2 * i],
           dataspace::View(lsrc_space, lsrc_slab)));
     }
     for (size_t i = 0; i < NPAIRS; i++) {
       dataspace::Hyperslab slab({0, l + (l + n) * i, 0}, {1, n, VDSDIM2},
-                                {dataspace::Simple::unlimited, 1, 1}, {1, 1, 1});
+                                {dataspace::Simple::unlimited, 1, 1},
+                                {1, 1, 1});
       maps.push_back(property::VirtualDataMap(
           dataspace::View(space, slab), SRC_FILE[2 * i + 1],
           SRC_DATASET[2 * i + 1], dataspace::View(nsrc_space, nsrc_slab)));

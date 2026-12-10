@@ -125,7 +125,8 @@ int main() {
     // Print the source filename and the source dataset name.
     h5ex::print_source(maps[i]);
 
-    // Print the hyperslab of the selection in the source dataset.
+    // Print the hyperslab of the selection in the source dataset.  (The C
+    // example prints the selection in the virtual dataset here.)
     std::cout << "         Selection in the source dataset " << std::endl;
     h5ex::print_hyperslab(maps[i].source_view());
   }
