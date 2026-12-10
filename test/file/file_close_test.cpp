@@ -35,6 +35,10 @@
 #include <h5cpp/node/group.hpp>
 #include <string>
 #include <h5cpp/contrib/stl/stl.hpp>
+#ifndef _WIN32
+#include <csignal>
+#include <sys/resource.h>
+#endif
 
 using namespace hdf5;
 
@@ -45,6 +49,41 @@ using namespace hdf5;
 #endif
 namespace { 
 static const std::string filename = "file_close_test.h5";
+
+#ifndef _WIN32
+//!
+//! \brief limits the size of written files, i.e. writes beyond the limit fail
+//!
+//! The previous limit is restored by the destructor.
+//!
+class FileSizeLimit {
+ public:
+  explicit FileSizeLimit(rlim_t size) {
+    // writes beyond the limit fail with EFBIG instead of the SIGXFSZ signal
+    handler_ = std::signal(SIGXFSZ, SIG_IGN);
+    getrlimit(RLIMIT_FSIZE, &old_);
+    struct rlimit limit = old_;
+    limit.rlim_cur = size;
+    setrlimit(RLIMIT_FSIZE, &limit);
+  }
+  FileSizeLimit(const FileSizeLimit &) = delete;
+  FileSizeLimit &operator=(const FileSizeLimit &) = delete;
+  ~FileSizeLimit() { restore(); }
+
+  void restore() {
+    if (active_) {
+      setrlimit(RLIMIT_FSIZE, &old_);
+      std::signal(SIGXFSZ, handler_);
+      active_ = false;
+    }
+  }
+
+ private:
+  struct rlimit old_;
+  void (*handler_)(int);
+  bool active_ = true;
+};
+#endif
 }
 #ifdef __clang__
 #pragma clang diagnostic pop
@@ -110,3 +149,32 @@ SCENARIO("Closing file") {
   }
 }
 
+
+#ifndef _WIN32
+SCENARIO("Closing a file which cannot be flushed") {
+  GIVEN("a file in memory with a backing store and a strong closing policy") {
+    hdf5::property::FileAccessList fapl;
+    fapl.close_degree(hdf5::property::CloseDegree::Strong);
+    // the data are written to the backing store when the file is closed
+    file::MemoryDriver(1024, true)(fapl);
+    auto file = file::create("file_close_failure_test.h5",
+                             file::AccessFlags::Truncate,
+                             hdf5::property::FileCreationList(), fapl);
+    auto root_group = file.root();
+    root_group.create_group("data");
+    hid_t id = static_cast<hid_t>(file);
+
+    WHEN("the backing store cannot be written") {
+      FileSizeLimit limit(0);
+      THEN("closing the file fails") {
+        // H5Fclose fails and the file identifier stays valid, a next
+        // H5Fclose releases the identifier but the data are not written
+        REQUIRE_THROWS_AS(file.close(), std::runtime_error);
+        limit.restore();
+        while (H5Iget_type(id) == H5I_FILE)
+          H5Fclose(id);
+      }
+    }
+  }
+}
+#endif
