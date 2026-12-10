@@ -227,6 +227,47 @@ SCENARIO("combining hyperslabs with operators") {
   }
 }
 
+SCENARIO("combining a named selection list with several hyperslabs") {
+  auto f = file::create("selection_named_list_test.h5",
+                        file::AccessFlags::Truncate);
+  auto dataset = index_dataset(f, "data", {12});
+  auto space = dataset.dataspace();
+  Hyperslab a{{0}, {2}};  // 0, 1
+  Hyperslab b{{3}, {2}};  // 3, 4
+  Hyperslab c{{6}, {2}};  // 6, 7
+  Hyperslab d{{9}, {2}};  // 9, 10
+
+  GIVEN("a selection list of two hyperslabs") {
+    SelectionList base = a | b;
+    WHEN("combining it with one hyperslab after another") {
+      auto with_c = base | c;
+      auto with_d = base | d;
+      THEN("the list is not changed") {
+        REQUIRE(base.size() == 2lu);
+        REQUIRE(selected(dataset, space || base) == Ints({0, 1, 3, 4}));
+      }
+      THEN("every result contains only its own hyperslab") {
+        REQUIRE(with_c.size() == 3lu);
+        REQUIRE(selected(dataset, space || with_c) ==
+                Ints({0, 1, 3, 4, 6, 7}));
+        REQUIRE(with_d.size() == 3lu);
+        REQUIRE(selected(dataset, space || with_d) ==
+                Ints({0, 1, 3, 4, 9, 10}));
+      }
+    }
+    WHEN("using the compound assignment operator") {
+      base |= c;
+      auto with_d = base | d;
+      THEN("only the compound assignment changes the list") {
+        REQUIRE(base.size() == 3lu);
+        REQUIRE(selected(dataset, space || base) == Ints({0, 1, 3, 4, 6, 7}));
+        REQUIRE(selected(dataset, space || with_d) ==
+                Ints({0, 1, 3, 4, 6, 7, 9, 10}));
+      }
+    }
+  }
+}
+
 SCENARIO("combining two dimensional hyperslabs") {
   auto f = file::create("selection_operators_2d_test.h5",
                         file::AccessFlags::Truncate);
