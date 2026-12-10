@@ -346,9 +346,9 @@ As C++ evaluates ``a | b - c`` as ``a | (b - c)``, which cannot be expressed
 by operations applied from left to right, such expressions do not compile and
 parentheses are required.
 
-Applied to a named selection list, the operators add the selection to the
-list, as the compound assignment operators ``|=``, ``&=``, ``^=``, ``-=`` and
-``+=`` do. A constant list is copied.
+The operators return a new selection list and don't change a selection list
+on their left side. The compound assignment operators ``|=``, ``&=``, ``^=``,
+``-=`` and ``+=`` add a selection to a list.
 
 .. code-block:: cpp
 

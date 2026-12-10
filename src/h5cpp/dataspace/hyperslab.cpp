@@ -249,10 +249,6 @@ SelectionList combine(const Hyperslab &a, SelectionOperation operation,
   SelectionList operator OP(const Hyperslab &a, const Hyperslab &b) {       \
     return combine(a, OPERATION, b);                                        \
   }                                                                         \
-  SelectionList &operator OP(SelectionList &selections,                     \
-                             const Hyperslab &b) {                          \
-    return append(selections, OPERATION, b);                                \
-  }                                                                         \
   SelectionList operator OP(const SelectionList &selections,                \
                             const Hyperslab &b) {                           \
     SelectionList result(selections);                                       \

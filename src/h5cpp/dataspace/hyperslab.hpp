@@ -346,30 +346,26 @@ DLL_EXPORT Dataspace operator||(const Dataspace &space, const Hyperslab &selecti
 //! to right, a hyperslab cannot be combined with a selection list on its
 //! right side, e.g. \c a \c | \c (b \c - \c c) does not compile.
 //!
-//! A selection list which is not a temporary is extended by the operators,
-//! as by the compound assignment operators, e.g. \c |=.  A constant
-//! selection list is copied.
+//! The operators return a new selection list, i.e. they don't change a
+//! selection list on their left side, which is extended by the compound
+//! assignment operators, e.g. \c |=.
 //!
 //! \throws std::runtime_error if a selection list contains point selections
 //!
 //! @{
-DLL_EXPORT SelectionList operator|(const Hyperslab &a, const Hyperslab &b);
-DLL_EXPORT SelectionList operator&(const Hyperslab &a, const Hyperslab &b);
-DLL_EXPORT SelectionList operator^(const Hyperslab &a, const Hyperslab &b);
-DLL_EXPORT SelectionList operator-(const Hyperslab &a, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator|(const Hyperslab &a, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator&(const Hyperslab &a, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator^(const Hyperslab &a, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator-(const Hyperslab &a, const Hyperslab &b);
 
-DLL_EXPORT SelectionList &operator|(SelectionList &selections, const Hyperslab &b);
-DLL_EXPORT SelectionList operator|(const SelectionList &selections, const Hyperslab &b);
-DLL_EXPORT SelectionList operator|(SelectionList &&selections, const Hyperslab &b);
-DLL_EXPORT SelectionList &operator&(SelectionList &selections, const Hyperslab &b);
-DLL_EXPORT SelectionList operator&(const SelectionList &selections, const Hyperslab &b);
-DLL_EXPORT SelectionList operator&(SelectionList &&selections, const Hyperslab &b);
-DLL_EXPORT SelectionList &operator^(SelectionList &selections, const Hyperslab &b);
-DLL_EXPORT SelectionList operator^(const SelectionList &selections, const Hyperslab &b);
-DLL_EXPORT SelectionList operator^(SelectionList &&selections, const Hyperslab &b);
-DLL_EXPORT SelectionList &operator-(SelectionList &selections, const Hyperslab &b);
-DLL_EXPORT SelectionList operator-(const SelectionList &selections, const Hyperslab &b);
-DLL_EXPORT SelectionList operator-(SelectionList &&selections, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator|(const SelectionList &selections, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator|(SelectionList &&selections, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator&(const SelectionList &selections, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator&(SelectionList &&selections, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator^(const SelectionList &selections, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator^(SelectionList &&selections, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator-(const SelectionList &selections, const Hyperslab &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator-(SelectionList &&selections, const Hyperslab &b);
 
 DLL_EXPORT SelectionList &operator|=(SelectionList &selections, const Hyperslab &b);
 DLL_EXPORT SelectionList &operator&=(SelectionList &selections, const Hyperslab &b);
