@@ -159,6 +159,40 @@ size_t size(const T &value) {
   }
 }
 
+namespace detail {
+
+//! true if the dataspace trait of T provides allocate()
+template<typename T, typename = void>
+struct HasTraitAllocate : std::false_type {};
+
+template<typename T>
+struct HasTraitAllocate<T, std::void_t<decltype(
+    TypeTrait<T>::allocate(std::declval<const Dataspace &>()))>>
+    : std::true_type {};
+
+} // namespace detail
+
+//!
+//! \brief create an instance of T for the selected elements of a dataspace
+//!
+//! The allocate() function of the dataspace trait of T is used if the trait
+//! provides it, e.g. a std::vector gets the number of selected elements.
+//! Otherwise a default constructed instance is returned, e.g. for scalar
+//! types and for user defined traits without allocate().
+//!
+//! \tparam T type of the instance
+//! \param space dataspace with the selection to read
+//! \return instance of T
+//!
+template<typename T>
+T allocate(const Dataspace &space) {
+  if constexpr (detail::HasTraitAllocate<T>::value) {
+    return TypeTrait<T>::allocate(space);
+  } else {
+    return T();
+  }
+}
+
 //!
 //! @brief data space object holder
 //!

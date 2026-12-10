@@ -1,4 +1,5 @@
 sources=files('attribute_test.cpp',
+              'attribute_read_value_test.cpp',
               'attribute_scalar_io_test.cpp',
               'attribute_multidim_io_test.cpp',
               'attribute_fixed_string_io.cpp',

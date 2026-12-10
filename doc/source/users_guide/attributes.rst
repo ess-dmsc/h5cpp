@@ -154,4 +154,12 @@ As proposed in :ref:`design-read-write` :cpp:class:`attribute_t` provides
     string nx_class;
     attr.read(nx_class);
 
+The data can also be read into a new instance, which is created for the size
+of the attribute and returned
+
+.. code-block:: cpp
+
+    auto nx_class = attr.read<std::string>();
+    auto offsets = group.attributes["offsets"].read<std::vector<double>>();
+
 

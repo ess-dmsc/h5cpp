@@ -7,6 +7,7 @@ set(test_sources node_test.cpp
                  link_test.cpp
                  group_test.cpp
                  dataset_test.cpp
+                 dataset_read_value_test.cpp
                  group_node_iteration_test.cpp
                  dataset_partial_io_test.cpp
                  dataset_extent_test.cpp
