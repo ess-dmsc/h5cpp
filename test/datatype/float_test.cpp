@@ -304,3 +304,16 @@ TEMPLATE_TEST_CASE("testing byte order for floats with cref",
     }
   }
 }
+
+TEST_CASE("float exponent bias and order errors") {
+  SECTION("an exponent bias of 0 is valid") {
+    auto t = datatype::Float(datatype::create<double>());
+    t.ebias(0);
+    REQUIRE(t.ebias() == 0);
+  }
+  SECTION("the getters of an invalid type fail") {
+    datatype::Float t;
+    REQUIRE_THROWS_AS(t.ebias(), std::runtime_error);
+    REQUIRE_THROWS_AS(t.order(), std::runtime_error);
+  }
+}

@@ -146,7 +146,15 @@ herr_t Singleton::to_list(unsigned n,
                           std::list<Descriptor> *list)
 {
   (void)n;
-  list->push_back(Descriptor(*err_desc));
+  // exceptions must not be thrown through the C code of HDF5
+  try
+  {
+    list->push_back(Descriptor(*err_desc));
+  }
+  catch(...)
+  {
+    return -1;
+  }
   return 0;
 }
 

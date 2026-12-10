@@ -161,6 +161,14 @@ class DLL_EXPORT RecursiveNodeIterator
                           RecursiveNodeIterator parent_iterator);
     RecursiveNodeIterator(const Group &current_group);
 
+    //!
+    //! \brief true if a group is the current group or one of its parents
+    //!
+    //! Such a group is not entered, e.g. a group reached by a soft link to
+    //! one of its parents, otherwise the iteration would never end.
+    //!
+    bool is_ancestor(const Group &group) const;
+
     using IteratorPointer = std::shared_ptr<RecursiveNodeIterator>;
 
     //!

@@ -3,7 +3,6 @@ sources+=files('iterator_config.cpp',
                'object_id.cpp', 'path.cpp', 'version.cpp')
 local_headers=files('fixed_length_string.hpp',
                     'hdf5_capi.hpp',
-                    'io_buffer.hpp',
                     'iterator_config.hpp',
                     'iterator.hpp',
                     'object_handle.hpp',

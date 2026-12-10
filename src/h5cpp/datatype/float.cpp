@@ -80,8 +80,8 @@ void Float::offset(size_t offset) const {
 }
 
 Order Float::order() const {
-  htri_t ret = H5Tget_order(static_cast<hid_t>(*this));
-  if (ret > 4) {
+  H5T_order_t ret = H5Tget_order(static_cast<hid_t>(*this));
+  if (ret < 0) {
     error::Singleton::instance().throw_with_stack("Could not retrieve datatype order");
   }
   return static_cast<Order>(ret);
@@ -136,8 +136,10 @@ void Float::fields(size_t spos, size_t epos, size_t esize, size_t mpos, size_t m
 }
 
 size_t Float::ebias() const {
+  // H5Tget_ebias returns 0 for errors and for an exponent bias of 0
+  H5Eclear2(H5E_DEFAULT);
   size_t p = H5Tget_ebias(static_cast<hid_t>(*this));
-  if (p == 0) {
+  if (p == 0 && H5Eget_num(H5E_DEFAULT) > 0) {
     error::Singleton::instance().throw_with_stack("Could not retrieve datatype ebias");
   }
   return p;
