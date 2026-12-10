@@ -25,6 +25,7 @@
 // Created on: Aug 25, 2017
 //
 #include <sstream>
+#include <utility>
 #include <h5cpp/dataspace/hyperslab.hpp>
 #include <h5cpp/error/error.hpp>
 
@@ -232,18 +233,44 @@ Dataspace operator||(const Dataspace &space, const Hyperslab &selection) {
   return new_space;
 }
 
-SelectionList operator|(const Hyperslab &a, const Hyperslab &b) {
-  return {{SelectionOperation::Set, Selection::SharedPointer(new Hyperslab(a))},
-          {SelectionOperation::Or, Selection::SharedPointer(new Hyperslab(b))}
-  };
-}
+namespace {
 
-SelectionList &operator|(SelectionList &selections, const Hyperslab &b) {
-  // the hyperslab is added to the previous selections
-  selections.push_back({SelectionOperation::Or,
-                        Selection::SharedPointer(new Hyperslab(b))});
+SelectionList combine(const Hyperslab &a, SelectionOperation operation,
+                      const Hyperslab &b) {
+  SelectionList selections;
+  append(selections, SelectionOperation::Set, a);
+  append(selections, operation, b);
   return selections;
 }
+
+} // namespace
+
+#define H5CPP_HYPERSLAB_OPERATOR(OP, OPERATION)                              \
+  SelectionList operator OP(const Hyperslab &a, const Hyperslab &b) {       \
+    return combine(a, OPERATION, b);                                        \
+  }                                                                         \
+  SelectionList operator OP(const SelectionList &selections,                \
+                            const Hyperslab &b) {                           \
+    SelectionList result(selections);                                       \
+    append(result, OPERATION, b);                                           \
+    return result;                                                          \
+  }                                                                         \
+  SelectionList operator OP(SelectionList &&selections,                     \
+                            const Hyperslab &b) {                           \
+    append(selections, OPERATION, b);                                       \
+    return std::move(selections);                                           \
+  }                                                                         \
+  SelectionList &operator OP##=(SelectionList &selections,                  \
+                                const Hyperslab &b) {                       \
+    return append(selections, OPERATION, b);                                \
+  }
+
+H5CPP_HYPERSLAB_OPERATOR(|, SelectionOperation::Or)
+H5CPP_HYPERSLAB_OPERATOR(&, SelectionOperation::And)
+H5CPP_HYPERSLAB_OPERATOR(^, SelectionOperation::XOr)
+H5CPP_HYPERSLAB_OPERATOR(-, SelectionOperation::NotB)
+
+#undef H5CPP_HYPERSLAB_OPERATOR
 
 } // namespace dataspace
 } // namespace hdf5

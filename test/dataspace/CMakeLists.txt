@@ -6,6 +6,7 @@ set(test_sources
     points_simple_test.cpp
     type_trait_test.cpp
     selection_operator_set.cpp
+    selection_operators_test.cpp
     selection_manager_test.cpp
     view_test.cpp
     type_test.cpp

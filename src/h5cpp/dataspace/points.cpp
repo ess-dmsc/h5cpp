@@ -28,6 +28,7 @@
 #include <h5cpp/error/error.hpp>
 #include <sstream>
 #include <set>
+#include <utility>
 
 namespace hdf5
 {
@@ -128,5 +129,38 @@ Dimensions Points::dimensions() const {
   return dims;
 }
   
+Dataspace operator||(const Dataspace &space, const Points &selection)
+{
+  Dataspace new_space(space);
+  new_space.selection(SelectionOperation::Set, selection);
+  return new_space;
+}
+
+SelectionList operator+(const Points &a, const Points &b)
+{
+  SelectionList selections;
+  append(selections, SelectionOperation::Set, a);
+  append(selections, SelectionOperation::Append, b);
+  return selections;
+}
+
+SelectionList operator+(const SelectionList &selections, const Points &b)
+{
+  SelectionList result(selections);
+  append(result, SelectionOperation::Append, b);
+  return result;
+}
+
+SelectionList operator+(SelectionList &&selections, const Points &b)
+{
+  append(selections, SelectionOperation::Append, b);
+  return std::move(selections);
+}
+
+SelectionList &operator+=(SelectionList &selections, const Points &b)
+{
+  return append(selections, SelectionOperation::Append, b);
+}
+
 } // namespace dataspace
 } // namespace hdf5

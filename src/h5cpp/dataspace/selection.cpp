@@ -25,6 +25,9 @@
 // Created on: Aug 25, 2017
 //
 #include <h5cpp/dataspace/selection.hpp>
+#include <h5cpp/dataspace/hyperslab.hpp>
+#include <h5cpp/dataspace/points.hpp>
+#include <stdexcept>
 #include <h5cpp/error/error.hpp>
 
 namespace hdf5 {
@@ -39,6 +42,35 @@ Dataspace operator||(const Dataspace &space, const SelectionList &selections) {
     new_space.selection(swo.operation, *swo.selection);
 
   return new_space;
+}
+
+SelectionList &append(SelectionList &selections,
+                      SelectionOperation operation,
+                      const Selection &selection) {
+  SelectionType type = selection.type();
+  for (const auto &item : selections) {
+    if (item.selection && item.selection->type() != type) {
+      throw std::runtime_error(
+          "Hyperslab and point selections cannot be combined in a "
+          "selection list!");
+    }
+  }
+  Selection::SharedPointer copy;
+  if (type == SelectionType::Hyperslab) {
+    copy.reset(new Hyperslab(dynamic_cast<const Hyperslab &>(selection)));
+  } else if (type == SelectionType::Points) {
+    copy.reset(new Points(dynamic_cast<const Points &>(selection)));
+  } else {
+    throw std::runtime_error(
+        "Only hyperslab and point selections can be appended to a "
+        "selection list!");
+  }
+  // the first selection replaces any previous selection of the dataspace
+  if (selections.empty()) {
+    operation = SelectionOperation::Set;
+  }
+  selections.push_back({operation, copy});
+  return selections;
 }
 
 } // namespace dataspace
