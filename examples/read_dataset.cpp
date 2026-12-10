@@ -98,11 +98,38 @@ int main() {
     std::cout << "i:" << i << "    ";
     for (size_t j = 0; j < Dimensions[1]; j++) {
       int Value;
-      dataspace::Hyperslab ElementSelection{{i, j}, {1, 1}};
+      // a point selection of one element of the two dimensional dataset
+      dataspace::Points ElementSelection(2);
+      ElementSelection.add({i, j});
       Dataset.read(Value, ElementSelection);
       std::cout << Value << "    ";
     }
     std::cout << "\n";
   }
+
+  std::cout << "\nPoint access\n";
+  // the values of points are read in the order of the points
+  dataspace::Points Corners({{1, 2}, {0, 0}, {1, 0}, {0, 2}});
+  std::vector<int> CornerData(Corners.points());
+  Dataset.read(CornerData, Corners);
+  std::cout << "corners (1,2) (0,0) (1,0) (0,2): ";
+  for (auto Value : CornerData) {
+    std::cout << Value << " ";
+  }
+
+  // point selections are combined with + to a selection list which is
+  // applied to the dataspace of the dataset
+  dataspace::Points Middle(2);
+  Middle.add({0, 1});
+  Middle.add({1, 1});
+  auto FileSpace = Dataset.dataspace() || (Corners + Middle);
+  std::vector<int> PointData(FileSpace.selection.size());
+  Dataset.read(PointData, datatype::create<int>(),
+               dataspace::Simple({PointData.size()}), FileSpace);
+  std::cout << "\ncorners + middle (0,1) (1,1): ";
+  for (auto Value : PointData) {
+    std::cout << Value << " ";
+  }
+  std::cout << "\n";
   return 0;
 }
