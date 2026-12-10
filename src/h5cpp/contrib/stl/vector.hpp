@@ -44,6 +44,10 @@ class TypeTrait<std::vector<T>> {
   static const void *cptr(const std::vector<T> &data) {
     return reinterpret_cast<const void *>(data.data());
   }
+
+  static size_t size(const std::vector<T> &data) {
+    return data.size();
+  }
 };
 
 } // end of namespace dataspace

@@ -30,6 +30,8 @@
 #include <vector>
 #include <array>
 #include <map>
+#include <type_traits>
+#include <utility>
 
 #include <h5cpp/dataspace/dataspace.hpp>
 #include <h5cpp/dataspace/scalar.hpp>
@@ -69,6 +71,13 @@ class TypeTrait {
 
   static const void *cptr(const T &value) {
     return reinterpret_cast<const void *>(&value);
+  }
+
+  //!
+  //! \brief number of elements of an instance of T
+  //!
+  static size_t size(const T &) {
+    return 1;
   }
 };
 
@@ -115,6 +124,39 @@ void *ptr(T &value) {
 template<typename T>
 const void *cptr(const T &value) {
   return TypeTrait<T>::cptr(value);
+}
+
+namespace detail {
+
+//! true if the dataspace trait of T provides size()
+template<typename T, typename = void>
+struct HasTraitSize : std::false_type {};
+
+template<typename T>
+struct HasTraitSize<T, std::void_t<decltype(
+    TypeTrait<T>::size(std::declval<const T &>()))>> : std::true_type {};
+
+} // namespace detail
+
+//!
+//! \brief number of elements of an instance of T
+//!
+//! The size() function of the dataspace trait of T is used if the trait
+//! provides it, otherwise the size of the dataspace created for the
+//! instance, e.g. for user defined traits without size().
+//!
+//! \tparam T type of the instance
+//! \param value instance of T
+//! \return number of elements
+//!
+template<typename T>
+size_t size(const T &value) {
+  if constexpr (detail::HasTraitSize<T>::value) {
+    return TypeTrait<T>::size(value);
+  } else {
+    hssize_t elements = TypeTrait<T>::create(value).size();
+    return elements > 0 ? static_cast<size_t>(elements) : 0;
+  }
 }
 
 //!

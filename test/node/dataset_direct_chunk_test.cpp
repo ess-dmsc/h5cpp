@@ -30,6 +30,7 @@
 #include <catch2/catch_all.hpp>
 #endif
 #include <h5cpp/hdf5.hpp>
+#include <algorithm>
 #include <fstream>
 #include <numeric>
 #include <sstream>
@@ -289,6 +290,46 @@ TEST_F(DatasetDirectChunkTest, write_chunk_deflate) {
   EXPECT_EQ(filters[0].name(), "deflate");
 }
 */
+
+#if H5_VERSION_GE(1, 10, 2)
+SCENARIO("reading chunks into buffers which are too small") {
+  using Ints = std::vector<int>;
+  const hsize_t chunk = 8;
+  auto f = file::create("dataset_chunk_buffer.h5",
+                        file::AccessFlags::Truncate);
+  property::DatasetCreationList dcpl;
+  dcpl.layout(property::DatasetLayout::Chunked);
+  dcpl.chunk({chunk});
+  node::Dataset dataset(f.root(), "data", datatype::create<int>(),
+                        dataspace::Simple{{2 * chunk}},
+                        property::LinkCreationList(), dcpl);
+  Ints data(2 * chunk);
+  std::iota(data.begin(), data.end(), 0);
+  dataset.write(data);
+
+  THEN("a buffer of the chunk size is read") {
+    Ints read(chunk);
+    REQUIRE_NOTHROW(dataset.read_chunk(read, {chunk}));
+    REQUIRE(read == Ints(data.begin() + chunk, data.end()));
+  }
+  THEN("a larger buffer is read") {
+    Ints read(chunk + 3, -1);
+    REQUIRE_NOTHROW(dataset.read_chunk(read, {0}));
+    REQUIRE(Ints(read.begin(), read.begin() + chunk) ==
+            Ints(data.begin(), data.begin() + chunk));
+    REQUIRE(read[chunk] == -1);
+  }
+  THEN("a smaller buffer is not overwritten") {
+    Ints read(chunk - 1, -1);
+    REQUIRE_THROWS_AS(dataset.read_chunk(read, {0}), std::runtime_error);
+    REQUIRE(read == Ints(chunk - 1, -1));
+    auto mem_type = datatype::create<int>();
+    std::vector<hsize_t> offset{0};
+    REQUIRE_THROWS_AS(dataset.read_chunk(read, mem_type, offset),
+                      std::runtime_error);
+  }
+}
+#endif
 
 #if H5_VERSION_GE(1, 10, 5)
 SCENARIO("reading storage and chunk information of datasets") {
