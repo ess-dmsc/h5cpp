@@ -35,7 +35,7 @@
 #include <h5cpp/node/group.hpp>
 #include <string>
 #include <h5cpp/contrib/stl/stl.hpp>
-#ifndef _WIN32
+#if !defined(_WIN32) && H5_VERSION_GE(1, 14, 0)
 #include <csignal>
 #include <sys/resource.h>
 #endif
@@ -50,7 +50,7 @@ using namespace hdf5;
 namespace { 
 static const std::string filename = "file_close_test.h5";
 
-#ifndef _WIN32
+#if !defined(_WIN32) && H5_VERSION_GE(1, 14, 0)
 //!
 //! \brief limits the size of written files, i.e. writes beyond the limit fail
 //!
@@ -150,7 +150,9 @@ SCENARIO("Closing file") {
 }
 
 
-#ifndef _WIN32
+// with hdf5 < 1.14 the file identifier refers to a destroyed file after
+// H5Fclose failed, i.e. its next use, e.g. by a destructor, crashes
+#if !defined(_WIN32) && H5_VERSION_GE(1, 14, 0)
 SCENARIO("Closing a file which cannot be flushed") {
   GIVEN("a file in memory with a backing store and a strong closing policy") {
     hdf5::property::FileAccessList fapl;
@@ -162,7 +164,6 @@ SCENARIO("Closing a file which cannot be flushed") {
                              hdf5::property::FileCreationList(), fapl);
     auto root_group = file.root();
     root_group.create_group("data");
-    hid_t id = static_cast<hid_t>(file);
 
     WHEN("the backing store cannot be written") {
       FileSizeLimit limit(0);
@@ -171,8 +172,6 @@ SCENARIO("Closing a file which cannot be flushed") {
         // H5Fclose releases the identifier but the data are not written
         REQUIRE_THROWS_AS(file.close(), std::runtime_error);
         limit.restore();
-        while (H5Iget_type(id) == H5I_FILE)
-          H5Fclose(id);
       }
     }
   }
