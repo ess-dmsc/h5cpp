@@ -74,7 +74,7 @@ SCENARIO("appending hyperslabs to a selection list") {
   GIVEN("a selection list of two hyperslabs") {
     auto selections = h1 | h2;
     WHEN("appending a third hyperslab") {
-      selections | h3;
+      selections |= h3;
       THEN("all hyperslabs are selected") {
         REQUIRE(selections.size() == 3lu);
         Simple space({10});

@@ -144,11 +144,6 @@ SelectionList operator+(const Points &a, const Points &b)
   return selections;
 }
 
-SelectionList &operator+(SelectionList &selections, const Points &b)
-{
-  return append(selections, SelectionOperation::Append, b);
-}
-
 SelectionList operator+(const SelectionList &selections, const Points &b)
 {
   SelectionList result(selections);

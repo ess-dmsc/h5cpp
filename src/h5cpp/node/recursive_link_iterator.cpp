@@ -77,7 +77,7 @@ RecursiveLinkIterator &RecursiveLinkIterator::operator++()
      (**current_iterator_).type() == Type::Group)
   {
     Group new_top(**current_iterator_);
-    if(new_top.links.size())
+    if(new_top.links.size() && !is_ancestor(new_top))
     {
       *this =  RecursiveLinkIterator(new_top,*this);
       return *this; //we can return here
@@ -91,6 +91,14 @@ RecursiveLinkIterator &RecursiveLinkIterator::operator++()
       ++current_iterator_; //move on to the next element in the parent
   }
   return *this;
+}
+
+bool RecursiveLinkIterator::is_ancestor(const Group &group) const
+{
+  ObjectId id = group.id();
+  if(current_group_.id() == id)
+    return true;
+  return parent_iterator_ ? parent_iterator_->is_ancestor(group) : false;
 }
 
 RecursiveLinkIterator RecursiveLinkIterator::operator++(int)

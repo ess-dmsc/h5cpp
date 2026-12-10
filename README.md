@@ -3,6 +3,7 @@
 ![github workflow](https://github.com/ess-dmsc/h5cpp/actions/workflows/cmake-build.yml/badge.svg)
 [![docs](https://img.shields.io/badge/Documentation-webpages-ADD8E6.svg)](https://ess-dmsc.github.io/h5cpp/index.html)
 [![Conan package](https://img.shields.io/badge/conan-package-blue)](https://github.com/ess-dmsc/conan-h5cpp)
+[![conda-forge package](https://img.shields.io/conda/vn/conda-forge/h5cpp.svg)](https://anaconda.org/conda-forge/h5cpp)
 [![DOI](https://zenodo.org/badge/99373936.svg)](https://zenodo.org/badge/latestdoi/99373936)
 [![Join the chat at https://gitter.im/h5cpp/community](https://badges.gitter.im/h5cpp/community.svg)](https://gitter.im/h5cpp/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
@@ -25,9 +26,21 @@ share the same name they are entirely unrelated.
 
 ## How to use *h5cpp*
 
-You may bring in *h5cpp* as a [conan package](https://github.com/ess-dmsc/conan-h5cpp) or build and install the library manually [as described below](#how-to-build-h5cpp). 
+You may bring in *h5cpp* as a [conda-forge package](https://anaconda.org/conda-forge/h5cpp),
+as a [conan package](https://github.com/ess-dmsc/conan-h5cpp) or build and install the library manually [as described below](#how-to-build-h5cpp). 
 
-In either case, you can bring it into your program by adding something like this in your `CMakeLists.txt` file:
+The conda-forge package is built by the
+[h5cpp feedstock](https://github.com/conda-forge/h5cpp-feedstock)
+for Linux, macOS and Windows and can be installed with
+```bash
+conda install -c conda-forge h5cpp
+```
+or, in a [pixi](https://pixi.sh) project, with
+```bash
+pixi add h5cpp
+```
+
+In each case, you can bring it into your program by adding something like this in your `CMakeLists.txt` file:
 ```cmake
 find_package(h5cpp REQUIRED)
 .

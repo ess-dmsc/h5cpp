@@ -34,6 +34,9 @@
 #include <h5cpp/dataspace/pool.hpp>
 #include <h5cpp/property/dataset_transfer.hpp>
 #include <h5cpp/core/types.hpp>
+#include <cstdint>
+#include <ostream>
+#include <type_traits>
 #include <h5cpp/core/variable_length_string.hpp>
 #include <h5cpp/core/fixed_length_string.hpp>
 #include <h5cpp/core/windows.hpp>
@@ -45,12 +48,49 @@
 #include <h5cpp/contrib/stl/string.hpp>
 #include <h5cpp/error/error.hpp>
 #include <vector>
+#include <sstream>
 #include <h5cpp/core/utilities.hpp>
 
 namespace hdf5 {
 namespace node {
 
 class Selection;
+
+//!
+//! \brief allocation status of the storage of a dataset
+//!
+enum class SpaceStatus : std::underlying_type<H5D_space_status_t>::type {
+  NotAllocated = H5D_SPACE_STATUS_NOT_ALLOCATED,   //!< no storage allocated
+  PartAllocated = H5D_SPACE_STATUS_PART_ALLOCATED, //!< some chunks allocated
+  Allocated = H5D_SPACE_STATUS_ALLOCATED           //!< storage allocated
+};
+
+DLL_EXPORT std::ostream &operator<<(std::ostream &stream,
+                                    const SpaceStatus &status);
+
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wpadded"
+#endif
+//!
+//! \brief storage information of a chunk of a dataset
+//!
+//! A chunk which is not written has no file address, see allocated().
+//!
+struct DLL_EXPORT ChunkInfo {
+  Dimensions offset;              //!< chunk offset in the dataset
+  std::uint32_t filter_mask = 0;  //!< filters skipped for the chunk
+  haddr_t address = HADDR_UNDEF;  //!< file address of the chunk
+  hsize_t size = 0;               //!< stored size of the chunk in bytes
+
+  //!
+  //! \brief true if the chunk is stored in the file
+  //!
+  bool allocated() const noexcept { return address != HADDR_UNDEF; }
+};
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -415,9 +455,13 @@ class DLL_EXPORT Dataset : public Node
     //!
     //! \brief read dataset chunk  (*since hdf5 1.10.2*)
     //!
-    //! Read a chunk from a dataset to an instance of T.
+    //! Read a chunk from a dataset to an instance of T.  The size of the
+    //! memory buffer of the instance, see dataspace::size() and
+    //! datatype::size(), is checked against the stored size of the chunk,
+    //! i.e. a chunk which doesn't fit into the buffer is not read.
     //!
-    //! \throws std::runtime_error in case of a failure
+    //! \throws std::runtime_error in case of a failure, e.g. if the chunk
+    //!                            doesn't fit into the buffer
     //! \tparam T source type
     //! \param data reference to the source instance of T
     //! \param offset logical position of the first element of the chunk in the dataset's dataspace
@@ -507,6 +551,70 @@ class DLL_EXPORT Dataset : public Node
     //!
       hsize_t chunk_storage_size(std::vector<hsize_t> offset)  const;
 
+#endif
+
+    //!
+    //! \brief get the storage size of the dataset in the file
+    //!
+    //! The size in bytes of the stored data, e.g. of the compressed
+    //! chunks, without metadata.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    hsize_t storage_size() const;
+
+    //!
+    //! \brief get the allocation status of the dataset storage
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    SpaceStatus space_status() const;
+
+    //!
+    //! \brief get the file address of the raw data
+    //!
+    //! Only contiguous datasets with allocated storage have an address,
+    //! otherwise HADDR_UNDEF is returned.
+    //!
+    haddr_t offset() const;
+
+#if (defined(_DOXYGEN_) || H5_VERSION_GE(1,10,5))
+    //!
+    //! \brief get the number of written chunks (*since hdf5 1.10.5*)
+    //!
+    //! The number is 0 if the dataset is not chunked.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    size_t chunk_count() const;
+
+    //!
+    //! \brief get a written chunk by its index (*since hdf5 1.10.5*)
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \param index chunk index, smaller than chunk_count()
+    //!
+    ChunkInfo chunk_info(size_t index) const;
+
+    //!
+    //! \brief get a chunk by its offset (*since hdf5 1.10.5*)
+    //!
+    //! A chunk which is not written isn't allocated, see
+    //! ChunkInfo::allocated().
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \param offset logical position of the first element of the chunk
+    //!
+    ChunkInfo chunk_info(const Dimensions &offset) const;
+
+    //!
+    //! \brief get all written chunks (*since hdf5 1.10.5*)
+    //!
+    //! The chunks are iterated with H5Dchunk_iter for hdf5 >= 1.14.0.
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //!
+    std::vector<ChunkInfo> chunks() const;
 #endif
 
     //!
@@ -642,6 +750,16 @@ class DLL_EXPORT Dataset : public Node
     filter::ExternalFilters filters() const;
 
   private:
+#if H5_VERSION_GE(1,10,2)
+    //!
+    //! \brief read a chunk without checking the size of the buffer
+    //!
+    template<typename T>
+      std::uint32_t read_chunk_unchecked(T &data,
+                                         const datatype::Datatype &mem_type,
+                                         std::vector<hsize_t> & offset,
+                                         const property::DatasetTransferList &dtpl) const;
+#endif
     datatype::Datatype file_type_;
     datatype::Class file_type_class;
     dataspace::DataspacePool space_pool;
@@ -1072,7 +1190,18 @@ std::uint32_t Dataset::read_chunk(T &data,
 				  std::vector<hsize_t> & offset,
 				  const property::DatasetTransferList &dtpl) const
 {
-  std::uint32_t filter_mask;
+  // the chunk is read only if it fits into the memory buffer
+  size_t byte_size = dataspace::size(data) * mem_type.size();
+  return read_chunk(data, byte_size, mem_type, offset, dtpl);
+}
+
+template<typename T>
+std::uint32_t Dataset::read_chunk_unchecked(T &data,
+				  const datatype::Datatype &mem_type,
+				  std::vector<hsize_t> & offset,
+				  const property::DatasetTransferList &dtpl) const
+{
+  std::uint32_t filter_mask = 0;
   if(mem_type.get_class() == datatype::Class::Integer)
     {
 #if H5_VERSION_GE(2,0,0)
@@ -1131,6 +1260,9 @@ std::uint32_t Dataset::read_chunk(T &data,
   if(mem_type.get_class() == datatype::Class::Integer)
     {
 #if H5_VERSION_GE(2,0,0)
+      // on exit the size is the size of the chunk, which is not read
+      // if it doesn't fit into the buffer
+      size_t buffer_size = byte_size;
       if(H5Dread_chunk(static_cast<hid_t>(*this),
 		       static_cast<hid_t>(dtpl),
 		       offset.data(),
@@ -1141,15 +1273,26 @@ std::uint32_t Dataset::read_chunk(T &data,
 	  ss<<"Failure to read chunk data from dataset ["<<link().path()<<"]!";
 	  error::Singleton::instance().throw_with_stack(ss.str());
 	}
+      if(byte_size > buffer_size)
+	{
+	  std::stringstream ss;
+	  ss<<"Failure to read chunk data from dataset ["<<link().path()<<"]: "
+	    <<"the chunk of "<<byte_size<<" bytes doesn't fit into the buffer of "
+	    <<buffer_size<<" bytes!";
+	  throw std::runtime_error(ss.str());
+	}
 #else
-      if(chunk_storage_size(offset) <= byte_size){
+      hsize_t chunk_size = chunk_storage_size(offset);
+      if(chunk_size <= byte_size){
 	// the filter mask of the chunk is returned to the caller
-	filter_mask = read_chunk(data, mem_type, offset, dtpl);
+	filter_mask = read_chunk_unchecked(data, mem_type, offset, dtpl);
       }
       else {
 	std::stringstream ss;
-	ss<<"Failure to read chunk data from dataset ["<<link().path()<<"]!";
-	error::Singleton::instance().throw_with_stack(ss.str());
+	ss<<"Failure to read chunk data from dataset ["<<link().path()<<"]: "
+	  <<"the chunk of "<<chunk_size<<" bytes doesn't fit into the buffer of "
+	  <<byte_size<<" bytes!";
+	throw std::runtime_error(ss.str());
       }
 #endif
     }

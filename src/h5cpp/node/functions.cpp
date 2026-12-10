@@ -132,6 +132,30 @@ void link(const fs::path &target_file,
   }
 }
 
+void hard_link(const Node &target,
+               const Group &link_base,
+               const Path &link_path,
+               const property::LinkCreationList &lcpl,
+               const property::LinkAccessList &lapl)
+{
+  // HDF5 resolves the link path relative to the base group, i.e. it
+  // creates missing intermediate groups if the creation list allows it
+  if (0 > H5Lcreate_hard(
+      static_cast<hid_t>(target), ".",
+      static_cast<hid_t>(link_base),
+      static_cast<std::string>(link_path).c_str(),
+      static_cast<hid_t>(lcpl),
+      static_cast<hid_t>(lapl)))
+  {
+    std::stringstream ss;
+    ss << "node::hard_link failed. "
+       << link_base.link() << " / " << link_path
+       << " -> "
+       << target.link();
+    error::Singleton::instance().throw_with_stack(ss.str());
+  }
+}
+
 void link(const Path &target_path,
           const Group &link_base,
           const Path &link_path,

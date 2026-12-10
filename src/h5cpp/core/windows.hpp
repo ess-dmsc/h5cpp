@@ -39,6 +39,13 @@
 	#endif
 #endif
 
+// [[nodiscard]] for C++17, the headers can be used with older standards
+#if __cplusplus >= 201703L || (defined(_MSVC_LANG) && _MSVC_LANG >= 201703L)
+	#define H5CPP_NODISCARD [[nodiscard]]
+#else
+	#define H5CPP_NODISCARD
+#endif
+
 #ifdef _MSC_VER
     #include <BaseTsd.h>
     using ssize_t = SSIZE_T;

@@ -29,6 +29,9 @@ target_link_libraries(std_vector_io PRIVATE h5cpp::h5cpp)
 add_executable(complex_io complex_io.cpp)
 target_link_libraries(complex_io PRIVATE h5cpp::h5cpp)
 
+add_executable(enum_io enum_io.cpp)
+target_link_libraries(enum_io PRIVATE h5cpp::h5cpp)
+
 add_executable(writing_image writing_image.cpp
     rgbpixel.cpp)
 target_link_libraries(writing_image PRIVATE h5cpp::h5cpp)

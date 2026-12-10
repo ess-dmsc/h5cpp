@@ -115,6 +115,18 @@ Ints join(Ints a, const Ints &b) {
 
 } // namespace
 
+// the operators return new selection lists, also for named lists
+#define H5CPP_RETURNS_VALUE(OP, B)                                          \
+  static_assert(!std::is_reference<decltype(std::declval<SelectionList &>() \
+                                                OP std::declval<B>())>::value, \
+                "operator " #OP " must not return a reference")
+H5CPP_RETURNS_VALUE(|, const Hyperslab &);
+H5CPP_RETURNS_VALUE(&, const Hyperslab &);
+H5CPP_RETURNS_VALUE(^, const Hyperslab &);
+H5CPP_RETURNS_VALUE(-, const Hyperslab &);
+H5CPP_RETURNS_VALUE(+, const Points &);
+#undef H5CPP_RETURNS_VALUE
+
 SCENARIO("combining hyperslabs with operators") {
   auto f = file::create("selection_operators_test.h5",
                         file::AccessFlags::Truncate);
@@ -160,12 +172,20 @@ SCENARIO("combining hyperslabs with operators") {
 
   GIVEN("a selection list") {
     auto selections = a | b;
-    WHEN("combining it with a hyperslab") {
-      selections - c;
-      THEN("the hyperslab is added to the list as before") {
-        REQUIRE(selections.size() == 3lu);
-        REQUIRE(selected(dataset, space || selections) ==
+    WHEN("combining it with hyperslabs") {
+      auto without_c = selections - c;
+      auto with_d = selections | Hyperslab{{11}, {1}};
+      THEN("new lists are created") {
+        REQUIRE(without_c.size() == 3lu);
+        REQUIRE(selected(dataset, space || without_c) ==
                 join(range(0, 2), range(5, 10)));
+        REQUIRE(with_d.size() == 3lu);
+        REQUIRE(selected(dataset, space || with_d) ==
+                join(range(0, 10), {11}));
+        AND_THEN("the list is not changed") {
+          REQUIRE(selections.size() == 2lu);
+          REQUIRE(selected(dataset, space || selections) == range(0, 10));
+        }
       }
     }
     WHEN("using the compound assignment operators") {
@@ -202,6 +222,47 @@ SCENARIO("combining hyperslabs with operators") {
         REQUIRE(selections.front().operation == SelectionOperation::Set);
         REQUIRE(selected(dataset, space || selections) ==
                 join(range(0, 2), range(5, 6)));
+      }
+    }
+  }
+}
+
+SCENARIO("combining a named selection list with several hyperslabs") {
+  auto f = file::create("selection_named_list_test.h5",
+                        file::AccessFlags::Truncate);
+  auto dataset = index_dataset(f, "data", {12});
+  auto space = dataset.dataspace();
+  Hyperslab a{{0}, {2}};  // 0, 1
+  Hyperslab b{{3}, {2}};  // 3, 4
+  Hyperslab c{{6}, {2}};  // 6, 7
+  Hyperslab d{{9}, {2}};  // 9, 10
+
+  GIVEN("a selection list of two hyperslabs") {
+    SelectionList base = a | b;
+    WHEN("combining it with one hyperslab after another") {
+      auto with_c = base | c;
+      auto with_d = base | d;
+      THEN("the list is not changed") {
+        REQUIRE(base.size() == 2lu);
+        REQUIRE(selected(dataset, space || base) == Ints({0, 1, 3, 4}));
+      }
+      THEN("every result contains only its own hyperslab") {
+        REQUIRE(with_c.size() == 3lu);
+        REQUIRE(selected(dataset, space || with_c) ==
+                Ints({0, 1, 3, 4, 6, 7}));
+        REQUIRE(with_d.size() == 3lu);
+        REQUIRE(selected(dataset, space || with_d) ==
+                Ints({0, 1, 3, 4, 9, 10}));
+      }
+    }
+    WHEN("using the compound assignment operator") {
+      base |= c;
+      auto with_d = base | d;
+      THEN("only the compound assignment changes the list") {
+        REQUIRE(base.size() == 3lu);
+        REQUIRE(selected(dataset, space || base) == Ints({0, 1, 3, 4, 6, 7}));
+        REQUIRE(selected(dataset, space || with_d) ==
+                Ints({0, 1, 3, 4, 6, 7, 9, 10}));
       }
     }
   }
@@ -265,6 +326,13 @@ SCENARIO("combining point selections with operators") {
     auto selections = p1 + p2 + Points(Coordinates{{0}});
 #endif
     REQUIRE(selected(dataset, space || selections) == Ints({1, 3, 7, 0}));
+  }
+  THEN("+ doesn't change a list") {
+    auto selections = p1 + p2;
+    auto more = selections + p1;
+    REQUIRE(more.size() == 3lu);
+    REQUIRE(selections.size() == 2lu);
+    REQUIRE(selected(dataset, space || selections) == Ints({1, 3, 7}));
   }
   THEN("+= appends points to a list") {
     SelectionList selections;

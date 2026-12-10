@@ -171,9 +171,9 @@ DLL_EXPORT Dataspace operator||(const Dataspace &space, const Points &selection)
 //!
 //! \c a \c + \c b creates a selection list which selects the points of
 //! \c a and appends the points of \c b (SelectionOperation::Append).
-//! Further point selections are appended to the result.  A selection list
-//! which is not a temporary is extended, as by \c +=, a constant selection
-//! list is copied.
+//! Further point selections are appended to the result.  The operator
+//! returns a new selection list, i.e. it doesn't change a selection list on
+//! its left side, which is extended by \c +=.
 //!
 //! Point selections cannot be combined with hyperslabs, the corresponding
 //! operators are deleted.
@@ -181,10 +181,9 @@ DLL_EXPORT Dataspace operator||(const Dataspace &space, const Points &selection)
 //! \throws std::runtime_error if a selection list contains hyperslabs
 //!
 //! @{
-DLL_EXPORT SelectionList operator+(const Points &a, const Points &b);
-DLL_EXPORT SelectionList &operator+(SelectionList &selections, const Points &b);
-DLL_EXPORT SelectionList operator+(const SelectionList &selections, const Points &b);
-DLL_EXPORT SelectionList operator+(SelectionList &&selections, const Points &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator+(const Points &a, const Points &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator+(const SelectionList &selections, const Points &b);
+H5CPP_NODISCARD DLL_EXPORT SelectionList operator+(SelectionList &&selections, const Points &b);
 DLL_EXPORT SelectionList &operator+=(SelectionList &selections, const Points &b);
 
 SelectionList operator|(const Points &, const Points &) = delete;
