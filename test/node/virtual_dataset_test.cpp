@@ -334,10 +334,10 @@ Dimensions extent(const View &view) {
 // and the map can no longer be applied.
 //
 SCENARIO("reading an unlimited printf-style mapping back from a file") {
-  dataspace::Simple module_space{{kSize}};
+  dataspace::Simple source_space{{kSize}};
   for (int index = 0; index < 3; ++index)
     create_source("vds_printf_source_" + std::to_string(index) + ".h5",
-                  module_space, index + 1);
+                  source_space, index + 1);
   dataspace::Simple vds_space{{0, kSize},
                               {dataspace::Simple::unlimited, kSize}};
   {
@@ -347,7 +347,7 @@ SCENARIO("reading an unlimited printf-style mapping back from a file") {
         View{vds_space,
              Hyperslab{{0, 0}, {1, kSize}, {H5S_UNLIMITED, 1}, {1, 1}}},
         "vds_printf_source_%b.h5", Path("/module_data"),
-        View{module_space})};
+        View{source_space})};
     node::VirtualDataset vds(f.root(), Path("printf"),
                              datatype::create<int>(), vds_space, maps);
   }
@@ -537,14 +537,14 @@ SCENARIO("looking up the source extents of a virtual dataset") {
 
 SCENARIO("source views of in-memory mappings") {
   GIVEN("an unlimited printf-style mapping of whole sources") {
-    dataspace::Simple module_space{{kSize}};
+    dataspace::Simple source_space{{kSize}};
     dataspace::Simple vds_space{{0, kSize},
                                 {dataspace::Simple::unlimited, kSize}};
     property::DatasetCreationList dcpl;
     property::VirtualDataMap(
         View{vds_space,
              Hyperslab{{0, 0}, {1, kSize}, {H5S_UNLIMITED, 1}, {1, 1}}},
-        "source_%b.h5", Path("/module_data"), View{module_space})(dcpl);
+        "source_%b.h5", Path("/module_data"), View{source_space})(dcpl);
     THEN("the source view keeps the source extent") {
       REQUIRE(dcpl.virtual_map(0).source_view().size() == kSize);
     }
