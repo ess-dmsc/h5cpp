@@ -35,7 +35,7 @@
 #include <h5cpp/node/group.hpp>
 #include <string>
 #include <h5cpp/contrib/stl/stl.hpp>
-#if !defined(_WIN32) && H5_VERSION_GE(1, 14, 0)
+#ifndef _WIN32
 #include <csignal>
 #include <sys/resource.h>
 #endif
@@ -50,7 +50,7 @@ using namespace hdf5;
 namespace { 
 static const std::string filename = "file_close_test.h5";
 
-#if !defined(_WIN32) && H5_VERSION_GE(1, 14, 0)
+#ifndef _WIN32
 //!
 //! \brief limits the size of written files, i.e. writes beyond the limit fail
 //!
@@ -150,8 +150,87 @@ SCENARIO("Closing file") {
 }
 
 
-// with hdf5 < 1.14 the file identifier refers to a destroyed file after
-// H5Fclose failed, i.e. its next use, e.g. by a destructor, crashes
+SCENARIO("Closing files with several copies") {
+  GIVEN("a file with a strong closing policy") {
+    hdf5::property::FileAccessList fapl;
+    fapl.close_degree(hdf5::property::CloseDegree::Strong);
+    auto file = file::create("file_close_copies_test.h5",
+                             file::AccessFlags::Truncate,
+                             hdf5::property::FileCreationList(), fapl);
+    hid_t id = static_cast<hid_t>(file);
+    // every node keeps a copy of the file in its link
+    auto group = file.root().create_group("data");
+    auto subgroup = group.create_group("sub");
+    file::File copy = file;
+    REQUIRE(H5Iget_ref(id) > 1);
+    THEN("closing the file closes all the copies") {
+      REQUIRE_NOTHROW(file.close());
+      REQUIRE(H5Iget_type(id) == H5I_BADID);
+      REQUIRE_FALSE(file.is_valid());
+      REQUIRE_FALSE(copy.is_valid());
+      REQUIRE_FALSE(group.is_valid());
+      REQUIRE_FALSE(subgroup.is_valid());
+      AND_THEN("the file can be opened in another mode") {
+        auto rw = file::open("file_close_copies_test.h5",
+                             file::AccessFlags::ReadWrite);
+        REQUIRE(rw.root().nodes.exists("data"));
+      }
+    }
+  }
+}
+
+SCENARIO("Closing files which are not open") {
+  GIVEN("a default constructed file") {
+    file::File file;
+    THEN("closing it fails") {
+      REQUIRE_THROWS_AS(file.close(), std::runtime_error);
+    }
+  }
+  GIVEN("a closed file") {
+    auto file = file::create("file_close_closed_test.h5",
+                             file::AccessFlags::Truncate);
+    file.close();
+    THEN("closing it again fails") {
+      REQUIRE_THROWS_AS(file.close(), std::runtime_error);
+    }
+  }
+}
+
+#ifndef _WIN32
+SCENARIO("Flushing a file which cannot be written") {
+  GIVEN("a file in memory with a backing store and a strong closing policy") {
+    hdf5::property::FileAccessList fapl;
+    fapl.close_degree(hdf5::property::CloseDegree::Strong);
+    file::MemoryDriver(1024, true)(fapl);
+    auto file = file::create("file_flush_failure_test.h5",
+                             file::AccessFlags::Truncate,
+                             hdf5::property::FileCreationList(), fapl);
+    auto root_group = file.root();
+    root_group.create_group("data");
+
+    WHEN("the backing store cannot be written") {
+      FileSizeLimit limit(0);
+      THEN("flushing the file fails") {
+        REQUIRE_THROWS_AS(file.flush(file::Scope::Global),
+                          std::runtime_error);
+        AND_THEN("the file is closed when it can be written") {
+          limit.restore();
+          REQUIRE(root_group.is_valid());
+          REQUIRE_NOTHROW(file.close());
+          REQUIRE_FALSE(root_group.is_valid());
+          auto read = file::open("file_flush_failure_test.h5",
+                                 file::AccessFlags::ReadOnly);
+          REQUIRE(read.root().nodes.exists("data"));
+        }
+      }
+    }
+  }
+}
+#endif
+
+// With HDF5 < 1.14 a failed H5Fclose leaves a dangling file identifier
+// (H5F__dest frees the file struct, H5I keeps the ID), so any later use of
+// it crashes; the test therefore runs only with HDF5 >= 1.14.
 #if !defined(_WIN32) && H5_VERSION_GE(1, 14, 0)
 SCENARIO("Closing a file which cannot be flushed") {
   GIVEN("a file in memory with a backing store and a strong closing policy") {
