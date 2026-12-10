@@ -46,6 +46,11 @@ namespace pl = hdf5::property;
 // we need to define these test cases outside of any catch2 MACRO as '#if'-directives inside a
 // macro are not portable
 // tuple contents: (library version enum value, library version string representation)
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wexit-time-destructors"
+#pragma clang diagnostic ignored "-Wglobal-constructors"
+#endif
 const std::initializer_list<std::tuple<pl::LibVersion, std::string>> lib_version_to_strings {
 #if H5_VERSION_GE(1,10,2)
   {pl::LibVersion::V18, "V18"}, 
@@ -66,6 +71,9 @@ const std::initializer_list<std::tuple<pl::LibVersion, std::string>> lib_version
 #endif
   {pl::LibVersion::Earliest, "EARLIEST"}
 };
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
 
 SCENARIO("Writing file access associated enumerations to a stream") {
   GIVEN("library version values") {
