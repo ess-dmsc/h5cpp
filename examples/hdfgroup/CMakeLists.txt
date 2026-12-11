@@ -92,3 +92,12 @@ if (NOT HDF5_VERSION OR HDF5_VERSION VERSION_GREATER_EQUAL "1.10.0")
     target_link_libraries(${example} PRIVATE h5cpp::h5cpp)
   endforeach()
 endif()
+
+# parallel examples (H5PAR) need h5cpp and HDF5 with MPI, they are run with
+# mpirun, e.g. mpirun -n 4 ph5_dataset
+if (H5CPP_MPI_ENABLED)
+  foreach(example ph5_comm_split ph5_dataset ph5_file_create ph5_filtered_writes ph5_filtered_writes_no_sel ph5_hyperslab_by_chunk ph5_hyperslab_by_col ph5_hyperslab_by_pattern ph5_hyperslab_by_row ph5example)
+    add_executable(${example} ${example}.cpp)
+    target_link_libraries(${example} PRIVATE h5cpp::h5cpp)
+  endforeach()
+endif()

@@ -90,3 +90,22 @@ h5ex_examples = [
 foreach example : h5ex_examples
   executable(example, example + '.cpp', dependencies: [h5cpp])
 endforeach
+
+# parallel examples (H5PAR), with h5cpp built with MPI (-Dwith-mpi=true)
+if get_option('with-mpi')
+  foreach example : [
+    'ph5_comm_split',
+    'ph5_dataset',
+    'ph5_file_create',
+    'ph5_filtered_writes',
+    'ph5_filtered_writes_no_sel',
+    'ph5_hyperslab_by_chunk',
+    'ph5_hyperslab_by_col',
+    'ph5_hyperslab_by_pattern',
+    'ph5_hyperslab_by_row',
+    'ph5example',
+  ]
+    executable(example, example + '.cpp',
+               dependencies: [h5cpp, dependency('mpi', language: 'cpp')])
+  endforeach
+endif

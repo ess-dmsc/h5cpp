@@ -151,7 +151,34 @@ classes (`h5_extlink`, `h5_elink_unix2win`), debug tracing
 messages (`h5_shared_mesg`).  `h5_dtransform.c` does not build with HDF5
 1.14.
 
-The parallel examples (H5PAR) need HDF5 with MPI and are not covered yet.
+## Parallel HDF5 (H5PAR)
+
+| h5cpp | C API | topic | processes |
+|---|---|---|---|
+| [ph5_comm_split.cpp](ph5_comm_split.cpp) | [ph5_comm_split.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_comm_split.c) | parallel I/O of a subset of the ranks with a split communicator | 4 |
+| [ph5_dataset.cpp](ph5_dataset.cpp) | [ph5_dataset.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_dataset.c) | collective write of a whole dataset | 4 |
+| [ph5_file_create.cpp](ph5_file_create.cpp) | [ph5_file_create.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_file_create.c) | creating a file in parallel | 4 |
+| [ph5_filtered_writes.cpp](ph5_filtered_writes.cpp) | [ph5_filtered_writes.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_filtered_writes.c) | collective writes to compressed chunked datasets | 4 |
+| [ph5_filtered_writes_no_sel.cpp](ph5_filtered_writes_no_sel.cpp) | [ph5_filtered_writes_no_sel.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_filtered_writes_no_sel.c) | collective filtered writes with ranks without a selection | 4 |
+| [ph5_hyperslab_by_chunk.cpp](ph5_hyperslab_by_chunk.cpp) | [ph5_hyperslab_by_chunk.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_hyperslab_by_chunk.c) | every rank writes one chunk | 4 |
+| [ph5_hyperslab_by_col.cpp](ph5_hyperslab_by_col.cpp) | [ph5_hyperslab_by_col.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_hyperslab_by_col.c) | every rank writes every second column | 2 |
+| [ph5_hyperslab_by_pattern.cpp](ph5_hyperslab_by_pattern.cpp) | [ph5_hyperslab_by_pattern.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_hyperslab_by_pattern.c) | every rank writes a strided pattern | 4 |
+| [ph5_hyperslab_by_row.cpp](ph5_hyperslab_by_row.cpp) | [ph5_hyperslab_by_row.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5_hyperslab_by_row.c) | every rank writes a block of rows | 4 |
+| [ph5example.cpp](ph5example.cpp) | [ph5example.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5PAR/ph5example.c) | independent and collective writes and reads, split communicator | 4 |
+
+The parallel examples need *h5cpp* and HDF5 built with MPI.  They are run
+with `mpirun`, e.g. `mpirun -n 4 ph5_dataset`; the third column is the
+number of processes the C example is written for.  Common helpers are in
+[h5ex_mpi_utils.hpp](h5ex_mpi_utils.hpp): `MPI_Init`/`MPI_Finalize`, a file
+access property list with the MPI-IO driver and a dataset transfer property
+list.  The collective metadata properties (`H5Pset_all_coll_metadata_ops`,
+`H5Pset_coll_metadata_write`) are not wrapped by *h5cpp* yet and are set with
+the C functions.
+
+The verbose mode of `ph5example` (`-v`) prints the data, but not the
+messages of the C example on the success of every C call.  `ph5_subfiling`
+is not covered: *h5cpp* does not wrap the subfiling file driver, and the
+Debian HDF5 packages are built without it.
 
 ## Differences to the C examples
 
