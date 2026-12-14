@@ -35,12 +35,18 @@ set(H5EX_EXAMPLES
   h5ex_t_arrayatt
   h5ex_t_cmpd
   h5ex_t_cmpdatt
+  h5ex_t_cpxcmpd
+  h5ex_t_cpxcmpdatt
   h5ex_t_enum
   h5ex_t_enumatt
   h5ex_t_float
   h5ex_t_floatatt
   h5ex_t_int
   h5ex_t_intatt
+  h5ex_t_objref
+  h5ex_t_objrefatt
+  h5ex_t_regref
+  h5ex_t_regrefatt
   h5ex_t_string
   h5ex_t_stringatt
   h5ex_t_vlen
@@ -75,6 +81,8 @@ set(H5EX_EXAMPLES
   h5_interm_group
   h5_rdwt
   h5_read
+  h5_ref2reg_deprec
+  h5_reference_deprec
   h5_select
   h5_subset
   h5_write

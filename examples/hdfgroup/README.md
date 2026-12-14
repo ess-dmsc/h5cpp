@@ -59,12 +59,18 @@ directory where the programs are run.
 | [h5ex_t_arrayatt.cpp](h5ex_t_arrayatt.cpp) | [h5ex_t_arrayatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_arrayatt.c) | array datatypes in an attribute |
 | [h5ex_t_cmpd.cpp](h5ex_t_cmpd.cpp) | [h5ex_t_cmpd.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_cmpd.c) | compound datatypes in a dataset |
 | [h5ex_t_cmpdatt.cpp](h5ex_t_cmpdatt.cpp) | [h5ex_t_cmpdatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_cmpdatt.c) | compound datatypes in an attribute |
+| [h5ex_t_cpxcmpd.cpp](h5ex_t_cpxcmpd.cpp) | [h5ex_t_cpxcmpd.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_cpxcmpd.c) | a complex compound datatype with references in a dataset |
+| [h5ex_t_cpxcmpdatt.cpp](h5ex_t_cpxcmpdatt.cpp) | [h5ex_t_cpxcmpdatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_cpxcmpdatt.c) | a complex compound datatype with references in an attribute |
 | [h5ex_t_enum.cpp](h5ex_t_enum.cpp) | [h5ex_t_enum.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_enum.c) | enumerated datatypes in a dataset |
 | [h5ex_t_enumatt.cpp](h5ex_t_enumatt.cpp) | [h5ex_t_enumatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_enumatt.c) | enumerated datatypes in an attribute |
 | [h5ex_t_float.cpp](h5ex_t_float.cpp) | [h5ex_t_float.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_float.c) | floating point datatypes in a dataset |
 | [h5ex_t_floatatt.cpp](h5ex_t_floatatt.cpp) | [h5ex_t_floatatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_floatatt.c) | floating point datatypes in an attribute |
 | [h5ex_t_int.cpp](h5ex_t_int.cpp) | [h5ex_t_int.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_int.c) | integer datatypes in a dataset |
 | [h5ex_t_intatt.cpp](h5ex_t_intatt.cpp) | [h5ex_t_intatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_intatt.c) | integer datatypes in an attribute |
+| [h5ex_t_objref.cpp](h5ex_t_objref.cpp) | [h5ex_t_objref.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_objref.c) | object references in a dataset |
+| [h5ex_t_objrefatt.cpp](h5ex_t_objrefatt.cpp) | [h5ex_t_objrefatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_objrefatt.c) | object references in an attribute |
+| [h5ex_t_regref.cpp](h5ex_t_regref.cpp) | [h5ex_t_regref.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_regref.c) | region references in a dataset |
+| [h5ex_t_regrefatt.cpp](h5ex_t_regrefatt.cpp) | [h5ex_t_regrefatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_regrefatt.c) | region references in an attribute |
 | [h5ex_t_string.cpp](h5ex_t_string.cpp) | [h5ex_t_string.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_string.c) | fixed-length strings in a dataset |
 | [h5ex_t_stringatt.cpp](h5ex_t_stringatt.cpp) | [h5ex_t_stringatt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_stringatt.c) | fixed-length strings in an attribute |
 | [h5ex_t_vlen.cpp](h5ex_t_vlen.cpp) | [h5ex_t_vlen.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5T/h5ex_t_vlen.c) | variable-length datatypes in a dataset |
@@ -75,9 +81,15 @@ directory where the programs are run.
 The other datatype examples of the HDF Group need features which *h5cpp*
 does not wrap yet, so they are not covered: bitfields (`h5ex_t_bit`), opaque
 datatypes (`h5ex_t_opaque`), committed datatypes (`h5ex_t_commit`),
-datatype conversion (`h5ex_t_convert`), object and region references
-(`h5ex_t_objref`, `h5ex_t_regref`) and the compound datatype with references
-(`h5ex_t_cpxcmpd`).
+and datatype conversion (`h5ex_t_convert`).
+
+The references are `node::ObjectReference` and `node::RegionReference`,
+which are written with the datatypes `H5T_STD_REF_OBJ` and
+`H5T_STD_REF_DSETREG`, as the C examples do with the HDF5 1.10 API
+(`-DH5_USE_110_API`).  With the HDF5 1.12 API the C examples write them with
+`H5T_STD_REF`, so only then do the files differ.  The types and the data of
+the two complex compound examples are defined in
+[h5ex_cpxcmpd.hpp](h5ex_cpxcmpd.hpp).
 
 ## Virtual datasets (H5VDS)
 
@@ -139,13 +151,17 @@ keeps datatype identifiers in static variables, so this is not done.
 | [h5_interm_group.cpp](h5_interm_group.cpp) | [h5_interm_group.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_interm_group.c) | intermediate groups |
 | [h5_rdwt.cpp](h5_rdwt.cpp) | [h5_rdwt.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_rdwt.c) | writing and reading a dataset (run after h5_crtdat) |
 | [h5_read.cpp](h5_read.cpp) | [h5_read.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_read.c) | reading a hyperslab into a 3D buffer (run after h5_write) |
+| [h5_ref2reg_deprec.cpp](h5_ref2reg_deprec.cpp) | [h5_ref2reg_deprec.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_ref2reg_deprec.c) | region references to a hyperslab and to points |
+| [h5_reference_deprec.cpp](h5_reference_deprec.cpp) | [h5_reference_deprec.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_reference_deprec.c) | object references to a group and a dataset |
 | [h5_select.cpp](h5_select.cpp) | [h5_select.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_select.c) | hyperslab, point and union selections |
 | [h5_subset.cpp](h5_subset.cpp) | [h5_subset.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_subset.c) | writing and reading a subset |
 | [h5_write.cpp](h5_write.cpp) | [h5_write.c](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/TUTR/h5_write.c) | writing a dataset |
 
 The other tutorial examples need features which *h5cpp* does not wrap yet:
-references (`h5_ref2reg_deprec`, `h5_ref_compat`, `h5_reference_deprec`,
-`h5_ref_extern`), file mounting (`h5_mount`), user-defined and external link
+the references of the HDF5 1.12 API (`H5R_ref_t`), which can point to
+objects of other files (`h5_ref_extern`) and which old references are
+converted to (`h5_ref_compat`), file mounting (`h5_mount`), user-defined and
+external link
 classes (`h5_extlink`, `h5_elink_unix2win`), debug tracing
 (`h5_debug_trace`), the split driver (`h5_drivers`) and shared object header
 messages (`h5_shared_mesg`).  `h5_dtransform.c` does not build with HDF5
@@ -202,9 +218,6 @@ Debian HDF5 packages are built without it.
   * enumerations with a base type which is not native (`H5Tconvert` and
     `H5Tenum_insert` in `h5ex_t_enum`),
   * reclaiming the memory of variable-length fields of compound types
-    (`H5Treclaim` in `h5ex_t_cmpd`),
+    (`H5Treclaim` in `h5ex_t_cmpd` and `h5ex_t_cpxcmpd`),
   * variable-length arrays in attributes, which are converted with the
     buffer trait by hand in `h5ex_t_vlenatt`.
-* `h5ex_d_sofloat` and `h5ex_d_soint` read the filters with
-  `ExternalFilters::fill()`, because `Dataset::filters()` reads at most 16
-  parameters of a filter and the Scale-Offset filter stores 20 (#743).
