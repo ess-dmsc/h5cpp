@@ -106,6 +106,9 @@ Node ObjectReference::dereference(const Node &location) const {
 }
 
 NodeType ObjectReference::type(const Node &location) const {
+  if (is_null())
+    error::Singleton::instance().throw_with_stack(
+        "Cannot retrieve the type of a null object reference!");
   H5O_type_t type;
   if (H5Rget_obj_type2(static_cast<hid_t>(location), H5R_OBJECT, &reference_,
                        &type) < 0)
@@ -115,6 +118,9 @@ NodeType ObjectReference::type(const Node &location) const {
 }
 
 Path ObjectReference::path(const Node &location) const {
+  if (is_null())
+    error::Singleton::instance().throw_with_stack(
+        "Cannot retrieve the path of a null object reference!");
   return referenced_path(location, H5R_OBJECT, &reference_);
 }
 
@@ -175,6 +181,9 @@ dataspace::Dataspace RegionReference::selection(const Node &location) const {
 }
 
 Path RegionReference::path(const Node &location) const {
+  if (is_null())
+    error::Singleton::instance().throw_with_stack(
+        "Cannot retrieve the path of a null region reference!");
   return referenced_path(location, H5R_DATASET_REGION, &reference_);
 }
 

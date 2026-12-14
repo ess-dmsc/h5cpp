@@ -48,6 +48,8 @@ SCENARIO("object references") {
       REQUIRE(ref.is_null());
       REQUIRE(ref == node::ObjectReference());
       REQUIRE_THROWS_AS(ref.dereference(root), std::runtime_error);
+      REQUIRE_THROWS_AS(ref.type(root), std::runtime_error);
+      REQUIRE_THROWS_AS(ref.path(root), std::runtime_error);
     }
   }
 
@@ -150,6 +152,7 @@ SCENARIO("region references") {
       REQUIRE(ref.is_null());
       REQUIRE_THROWS_AS(ref.dereference(root), std::runtime_error);
       REQUIRE_THROWS_AS(ref.selection(root), std::runtime_error);
+      REQUIRE_THROWS_AS(ref.path(root), std::runtime_error);
     }
   }
 

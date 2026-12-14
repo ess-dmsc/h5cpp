@@ -48,7 +48,13 @@ namespace node {
 //! of HDF5.
 //!
 //! A default constructed reference is a null reference, which does not
-//! point to any object.
+//! point to any object.  Its methods with a location throw an exception.
+//!
+//! The reference stores only the address of the object in its file, not
+//! the file.  The location of the methods must be an object of the file in
+//! which the reference was created: HDF5 cannot detect another file, so
+//! the methods may return an unrelated object of that file without an
+//! error.
 //!
 //! \code
 //! node::ObjectReference ref(file.root().get_group("data"));
@@ -105,7 +111,8 @@ class DLL_EXPORT ObjectReference {
   //!
   //! \brief type of the object to which the reference points
   //!
-  //! \throws std::runtime_error in case of a failure
+  //! \throws std::runtime_error in case of a failure, e.g. for a null
+  //!                            reference
   //! \param location any object of the file in which the reference was
   //!                 created
   //!
@@ -117,7 +124,8 @@ class DLL_EXPORT ObjectReference {
   //! An object can have several paths, the path found first by HDF5 is
   //! returned.
   //!
-  //! \throws std::runtime_error in case of a failure
+  //! \throws std::runtime_error in case of a failure, e.g. for a null
+  //!                            reference
   //! \param location any object of the file in which the reference was
   //!                 created
   //!
@@ -145,7 +153,11 @@ DLL_EXPORT bool operator!=(const ObjectReference &lhs,
 //! std::vector<RegionReference>, which are written with the HDF5 datatype
 //! H5T_STD_REF_DSETREG.  The datatype is supported by all versions of HDF5.
 //!
-//! A default constructed reference is a null reference.
+//! A default constructed reference is a null reference.  Its methods with
+//! a location throw an exception.
+//!
+//! As for ObjectReference, the location of the methods must be an object of
+//! the file in which the reference was created.
 //!
 //! \code
 //! node::RegionReference ref(dataset, dataspace::Hyperslab({2, 0}, {1, 4}));
@@ -194,7 +206,8 @@ class DLL_EXPORT RegionReference {
   //!
   //! \brief open the dataset to which the reference points
   //!
-  //! \throws std::runtime_error in case of a failure
+  //! \throws std::runtime_error in case of a failure, e.g. for a null
+  //!                            reference
   //! \param location any object of the file in which the reference was
   //!                 created
   //!
@@ -206,7 +219,8 @@ class DLL_EXPORT RegionReference {
   //! The dataspace can be used to read or write the elements of the
   //! region, e.g. Dataset::read(data, mem_type, mem_space, file_space).
   //!
-  //! \throws std::runtime_error in case of a failure
+  //! \throws std::runtime_error in case of a failure, e.g. for a null
+  //!                            reference
   //! \param location any object of the file in which the reference was
   //!                 created
   //!
@@ -215,7 +229,8 @@ class DLL_EXPORT RegionReference {
   //!
   //! \brief path of the dataset to which the reference points
   //!
-  //! \throws std::runtime_error in case of a failure
+  //! \throws std::runtime_error in case of a failure, e.g. for a null
+  //!                            reference
   //! \param location any object of the file in which the reference was
   //!                 created
   //!
