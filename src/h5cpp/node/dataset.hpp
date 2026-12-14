@@ -635,6 +635,30 @@ class DLL_EXPORT Dataset : public Node
                             property::DatasetTransferList::get()) const;
 
     //!
+    //! \brief read entire dataset into a new instance of T
+    //!
+    //! The instance is created for the size of the dataset by
+    //! dataspace::allocate(), e.g. a std::vector with the number of elements
+    //! of the dataset, and returned
+    //!
+    //! \code
+    //! auto values = dataset.read<std::vector<int>>();
+    //! \endcode
+    //!
+    //! For repeated reading of data of the same size, read() into an
+    //! existing instance avoids the allocation.
+    //!
+    //! \throws std::runtime_error in case of a failure, e.g. if a scalar type
+    //!                            is read from a dataset of several elements
+    //! \tparam T destination type
+    //! \param dtpl reference to a dataset transfer property list
+    //! \return instance of T with the data
+    //!
+    template<typename T>
+    T read(const property::DatasetTransferList &dtpl =
+               property::DatasetTransferList::get()) const;
+
+    //!
     //! \brief write data to a selection
     //!
     //! Write data from an instance of T to a selection of the dataset.
@@ -696,6 +720,27 @@ class DLL_EXPORT Dataset : public Node
     void read(T &data,const dataspace::Selection &selection,
               const property::DatasetTransferList &dtpl =
                   property::DatasetTransferList::get()) const;
+
+    //!
+    //! \brief reading a selection of a dataset into a new instance of T
+    //!
+    //! The instance is created for the number of selected elements by
+    //! dataspace::allocate() and returned
+    //!
+    //! \code
+    //! auto row = dataset.read<std::vector<int>>(dataspace::Hyperslab{{2, 0}, {1, 10}});
+    //! \endcode
+    //!
+    //! \throws std::runtime_error in case of a failure
+    //! \tparam T type of the destination object
+    //! \param selection reference to the selection
+    //! \param dtpl reference to a dataset transfer property list
+    //! \return instance of T with the data
+    //!
+    template<typename T>
+    T read(const dataspace::Selection &selection,
+           const property::DatasetTransferList &dtpl =
+               property::DatasetTransferList::get()) const;
 
     //!
     //! \brief reading data from a selection
@@ -1393,18 +1438,32 @@ template<typename T>
 void Dataset::read(T &data,const dataspace::Selection &selection,
                    const property::DatasetTransferList &dtpl)
 {
-  hdf5::datatype::DatatypeHolder mem_type_holder;
   hdf5::dataspace::DataspaceHolder mem_space_holder(space_pool);
-  read_reshape(data, mem_type_holder.get(data), mem_space_holder.get(data), selection, dtpl);
+  if(file_type_class == datatype::Class::String){
+    // strings are read with the string type of the dataset,
+    // e.g. fixed length strings
+    read_reshape(data, file_type_, mem_space_holder.get(data), selection, dtpl);
+  }
+  else {
+    hdf5::datatype::DatatypeHolder mem_type_holder;
+    read_reshape(data, mem_type_holder.get(data), mem_space_holder.get(data), selection, dtpl);
+  }
 }
 
 template<typename T>
 void Dataset::read(T &data,const dataspace::Selection &selection,
                    const property::DatasetTransferList &dtpl) const
 {
-  hdf5::datatype::DatatypeHolder mem_type_holder;
   hdf5::dataspace::DataspaceHolder mem_space_holder;
-  read_reshape(data, mem_type_holder.get(data), mem_space_holder.get(data), selection, dtpl);
+  if(file_type_class == datatype::Class::String){
+    // strings are read with the string type of the dataset,
+    // e.g. fixed length strings
+    read_reshape(data, file_type_, mem_space_holder.get(data), selection, dtpl);
+  }
+  else {
+    hdf5::datatype::DatatypeHolder mem_type_holder;
+    read_reshape(data, mem_type_holder.get(data), mem_space_holder.get(data), selection, dtpl);
+  }
 }
 
 template<typename T>
@@ -1518,11 +1577,37 @@ void Dataset::read(T &data,const property::DatasetTransferList &dtpl)
 }
 
 template<typename T>
+T Dataset::read(const property::DatasetTransferList &dtpl) const
+{
+  T data = dataspace::allocate<T>(dataspace());
+  read(data, dtpl);
+  return data;
+}
+
+template<typename T>
+T Dataset::read(const dataspace::Selection &selection,
+                const property::DatasetTransferList &dtpl) const
+{
+  dataspace::Dataspace space = dataspace();
+  space.selection(dataspace::SelectionOperation::Set, selection);
+  T data = dataspace::allocate<T>(space);
+  read(data, selection, dtpl);
+  return data;
+}
+
+template<typename T>
 void Dataset::read(T &data,const property::DatasetTransferList &dtpl) const
 {
-  hdf5::datatype::DatatypeHolder mem_type_holder;
   hdf5::dataspace::DataspaceHolder mem_space_holder;
-  read_reshape(data, mem_type_holder.get(data), mem_space_holder.get(data), dtpl);
+  if(file_type_class == datatype::Class::String){
+    // in hdf5 1.12.1 UFT8 data cannot be read to an ASCII buffer,
+    // as for the non-const read
+    read_reshape(data, file_type_, mem_space_holder.get(data), dtpl);
+  }
+  else {
+    hdf5::datatype::DatatypeHolder mem_type_holder;
+    read_reshape(data, mem_type_holder.get(data), mem_space_holder.get(data), dtpl);
+  }
 }
 
 
