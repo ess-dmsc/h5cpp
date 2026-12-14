@@ -71,7 +71,7 @@ int main() {
   // Set the file access property list to allow the latest file format.
   // This will allow the library to create new compact format groups.
   property::FileAccessList fapl;
-  fapl.library_version_bounds(property::LibVersion::Earliest,
+  fapl.library_version_bounds(property::LibVersion::Latest,
                               property::LibVersion::Latest);
 
   // Create file 2 using the new file access property list.
