@@ -83,8 +83,10 @@ var annotated_dup =
         [ "Node", "classhdf5_1_1node_1_1Node.html", "classhdf5_1_1node_1_1Node" ],
         [ "NodeIterator", "classhdf5_1_1node_1_1NodeIterator.html", "classhdf5_1_1node_1_1NodeIterator" ],
         [ "NodeView", "classhdf5_1_1node_1_1NodeView.html", "classhdf5_1_1node_1_1NodeView" ],
+        [ "ObjectReference", "classhdf5_1_1node_1_1ObjectReference.html", "classhdf5_1_1node_1_1ObjectReference" ],
         [ "RecursiveLinkIterator", "classhdf5_1_1node_1_1RecursiveLinkIterator.html", "classhdf5_1_1node_1_1RecursiveLinkIterator" ],
         [ "RecursiveNodeIterator", "classhdf5_1_1node_1_1RecursiveNodeIterator.html", "classhdf5_1_1node_1_1RecursiveNodeIterator" ],
+        [ "RegionReference", "classhdf5_1_1node_1_1RegionReference.html", "classhdf5_1_1node_1_1RegionReference" ],
         [ "VirtualDataset", "classhdf5_1_1node_1_1VirtualDataset.html", "classhdf5_1_1node_1_1VirtualDataset" ]
       ] ],
       [ "property", "namespacehdf5_1_1property.html", [

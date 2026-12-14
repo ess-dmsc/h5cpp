@@ -13,6 +13,7 @@ var dir_11242a4c663f399ec9eec77507ec637a =
     [ "node_view.hpp", "node__view_8hpp.html", "node__view_8hpp" ],
     [ "recursive_link_iterator.hpp", "recursive__link__iterator_8hpp.html", "recursive__link__iterator_8hpp" ],
     [ "recursive_node_iterator.hpp", "recursive__node__iterator_8hpp.html", "recursive__node__iterator_8hpp" ],
+    [ "reference.hpp", "reference_8hpp.html", "reference_8hpp" ],
     [ "types.hpp", "node_2types_8hpp.html", "node_2types_8hpp" ],
     [ "virtual_dataset.hpp", "virtual__dataset_8hpp.html", "virtual__dataset_8hpp" ]
 ];

@@ -97,10 +97,12 @@ var hierarchy =
     ] ],
     [ "hdf5::ObjectHandle", "classhdf5_1_1ObjectHandle.html", null ],
     [ "hdf5::ObjectId", "classhdf5_1_1ObjectId.html", null ],
+    [ "hdf5::node::ObjectReference", "classhdf5_1_1node_1_1ObjectReference.html", null ],
     [ "hdf5::dataspace::OperationWithSelection", "structhdf5_1_1dataspace_1_1OperationWithSelection.html", null ],
     [ "hdf5::Path", "classhdf5_1_1Path.html", null ],
     [ "hdf5::node::RecursiveLinkIterator", "classhdf5_1_1node_1_1RecursiveLinkIterator.html", null ],
     [ "hdf5::node::RecursiveNodeIterator", "classhdf5_1_1node_1_1RecursiveNodeIterator.html", null ],
+    [ "hdf5::node::RegionReference", "classhdf5_1_1node_1_1RegionReference.html", null ],
     [ "std::runtime_error", null, [
       [ "hdf5::error::H5CError", "classhdf5_1_1error_1_1H5CError.html", null ]
     ] ],

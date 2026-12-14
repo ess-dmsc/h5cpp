@@ -1,9 +1,9 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,158,117,183"/>
-<area shape="rect" id="Node000001" href="$structhdf5_1_1dataspace_1_1detail_1_1HasTraitAllocate_3_01T_00_01std_1_1void__t_3_01decltype_07T207e6f9c084ece40f0213e02039ce051.html" title=" " alt="" coords="166,5,391,104"/>
-<area shape="poly" id="edge52_Node000000_Node000001" title=" " alt="" coords="98,149,185,102,187,106,100,153"/>
-<area shape="rect" id="Node000002" href="$structhdf5_1_1dataspace_1_1detail_1_1HasTraitSize_3_01T_00_01std_1_1void__t_3_01decltype_07TypeT394ac5365b0dcca55482f45f92f5c357.html" title=" " alt="" coords="167,129,391,213"/>
-<area shape="poly" id="edge53_Node000000_Node000002" title=" " alt="" coords="131,168,166,168,166,173,131,173"/>
-<area shape="rect" id="Node000003" href="$structhdf5_1_1datatype_1_1detail_1_1HasTraitSize_3_01T_00_01std_1_1void__t_3_01decltype_07TypeTr5e58d0ccef4fc569b971c3a4dd8e3160.html" title=" " alt="" coords="165,237,392,336"/>
-<area shape="poly" id="edge54_Node000000_Node000003" title=" " alt="" coords="100,188,187,235,185,240,98,193"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,92,124,117"/>
+<area shape="rect" id="Node000001" href="$structhdf5_1_1dataspace_1_1detail_1_1HasTraitAllocate.html" title="true if the dataspace trait of T provides allocate()" alt="" coords="198,5,369,60"/>
+<area shape="poly" id="edge48_Node000000_Node000001" title=" " alt="" coords="116,85,199,57,201,63,118,90"/>
+<area shape="rect" id="Node000002" href="$structhdf5_1_1dataspace_1_1detail_1_1HasTraitSize.html" title="true if the dataspace trait of T provides size()" alt="" coords="172,85,395,125"/>
+<area shape="poly" id="edge49_Node000000_Node000002" title=" " alt="" coords="138,102,172,102,172,107,138,107"/>
+<area shape="rect" id="Node000003" href="$structhdf5_1_1datatype_1_1detail_1_1HasTraitSize.html" title="true if the data type trait of T provides size()" alt="" coords="172,149,395,189"/>
+<area shape="poly" id="edge50_Node000000_Node000003" title=" " alt="" coords="121,119,173,134,213,146,212,151,171,139,120,124"/>
 </map>
