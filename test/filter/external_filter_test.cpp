@@ -218,6 +218,13 @@ SCENARIO("reading the parameters of several filters") {
       REQUIRE(filters[1].name().empty());
       REQUIRE_THAT(filters[1].cd_values(), Equals(CdValues{9u}));
     }
+    THEN("the parameters are read with a too small buffer") {
+      filter::ExternalFilters filters;
+      filters.fill(dcpl, 0);
+      REQUIRE(filters.size() == 2lu);
+      REQUIRE(filters[0].cd_values().empty());
+      REQUIRE_THAT(filters[1].cd_values(), Equals(CdValues{9u}));
+    }
   }
 }
 

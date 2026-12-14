@@ -112,7 +112,50 @@ The constructor call for such a selection would look like this
 Point selections
 ================
 
-.. todo:: write this section
+A point selection (:cpp:class:`Points`) selects individual elements of a
+dataspace by their coordinates. It is created for the rank of the dataspace
+and the points are added with :cpp:func:`add` or :cpp:func:`add_set`, or it is
+created from a list of coordinates
+
+.. code-block:: cpp
+
+    using namespace hdf5;
+
+    dataspace::Points points({{3, 4}, {0, 0}, {2, 1}});   // three points
+
+    dataspace::Points column(2);                          // rank 2
+    column.add({0, 2});
+    column.add_set({{1, 2}, {2, 2}, {3, 2}});
+
+:cpp:func:`points` returns the number of selected points. Point selections are
+used for reading and writing like hyperslabs
+
+.. code-block:: cpp
+
+    std::vector<int> values(points.points());
+    dataset.read(values, points);
+
+    dataset.write(std::vector<int>(column.points(), -1), column);
+
+Unlike hyperslabs, whose elements are read in the order in which they are
+stored, the values of a point selection are read and written in the order of
+the points, e.g. for a dataset with the values ``10*i + j`` the points above
+give ``34 0 21``.
+
+.. note::
+
+    A single point written as ``Points({{i, j}})`` is ambiguous with the copy
+    constructor of :cpp:class:`Points` for gcc older than 13.2 and msvc older
+    than 19.39 (Visual Studio 2022 17.9). For these compilers create the
+    selection with the rank and add the point, ``Points point(2);
+    point.add({i, j});``, or give the type of the coordinates,
+    ``Points(std::vector<std::vector<hsize_t>>{{i, j}})``.
+
+Point selections are combined with the ``+`` operator, see
+:ref:`selection-operators`.
+
+The examples ``examples/point_selection.cpp`` and
+``examples/read_dataset.cpp`` show point selections in complete programs.
 
 
 Selection operations and containers

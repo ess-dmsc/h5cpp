@@ -7,6 +7,7 @@ set(test_sources node_test.cpp
                  link_test.cpp
                  group_test.cpp
                  dataset_test.cpp
+                 dataset_read_value_test.cpp
                  group_node_iteration_test.cpp
                  dataset_partial_io_test.cpp
                  dataset_extent_test.cpp
@@ -27,6 +28,7 @@ set(test_sources node_test.cpp
                  link_target_test.cpp
                  dataset_io_speed_test.cpp
                  virtual_dataset_test.cpp
+                 reference_test.cpp
                  dataset_direct_chunk_test.cpp
                  external_dataset_test.cpp)
 

@@ -96,7 +96,7 @@ const std::vector<Availability> ExternalFilters::fill(const property::DatasetCre
 {
   std::vector<Availability> flags;
   size_t nfilters = dcpl.nfilters();
-  unsigned int flag;
+  unsigned int flag = 0;
   std::vector<char> fname(max_name_size);
 
   for(unsigned int nf=0; nf != nfilters; nf++)
@@ -106,22 +106,33 @@ const std::vector<Availability> ExternalFilters::fill(const property::DatasetCre
     // reset for every filter
     size_t cd_number = max_cd_number;
     std::vector<unsigned int> cd_values(max_cd_number);
-    int filter_id = H5Pget_filter(static_cast<hid_t>(dcpl),
-			      nf,
-			      &flag,
-			      &cd_number,
-			      cd_values.data(),
-			      fname.size(),
-			      fname.data(),
-			      nullptr);
-    if(filter_id < 0)
+    int filter_id = -1;
+    // a filter with more parameters than the buffer is read again
+    // into a buffer of the number of its parameters
+    for(int attempt = 0; attempt != 2; attempt++)
     {
-      std::stringstream ss;
-      ss << "Failure to read a parameters of filter ("
-	 << nf << ") from " << dcpl.get_class();
-      error::Singleton::instance().throw_with_stack(ss.str());
+      size_t buffer_size = cd_values.size();
+      cd_number = buffer_size;
+      filter_id = H5Pget_filter(static_cast<hid_t>(dcpl),
+				nf,
+				&flag,
+				&cd_number,
+				cd_values.data(),
+				fname.size(),
+				fname.data(),
+				nullptr);
+      if(filter_id < 0)
+      {
+	std::stringstream ss;
+	ss << "Failure to read a parameters of filter ("
+	   << nf << ") from " << dcpl.get_class();
+	error::Singleton::instance().throw_with_stack(ss.str());
+      }
+      if(cd_number <= buffer_size)
+	break;
+      cd_values.resize(cd_number);
     }
-    if(cd_number > max_cd_number)
+    if(cd_number > cd_values.size())
     {
       std::stringstream ss;
       ss<<"Too many filter parameters in " << dcpl.get_class();
