@@ -200,7 +200,7 @@
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>dcpl</strong> – reference to the dataset creation property list </p></li>
-<li><p><strong>max_cd_number</strong> – maximal numer of cd_values </p></li>
+<li><p><strong>max_cd_number</strong> – initial size of the buffer for cd_values, filters with more cd_values, e.g. the scale-offset filter of a dataset, are read again into a larger buffer </p></li>
 <li><p><strong>max_name_size</strong> – maximal fileter name size </p></li>
 </ul>
 </dd>
@@ -906,10 +906,10 @@ The filter is optional by default like in HDF5, the flag is applied to the prope
         <li class="nav-item nav-item-this"><a href="">Namespace <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hdf5::filter</span></code></a></li> 
       </ul>
     </div>
-<li>generated on 2026-12-14 09:11:04 from master (7419175)</li>
+<li>generated on 2026-12-14 09:19:39 from master (3974298)</li>
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-14 09:11:04 from master (7419175).
+    &#169; Copyright 2017, Deutsches Elektronen-Synchrotron, European Spallation Source ERIC; generated on 2026-12-14 09:19:39 from master (3974298).
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
 
