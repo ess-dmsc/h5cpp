@@ -39,6 +39,7 @@ var namespacehdf5_1_1dataspace =
       [ "Simple", "namespacehdf5_1_1dataspace.html#a3b7b3b477367d968955f89ebac18f67aa1fbb1e3943c2c6c560247ac8f9289780", null ],
       [ "NoData", "namespacehdf5_1_1dataspace.html#a3b7b3b477367d968955f89ebac18f67aacbf169aecd4365561eb6b245659f55d8", null ]
     ] ],
+    [ "allocate", "namespacehdf5_1_1dataspace.html#af1e5dc8d4d61ac68a5c7129fcb851106", null ],
     [ "append", "namespacehdf5_1_1dataspace.html#a80a01444e676112dba0b6c20954ad056", null ],
     [ "cptr", "namespacehdf5_1_1dataspace.html#ad46e58683ccdf655b75edcd2f7ffbdf6", null ],
     [ "create", "namespacehdf5_1_1dataspace.html#a821b73fe27d1ab7611acf3ab125a2dbe", null ],

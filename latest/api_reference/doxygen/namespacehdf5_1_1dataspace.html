@@ -224,6 +224,10 @@ Functions</h2></td></tr>
 <tr class="memitem:a0a8b6cbaab521333a16186155d39f90f"><td class="memTemplItemLeft" align="right" valign="top">size_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1dataspace.html#a0a8b6cbaab521333a16186155d39f90f">size</a> (const T &amp;value)</td></tr>
 <tr class="memdesc:a0a8b6cbaab521333a16186155d39f90f"><td class="mdescLeft">&#160;</td><td class="mdescRight">number of elements of an instance of T  <br /></td></tr>
 <tr class="separator:a0a8b6cbaab521333a16186155d39f90f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1e5dc8d4d61ac68a5c7129fcb851106" id="r_af1e5dc8d4d61ac68a5c7129fcb851106"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:af1e5dc8d4d61ac68a5c7129fcb851106"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacehdf5_1_1dataspace.html#af1e5dc8d4d61ac68a5c7129fcb851106">allocate</a> (const <a class="el" href="classhdf5_1_1dataspace_1_1Dataspace.html">Dataspace</a> &amp;space)</td></tr>
+<tr class="memdesc:af1e5dc8d4d61ac68a5c7129fcb851106"><td class="mdescLeft">&#160;</td><td class="mdescRight">create an instance of T for the selected elements of a dataspace  <br /></td></tr>
+<tr class="separator:af1e5dc8d4d61ac68a5c7129fcb851106"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr><td colspan="2"><div class="groupHeader">operators combining hyperslabs</div></td></tr>
 <tr><td colspan="2"><div class="groupText"><p>The operators create a selection list which is applied from left to right onto a dataspace, see <a class="el" href="namespacehdf5_1_1dataspace.html#aca79ce7fda5310b8a131598deb077501">operator||(const Dataspace &amp;,
 const SelectionList &amp;)</a>:</p>
@@ -470,6 +474,40 @@ const SelectionList &amp;)</a>:</p>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="af1e5dc8d4d61ac68a5c7129fcb851106" name="af1e5dc8d4d61ac68a5c7129fcb851106"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1e5dc8d4d61ac68a5c7129fcb851106">&#9670;&#160;</a></span>allocate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T hdf5::dataspace::allocate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhdf5_1_1dataspace_1_1Dataspace.html">Dataspace</a> &amp;&#160;</td>
+          <td class="paramname"><em>space</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The <a class="el" href="namespacehdf5_1_1dataspace.html#af1e5dc8d4d61ac68a5c7129fcb851106" title="create an instance of T for the selected elements of a dataspace">allocate()</a> function of the dataspace trait of T is used if the trait provides it, e.g. a std::vector gets the number of selected elements. Otherwise a default constructed instance is returned, e.g. for scalar types and for user defined traits without <a class="el" href="namespacehdf5_1_1dataspace.html#af1e5dc8d4d61ac68a5c7129fcb851106" title="create an instance of T for the selected elements of a dataspace">allocate()</a>.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>type of the instance </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">space</td><td>dataspace with the selection to read </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>instance of T </dd></dl>
+
+</div>
+</div>
 <a id="a80a01444e676112dba0b6c20954ad056" name="a80a01444e676112dba0b6c20954ad056"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a80a01444e676112dba0b6c20954ad056">&#9670;&#160;</a></span>append()</h2>
 
@@ -2143,7 +2181,7 @@ template&lt;typename T &gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacehdf5.html">hdf5</a></li><li class="navelem"><a class="el" href="namespacehdf5_1_1dataspace.html">dataspace</a></li>
-    <li class="footer">Generated on Mon Dec 14 2026 09:21:48 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Mon Dec 14 2026 09:41:00 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

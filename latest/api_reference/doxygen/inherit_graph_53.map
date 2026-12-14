@@ -1,7 +1,9 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,45,124,70"/>
-<area shape="rect" id="Node000001" href="$structhdf5_1_1dataspace_1_1detail_1_1HasTraitSize.html" title="true if the dataspace trait of T provides size()" alt="" coords="172,5,395,45"/>
-<area shape="poly" id="edge48_Node000000_Node000001" title=" " alt="" coords="138,44,172,39,172,44,138,49"/>
-<area shape="rect" id="Node000002" href="$structhdf5_1_1datatype_1_1detail_1_1HasTraitSize.html" title="true if the data type trait of T provides size()" alt="" coords="172,69,395,109"/>
-<area shape="poly" id="edge49_Node000000_Node000002" title=" " alt="" coords="138,65,172,70,172,76,138,71"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,92,124,117"/>
+<area shape="rect" id="Node000001" href="$structhdf5_1_1dataspace_1_1detail_1_1HasTraitAllocate.html" title="true if the dataspace trait of T provides allocate()" alt="" coords="198,5,369,60"/>
+<area shape="poly" id="edge48_Node000000_Node000001" title=" " alt="" coords="116,85,199,57,201,63,118,90"/>
+<area shape="rect" id="Node000002" href="$structhdf5_1_1dataspace_1_1detail_1_1HasTraitSize.html" title="true if the dataspace trait of T provides size()" alt="" coords="172,85,395,125"/>
+<area shape="poly" id="edge49_Node000000_Node000002" title=" " alt="" coords="138,102,172,102,172,107,138,107"/>
+<area shape="rect" id="Node000003" href="$structhdf5_1_1datatype_1_1detail_1_1HasTraitSize.html" title="true if the data type trait of T provides size()" alt="" coords="172,149,395,189"/>
+<area shape="poly" id="edge50_Node000000_Node000003" title=" " alt="" coords="121,119,173,134,213,146,212,151,171,139,120,124"/>
 </map>
