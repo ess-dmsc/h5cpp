@@ -73,7 +73,12 @@ add_dependencies(examples
 add_subdirectory(attributes)
 add_subdirectory(hdfgroup)
 
-if (H5CPP_SWMR_ENABLED)
+# H5CPP_SWMR_ENABLED is set by an installed h5cpp.  When the examples are
+# built with h5cpp, SWMR is enabled with H5CPP_WITH_SWMR or, as in the top
+# level CMakeLists.txt after the examples are added, for HDF5 >= 1.10.
+if (H5CPP_SWMR_ENABLED OR H5CPP_WITH_SWMR OR
+    (IS_TOP_LEVEL AND (HDF5_VERSION VERSION_GREATER 1.10.0 OR
+                       HDF5_VERSION VERSION_EQUAL 1.10.0)))
   add_subdirectory(swmr)
 endif ()
 
