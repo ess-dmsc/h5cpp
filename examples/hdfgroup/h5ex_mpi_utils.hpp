@@ -30,6 +30,12 @@
 #include <mpi.h>
 #include <stdexcept>
 
+// The name of the environment variable which keeps the files of the
+// examples.  Older HDF5 versions do not define it in their public headers.
+#ifndef HDF5_NOCLEANUP
+#define HDF5_NOCLEANUP "HDF5_NOCLEANUP"
+#endif
+
 namespace h5ex {
 
 //! initializes MPI and finalizes it at the end of its scope.  All the HDF5
