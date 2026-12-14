@@ -58,6 +58,7 @@ static int mpi_size, mpi_rank;
 static bool verbose = false;  // verbose, default as no.
 static bool doread = true;    // read test
 static bool dowrite = true;   // write test
+static bool docleanup = true; // cleanup
 
 // Print a message in verbose mode.
 static void mesg(const std::string &text) {
@@ -280,8 +281,7 @@ static void mkfilenames(const std::string &prefix,
     testfiles[i] = prefix + "/ParaEg" + std::to_string(i) + ".h5";
 }
 
-// Parse the command line options.  (As in the C example, -c is accepted
-// but does not change anything.)
+// Parse the command line options.
 static bool parse_options(int argc, char **argv,
                           std::vector<std::string> &testfiles) {
   for (int i = 1; i < argc && argv[i][0] == '-'; i++) {
@@ -295,6 +295,7 @@ static bool parse_options(int argc, char **argv,
         mkfilenames(argv[i], testfiles);
         break;
       case 'c':
+        docleanup = false;  // no cleanup
         break;
       case 'r':
         doread = false;
@@ -373,6 +374,7 @@ int main(int argc, char **argv) {
       std::cout << "=====================================" << std::endl;
     }
   }
-  cleanup(testfiles);
+  if (docleanup)
+    cleanup(testfiles);
   return nerrors;
 }

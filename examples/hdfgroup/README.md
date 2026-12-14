@@ -51,6 +51,12 @@ the data as the C examples do, are in [h5ex_utils.hpp](h5ex_utils.hpp).
 [H5G examples](https://github.com/HDFGroup/hdf5/blob/develop/HDF5Examples/C/H5G) of the HDF Group, which have to be copied to the
 directory where the programs are run.
 
+`h5ex_g_compact` creates the first file with the default file access
+properties.  Up to HDF5 1.14 its group has the original format
+(`H5G_STORAGE_TYPE_SYMBOL_TABLE`, 1832 bytes), as in the expected output of
+the C example.  HDF5 2.x creates files in a newer format by default, so both
+files get compact groups (342 bytes), with the C example too.
+
 ## Datatypes (H5T)
 
 | h5cpp | C API | topic |

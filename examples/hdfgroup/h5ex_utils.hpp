@@ -99,6 +99,27 @@ inline std::string filter_name(hdf5::filter::FilterID id) {
   }
 }
 
+//! the first filter of a dataset, which the C examples read with
+//! H5Pget_filter2(dcpl, 0, ...).  As that call, it fails if the dataset has
+//! no filter, e.g. if an optional filter was not applied.
+inline const hdf5::filter::ExternalFilter &first_filter(
+    const hdf5::filter::ExternalFilters &filters) {
+  if (filters.empty())
+    throw std::runtime_error("The dataset has no filter");
+  return filters.front();
+}
+
+//! the parameters of a filter as the C examples read them: into a buffer of
+//! size values, which are initialized with 99, so that the values which
+//! the filter does not store are printed as 99
+inline std::vector<unsigned int> cd_values(
+    const hdf5::filter::ExternalFilter &filter, size_t size) {
+  std::vector<unsigned int> values = filter.cd_values();
+  if (values.size() < size)
+    values.resize(size, 99);
+  return values;
+}
+
 //! check that a filter is available and can encode and decode, as the C
 //! examples do with H5Zfilter_avail and H5Zget_filter_info
 inline bool filter_usable(const hdf5::filter::Filter &filter,

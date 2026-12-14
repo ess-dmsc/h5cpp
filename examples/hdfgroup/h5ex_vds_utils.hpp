@@ -52,11 +52,15 @@ inline void print_blocks(const hdf5::dataspace::View &view) {
   hid_t space = static_cast<hid_t>(view);
   if (H5Sget_select_type(space) != H5S_SEL_HYPERSLABS)
     return;
-  size_t rank = static_cast<size_t>(H5Sget_simple_extent_ndims(space));
+  int ndims = H5Sget_simple_extent_ndims(space);
   hssize_t nblocks = H5Sget_select_hyper_nblocks(space);
+  if (ndims < 0 || nblocks < 0)
+    throw std::runtime_error("Failure to get the blocks of a selection");
+  size_t rank = static_cast<size_t>(ndims);
   std::vector<hsize_t> buffer(2 * rank * static_cast<size_t>(nblocks));
-  H5Sget_select_hyper_blocklist(space, 0, static_cast<hsize_t>(nblocks),
-                                buffer.data());
+  if (H5Sget_select_hyper_blocklist(space, 0, static_cast<hsize_t>(nblocks),
+                                    buffer.data()) < 0)
+    throw std::runtime_error("Failure to get the blocks of a selection");
   for (size_t block = 0; block < static_cast<size_t>(nblocks); block++) {
     const hsize_t *corners = buffer.data() + 2 * rank * block;
     for (size_t corner = 0; corner < 2; corner++) {

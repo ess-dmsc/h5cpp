@@ -84,16 +84,22 @@ h5ex_examples = [
   'h5_select',
   'h5_subset',
   'h5_write',
-  # virtual datasets (H5VDS)
-  'h5ex_vds',
-  'h5ex_vds-eiger',
-  'h5ex_vds-exc',
-  'h5ex_vds-exclim',
-  'h5ex_vds-percival',
-  'h5ex_vds-percival-unlim',
-  'h5ex_vds-percival-unlim-maxmin',
-  'h5ex_vds-simpleIO',
 ]
+
+# virtual datasets (H5VDS) need HDF5 >= 1.10
+hdf5 = dependency('hdf5', language: 'c', required: false)
+if not hdf5.found() or hdf5.version().version_compare('>=1.10.0')
+  h5ex_examples += [
+    'h5ex_vds',
+    'h5ex_vds-eiger',
+    'h5ex_vds-exc',
+    'h5ex_vds-exclim',
+    'h5ex_vds-percival',
+    'h5ex_vds-percival-unlim',
+    'h5ex_vds-percival-unlim-maxmin',
+    'h5ex_vds-simpleIO',
+  ]
+endif
 
 foreach example : h5ex_examples
   executable(example, example + '.cpp', dependencies: [h5cpp])

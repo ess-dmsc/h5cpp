@@ -86,7 +86,7 @@ int main() {
   // the filter type.  Here we only retrieve the first filter because we
   // know that we only added one filter.
   filter::ExternalFilters filters = dset.filters();
-  std::cout << "Filter type is: " << h5ex::filter_name(filters[0].id())
+  std::cout << "Filter type is: " << h5ex::filter_name(h5ex::first_filter(filters).id())
             << std::endl;
 
   // Read the data using the default properties.

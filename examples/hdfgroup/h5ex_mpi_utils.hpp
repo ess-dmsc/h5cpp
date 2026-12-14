@@ -28,6 +28,9 @@
 
 #include <h5cpp/hdf5.hpp>
 #include <mpi.h>
+#include <cstdlib>
+#include <exception>
+#include <iostream>
 #include <stdexcept>
 
 // The name of the environment variable which keeps the files of the
@@ -38,12 +41,31 @@
 
 namespace h5ex {
 
+//! aborts all the ranks if a rank terminates with an exception.  Without
+//! it, the other ranks would wait forever in the collective calls.
+[[noreturn]] inline void abort_all_ranks() {
+  if (std::exception_ptr error = std::current_exception()) {
+    try {
+      std::rethrow_exception(error);
+    } catch (const std::exception &e) {
+      std::cerr << "Uncaught exception: " << e.what() << std::endl;
+    } catch (...) {
+      std::cerr << "Uncaught exception" << std::endl;
+    }
+  }
+  MPI_Abort(MPI_COMM_WORLD, 1);
+  std::abort();  // MPI_Abort does not return
+}
+
 //! initializes MPI and finalizes it at the end of its scope.  All the HDF5
 //! objects have to be closed before, i.e. they have to be destroyed before
-//! this object.
+//! this object.  An uncaught exception of a rank aborts all the ranks.
 class MPISession {
  public:
-  MPISession(int &argc, char **&argv) { MPI_Init(&argc, &argv); }
+  MPISession(int &argc, char **&argv) {
+    MPI_Init(&argc, &argv);
+    std::set_terminate(abort_all_ranks);
+  }
   MPISession(const MPISession &) = delete;
   MPISession &operator=(const MPISession &) = delete;
   ~MPISession() { MPI_Finalize(); }

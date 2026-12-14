@@ -103,16 +103,18 @@ int main() {
   // Retrieve the dataset creation property list and the filter with its
   // parameters and name.
   filter::ExternalFilters filters = dset.filters();
-  std::cout << "Filter info is available from the dataset creation property"
+  const filter::ExternalFilter &first = h5ex::first_filter(filters);
+  std::cout << "Filter info is available from the dataset creation property "
             << std::endl;
   std::cout << "   Filter identifier is ";
-  if (filters[0].id() == 32015) {
-    std::vector<unsigned int> values = filters[0].cd_values();
-    std::cout << filters[0].id() << std::endl;
-    std::cout << "   Number of parameters is " << values.size()
+  if (first.id() == 32015) {
+    // The C example reads 1 parameter.
+    std::vector<unsigned int> values = h5ex::cd_values(first, 1);
+    std::cout << first.id() << std::endl;
+    std::cout << "   Number of parameters is " << first.cd_values().size()
               << " with the value " << values[0] << std::endl;
     std::cout << "   To find more about the filter check "
-              << filters[0].name() << std::endl;
+              << first.name() << std::endl;
   } else {
     std::cout << "Not expected filter" << std::endl;
   }

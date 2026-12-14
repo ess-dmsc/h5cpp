@@ -77,6 +77,8 @@ if (H5CPP_SWMR_ENABLED)
   add_subdirectory(swmr)
 endif ()
 
-if (H5CPP_MPI_ENABLED)
+# H5CPP_MPI_ENABLED is set by an installed h5cpp, H5CPP_WITH_MPI when the
+# examples are built with h5cpp
+if (H5CPP_MPI_ENABLED OR H5CPP_WITH_MPI)
   add_subdirectory(mpi)
 endif ()

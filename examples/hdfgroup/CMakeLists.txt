@@ -91,6 +91,7 @@ set(H5EX_EXAMPLES
 foreach(example ${H5EX_EXAMPLES})
   add_executable(${example} ${example}.cpp)
   target_link_libraries(${example} PRIVATE h5cpp::h5cpp)
+  add_dependencies(examples ${example})
 endforeach()
 
 # virtual datasets (H5VDS) need HDF5 >= 1.10
@@ -98,14 +99,18 @@ if (NOT HDF5_VERSION OR HDF5_VERSION VERSION_GREATER_EQUAL "1.10.0")
   foreach(example h5ex_vds h5ex_vds-eiger h5ex_vds-exc h5ex_vds-exclim h5ex_vds-percival h5ex_vds-percival-unlim h5ex_vds-percival-unlim-maxmin h5ex_vds-simpleIO)
     add_executable(${example} ${example}.cpp)
     target_link_libraries(${example} PRIVATE h5cpp::h5cpp)
+    add_dependencies(examples ${example})
   endforeach()
 endif()
 
 # parallel examples (H5PAR) need h5cpp and HDF5 with MPI, they are run with
-# mpirun, e.g. mpirun -n 4 ph5_dataset
-if (H5CPP_MPI_ENABLED)
+# mpirun, e.g. mpirun -n 4 ph5_dataset.  H5CPP_MPI_ENABLED is set by an
+# installed h5cpp, H5CPP_WITH_MPI when the examples are built with h5cpp.
+if (H5CPP_MPI_ENABLED OR H5CPP_WITH_MPI)
   foreach(example ph5_comm_split ph5_dataset ph5_file_create ph5_filtered_writes ph5_filtered_writes_no_sel ph5_hyperslab_by_chunk ph5_hyperslab_by_col ph5_hyperslab_by_pattern ph5_hyperslab_by_row ph5example)
     add_executable(${example} ${example}.cpp)
-    target_link_libraries(${example} PRIVATE h5cpp::h5cpp)
+    # the examples call MPI directly
+    target_link_libraries(${example} PRIVATE h5cpp::h5cpp ${MPI_C_LIBRARIES})
+    add_dependencies(examples ${example})
   endforeach()
 endif()

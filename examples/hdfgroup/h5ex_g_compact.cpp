@@ -65,7 +65,9 @@ static void create(const std::string &filename,
 }
 
 int main() {
-  // Create file 1.  This file will use original format groups.
+  // Create file 1.  This file will use original format groups.  (With
+  // HDF5 2.x the default file format allows compact groups, so file 1 also
+  // gets a compact group, as in the C example.)
   create(FILENAME1, property::FileAccessList());
 
   // Set the file access property list to allow the latest file format.

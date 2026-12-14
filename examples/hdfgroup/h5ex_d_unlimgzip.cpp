@@ -133,7 +133,7 @@ int main() {
   // the filter type.  Here we only retrieve the first filter because we
   // know that we only added one filter.
   std::cout << std::endl << "Filter type is: "
-            << h5ex::filter_name(dset.filters()[0].id()) << std::endl;
+            << h5ex::filter_name(h5ex::first_filter(dset.filters()).id()) << std::endl;
 
   // Get the dataspace and allocate memory for the read buffer as before.
   Dimensions dims = dataspace::Simple(dset.dataspace()).current_dimensions();

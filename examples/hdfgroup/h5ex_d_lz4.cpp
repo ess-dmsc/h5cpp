@@ -45,7 +45,7 @@ int main() {
   // The lz4 filter, a filter plugin with the identifier 32004.  It
   // is loaded by the HDF5 library from the plugin directory, see
   // HDF5_PLUGIN_PATH.
-  filter::ExternalFilter lz4(32004, {CHUNK0 * CHUNK1 * sizeof(int)});
+  filter::ExternalFilter lz4(32004, {3});  // lz4 default is 3
 
   // Initialize data.
   h5ex::Matrix<int> wdata = h5ex::index_data(DIM0, DIM1);
@@ -99,16 +99,18 @@ int main() {
   // Retrieve the dataset creation property list and the filter with its
   // parameters and name.
   filter::ExternalFilters filters = dset.filters();
-  std::cout << "Filter info is available from the dataset creation property"
+  const filter::ExternalFilter &first = h5ex::first_filter(filters);
+  std::cout << "Filter info is available from the dataset creation property "
             << std::endl;
   std::cout << "   Filter identifier is ";
-  if (filters[0].id() == 32004) {
-    std::vector<unsigned int> values = filters[0].cd_values();
-    std::cout << filters[0].id() << std::endl;
-    std::cout << "   Number of parameters is " << values.size()
+  if (first.id() == 32004) {
+    // The C example reads 1 parameter.
+    std::vector<unsigned int> values = h5ex::cd_values(first, 1);
+    std::cout << first.id() << std::endl;
+    std::cout << "   Number of parameters is " << first.cd_values().size()
               << " with the value " << values[0] << std::endl;
     std::cout << "   To find more about the filter check "
-              << filters[0].name() << std::endl;
+              << first.name() << std::endl;
   } else {
     std::cout << "Not expected filter" << std::endl;
   }
