@@ -215,6 +215,26 @@ std::string expand_origin(std::string prefix, const std::string &origin)
 }
 
 //!
+//! \brief value of an environment variable, empty if it is not set
+//!
+std::string environment_variable(const char *name)
+{
+#ifdef _MSC_VER
+  // std::getenv is deprecated by MSVC (C4996)
+  char *value = nullptr;
+  size_t size = 0;
+  std::string result;
+  if(_dupenv_s(&value, &size, name) == 0 && value != nullptr)
+    result = value;
+  free(value);
+  return result;
+#else
+  const char *value = std::getenv(name);
+  return value ? std::string(value) : std::string();
+#endif
+}
+
+//!
 //! \brief candidate paths of a source file, in the order used by HDF5
 //!
 std::vector<fs::path> source_file_candidates(const fs::path &source,
@@ -225,9 +245,8 @@ std::vector<fs::path> source_file_candidates(const fs::path &source,
   std::string origin = vds_file.parent_path().string();
   if(source.is_absolute())
     candidates.push_back(source);
-  if(const char *env = std::getenv("HDF5_VDS_PREFIX"))
-    for(const auto &prefix: split_prefixes(env))
-      candidates.push_back(fs::path(expand_origin(prefix, origin)) / source);
+  for(const auto &prefix: split_prefixes(environment_variable("HDF5_VDS_PREFIX")))
+    candidates.push_back(fs::path(expand_origin(prefix, origin)) / source);
 #if H5_VERSION_GE(1,10,2)
   ssize_t size = H5Pget_virtual_prefix(dapl, nullptr, 0);
   if(size > 0)
