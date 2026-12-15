@@ -432,6 +432,14 @@ std::ostream &operator<<(std::ostream &stream, const SpaceStatus &status)
     case SpaceStatus::NotAllocated: return stream << "NOT_ALLOCATED";
     case SpaceStatus::PartAllocated: return stream << "PART_ALLOCATED";
     case SpaceStatus::Allocated: return stream << "ALLOCATED";
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wcovered-switch-default"
+#endif
+    default: break;
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
   }
   return stream;
 }

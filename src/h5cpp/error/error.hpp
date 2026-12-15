@@ -128,10 +128,10 @@ class DLL_EXPORT Singleton
   // extracts error stack and throws it as H5CError
   void throw_stack();
 
-  // functor for H5EWalk
+  // callback of H5Ewalk2, client_data is the std::list<Descriptor>
   static herr_t to_list(unsigned n,
                         const H5E_error2_t *err_desc,
-                        std::list<Descriptor>* list);
+                        void *client_data);
 };
 
 
