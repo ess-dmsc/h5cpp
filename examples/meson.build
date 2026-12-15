@@ -8,5 +8,6 @@ executable('basic_files', 'basic_files.cpp',
 executable('enum_io', 'enum_io.cpp',
             dependencies: [h5cpp])
 
+subdir('hdfgroup')
 executable('point_selection', 'point_selection.cpp',
             dependencies: [h5cpp])

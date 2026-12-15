@@ -1,0 +1,2 @@
+option('with-mpi', type: 'boolean', value: false,
+       description: 'build the parallel examples, h5cpp has to be built with MPI')
