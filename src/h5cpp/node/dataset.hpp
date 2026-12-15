@@ -78,7 +78,14 @@ DLL_EXPORT std::ostream &operator<<(std::ostream &stream,
 //! A chunk which is not written has no file address, see allocated().
 //!
 struct DLL_EXPORT ChunkInfo {
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4251)
+#endif
   Dimensions offset;              //!< chunk offset in the dataset
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
   std::uint32_t filter_mask = 0;  //!< filters skipped for the chunk
   haddr_t address = HADDR_UNDEF;  //!< file address of the chunk
   hsize_t size = 0;               //!< stored size of the chunk in bytes
