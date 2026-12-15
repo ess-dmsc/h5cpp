@@ -1,5 +1,6 @@
 set(test_sources
     attribute_test.cpp
+    attribute_read_value_test.cpp
     attribute_name_access_test.cpp
     attribute_management_test.cpp
     attribute_scalar_io_test.cpp

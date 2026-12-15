@@ -48,6 +48,9 @@ class TypeTrait<std::vector<T>> {
   static size_t size(const std::vector<T> &data) {
     return data.size();
   }
+  static std::vector<T> allocate(const Dataspace &space) {
+    return std::vector<T>(space.selection.size());
+  }
 };
 
 } // end of namespace dataspace

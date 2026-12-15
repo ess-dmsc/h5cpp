@@ -42,6 +42,9 @@ target_link_libraries(write_single_vector PRIVATE h5cpp::h5cpp)
 add_executable(read_dataset read_dataset.cpp)
 target_link_libraries(read_dataset PRIVATE h5cpp::h5cpp)
 
+add_executable(point_selection point_selection.cpp)
+target_link_libraries(point_selection PRIVATE h5cpp::h5cpp)
+
 add_executable(append_scalar_data append_scalar_data.cpp)
 target_link_libraries(append_scalar_data PRIVATE h5cpp::h5cpp)
 
@@ -68,11 +71,19 @@ add_dependencies(examples
 #
 
 add_subdirectory(attributes)
+add_subdirectory(hdfgroup)
 
-if (H5CPP_SWMR_ENABLED)
+# H5CPP_SWMR_ENABLED is set by an installed h5cpp.  When the examples are
+# built with h5cpp, SWMR is enabled with H5CPP_WITH_SWMR or, as in the top
+# level CMakeLists.txt after the examples are added, for HDF5 >= 1.10.
+if (H5CPP_SWMR_ENABLED OR H5CPP_WITH_SWMR OR
+    (IS_TOP_LEVEL AND (HDF5_VERSION VERSION_GREATER 1.10.0 OR
+                       HDF5_VERSION VERSION_EQUAL 1.10.0)))
   add_subdirectory(swmr)
 endif ()
 
-if (H5CPP_MPI_ENABLED)
+# H5CPP_MPI_ENABLED is set by an installed h5cpp, H5CPP_WITH_MPI when the
+# examples are built with h5cpp
+if (H5CPP_MPI_ENABLED OR H5CPP_WITH_MPI)
   add_subdirectory(mpi)
 endif ()
