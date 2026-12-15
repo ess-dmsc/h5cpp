@@ -95,7 +95,6 @@ if (WIN32)
     SO_VERSION 0
     CXX_STANDARD_REQUIRED ON
     OUTPUT_NAME h5cpp
-    WINDOWS_EXPORT_ALL_SYMBOLS YES
     )
 else()
   set_target_properties(h5cpp
