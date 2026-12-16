@@ -8,5 +8,6 @@ var classhdf5_1_1dataspace_1_1View =
     [ "operator hid_t", "classhdf5_1_1dataspace_1_1View.html#aec6a8c4129be73cc54763f94127391fd", null ],
     [ "operator()", "classhdf5_1_1dataspace_1_1View.html#a6a9f477c61b77fae3965389d19aa745d", null ],
     [ "operator()", "classhdf5_1_1dataspace_1_1View.html#a767475c2e803e6504718fb152769653b", null ],
+    [ "operator=", "classhdf5_1_1dataspace_1_1View.html#a0e34f88a6e7039b28f3fa99643fd397c", null ],
     [ "size", "classhdf5_1_1dataspace_1_1View.html#ae284a759adcb9a0be704cb748fbc2039", null ]
 ];

@@ -187,10 +187,10 @@ $(document).ready(function(){initNavTree('error_8hpp_source.html',''); initResiz
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  <span class="comment">// extracts error stack and throws it as H5CError</span></div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>  <span class="keywordtype">void</span> throw_stack();</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  <span class="comment">// functor for H5EWalk</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  <span class="comment">// callback of H5Ewalk2, client_data is the std::list&lt;Descriptor&gt;</span></div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  <span class="keyword">static</span> herr_t to_list(<span class="keywordtype">unsigned</span> n,</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>                        <span class="keyword">const</span> H5E_error2_t *err_desc,</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                        std::list&lt;Descriptor&gt;* list);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                        <span class="keywordtype">void</span> *client_data);</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>};</div>
 </div>
 <div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
@@ -220,7 +220,7 @@ $(document).ready(function(){initNavTree('error_8hpp_source.html',''); initResiz
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_98cdb10f369f6a3b9149e010b312bf5d.html">src</a></li><li class="navelem"><a class="el" href="dir_d5707e9c49c866cafbccdcb77782f600.html">h5cpp</a></li><li class="navelem"><a class="el" href="dir_3d13d40dadcfd77b7faf58f88e440e82.html">error</a></li><li class="navelem"><a class="el" href="error_8hpp.html">error.hpp</a></li>
-    <li class="footer">Generated on Tue Dec 15 2026 20:23:57 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 16 2026 18:52:13 for h5cpp by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
