@@ -208,7 +208,8 @@ jobs:
             -o with_boost=${H5CPP_WITH_BOOST} \
             -o with_mpi=${H5CPP_WITH_MPI} \
             -o shared=${H5CPP_SHARED} \
-            -o *:shared=${HDF5_SHARED}"
+            -o *:shared=${HDF5_SHARED} \
+            -o libiconv/*:shared=False"
           conan profile detect
           conan remove -c zlib/*
           conan lock create conanfile.py ${CONAN_ARGS} --lockfile-packages --lockfile-out base.lock
@@ -231,7 +232,8 @@ jobs:
             -o with_boost=${H5CPP_WITH_BOOST} \
             -o with_mpi=${H5CPP_WITH_MPI} \
             -o shared=${H5CPP_SHARED} \
-            -o *:shared=${HDF5_SHARED}"
+            -o *:shared=${HDF5_SHARED} \
+            -o libiconv/*:shared=False"
           conan remove -c zlib/*
           conan install . ${CONAN_ARGS} \
             --output-folder build \
@@ -249,7 +251,8 @@ jobs:
             -o with_boost=${H5CPP_WITH_BOOST} \
             -o with_mpi=${H5CPP_WITH_MPI} \
             -o shared=${H5CPP_SHARED} \
-            -o *:shared=${HDF5_SHARED}"
+            -o *:shared=${HDF5_SHARED} \
+            -o libiconv/*:shared=False"
           conan build .  ${CONAN_ARGS}  \
             --lockfile conan.lock \
             --output-folder build
