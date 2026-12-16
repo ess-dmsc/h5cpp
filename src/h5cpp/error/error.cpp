@@ -37,10 +37,21 @@ extern "C"{
 namespace hdf5 {
 namespace error {
 
+namespace {
+
+// H5Eprint2 with the signature of H5E_auto2_t, i.e. without a cast of the
+// function pointer, as a call through it is undefined
+herr_t print_stack(hid_t stack_id, void *stream)
+{
+  return H5Eprint2(stack_id, static_cast<FILE *>(stream));
+}
+
+} // anonymous namespace
+
 void Singleton::auto_print(bool enable)
 {
   herr_t ret = H5Eset_auto2(error::kDefault,
-                            enable ? reinterpret_cast<H5E_auto2_t>(H5Eprint2) : nullptr,
+                            enable ? print_stack : nullptr,
                             enable ? stderr : nullptr);
 
   if (0 > ret)
@@ -60,7 +71,7 @@ H5CError Singleton::extract_stack()
 {
   std::list<Descriptor> ret;
   herr_t err = H5Ewalk2(error::kDefault, H5E_WALK_DOWNWARD,
-                        reinterpret_cast<H5E_walk2_t>(to_list), &ret);
+                        to_list, &ret);
 
   if (0 > err)
   {
@@ -143,9 +154,10 @@ bool Singleton::auto_print_enabled() const
 
 herr_t Singleton::to_list(unsigned n,
                           const H5E_error2_t *err_desc,
-                          std::list<Descriptor> *list)
+                          void *client_data)
 {
   (void)n;
+  auto list = static_cast<std::list<Descriptor> *>(client_data);
   // exceptions must not be thrown through the C code of HDF5
   try
   {

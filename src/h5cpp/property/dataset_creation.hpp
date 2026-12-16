@@ -162,7 +162,14 @@ class DLL_EXPORT ExternalFile {
   bool unlimited() const noexcept { return size_ == H5F_UNLIMITED; }
 
  private:
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4251)
+#endif
   fs::path name_;
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
   off_t offset_ = 0;
   hsize_t size_ = H5F_UNLIMITED;
 };

@@ -156,7 +156,8 @@ SCENARIO("writing a dataset in SWMR mode") {
       REQUIRE(f.intent() == file::AccessFlags::SWMRRead);
       node::Dataset dset = f.root()["data"];
       REQUIRE_NOTHROW(dset.refresh());
-      REQUIRE(dset.dataspace().size() == data.size());
+      REQUIRE(dset.dataspace().size() ==
+              static_cast<hssize_t>(data.size()));
       std::vector<int> read(data.size());
       dset.read(read);
       REQUIRE(read == data);

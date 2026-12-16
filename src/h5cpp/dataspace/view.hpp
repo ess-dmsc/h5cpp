@@ -58,6 +58,13 @@ class DLL_EXPORT View {
   View(const View &) = default;
 
   //!
+  //! \brief copy assignment
+  //!
+  //! Use the default implementation provided by the compiler.
+  //!
+  View &operator=(const View &) = default;
+
+  //!
   //! \brief constructor
   //!
   //! This constructor applies now selection but selects all elements in the

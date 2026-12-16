@@ -55,6 +55,13 @@ class DLL_EXPORT Points : public Selection
     ~Points () override = default;
 
     //!
+    //! \brief copy constructor
+    //!
+    //! Use the compiler provided default implementation.
+    //!
+    Points (const Points &) = default;
+
+    //!
     //! \brief constructor
     //!
     //! Create a new point selection or a given rank
